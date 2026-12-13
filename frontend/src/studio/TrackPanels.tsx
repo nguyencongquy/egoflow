@@ -147,11 +147,14 @@ function TrackList() {
         {view?.tracks.map((track) => {
           const missing = track.absence_intervals?.length || 0;
           const name = trackName(track);
+          const suffix = name.lastIndexOf(" ");
+          const coarse = track.granularity === "detector_coarse";
+          const accepted = track.review_state === "reviewed_accepted";
           const active = track.track_id === selected;
           const notes = [
             track.needs_categorization && "Chưa phân lớp",
-            track.granularity === "detector_coarse" && "Lớp sơ bộ",
-            track.review_state === "reviewed_accepted" && "Đã duyệt",
+            coarse && "Lớp sơ bộ",
+            accepted && "Đã duyệt",
             missing > 0 && `Vắng ${missing} đoạn`,
             track.open_issues > 0 && `${track.open_issues} lỗi QC`,
           ]
@@ -167,14 +170,26 @@ function TrackList() {
                 className={active ? "track-item is-selected" : "track-item"}
                 onClick={(event) => view.select(track, event.detail)}
               >
-                <span className="track-name">
-                  <span
-                    className="track-dot"
-                    style={{ background: getClassColor(track.nuscenes_category || track.class_name) }}
-                  />
-                  <span>{name}</span>
-                  {track.open_issues > 0 && <b className="track-issue">!{track.open_issues}</b>}
-                  {track.needs_categorization && <b className="track-unset">?</b>}
+                <span className="track-summary">
+                  <span className="track-name">
+                    <span
+                      className="track-dot"
+                      style={{ background: getClassColor(track.nuscenes_category || track.class_name) }}
+                    />
+                    <span className="track-label">
+                      <span>{name.slice(0, suffix)}</span>
+                      <span>{name.slice(suffix)}</span>
+                    </span>
+                    {track.open_issues > 0 && <b className="track-issue">!{track.open_issues}</b>}
+                    {track.needs_categorization && <b className="track-unset">?</b>}
+                  </span>
+                  {(missing > 0 || coarse || accepted) && (
+                    <span className="track-flags">
+                      {missing > 0 && <span className="track-flag absent" title={`Vắng ${missing} đoạn`}>Vắng {missing}</span>}
+                      {coarse && <span className="track-flag coarse" title="Lớp sơ bộ">Sơ bộ</span>}
+                      {accepted && <span className="track-flag accepted">Đã duyệt</span>}
+                    </span>
+                  )}
                 </span>
                 <span className="track-frames">
                   F{track.first_frame}–F{track.last_frame}

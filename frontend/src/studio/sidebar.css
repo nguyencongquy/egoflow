@@ -3,6 +3,7 @@
   --rail-accent: #086b61;
   --rail-highlight: #e4f5ef;
   --rail-warn: #965407;
+  --rail-danger: #aa223a;
   --rail-cols: minmax(0, 1fr) 74px 37px;
   container: sidebar / inline-size;
   font-variant-numeric: tabular-nums;
@@ -11,6 +12,7 @@ body[data-theme="dark"] .workspace-sidebar {
   --rail-accent: #73dfc9;
   --rail-highlight: #153b39;
   --rail-warn: #ffd092;
+  --rail-danger: #ff9aae;
 }
 .workspace-sidebar .studio-left {
   --list-default: min(40%, 300px);
@@ -139,7 +141,30 @@ body[data-theme="dark"] .workspace-sidebar {
   box-shadow: inset 3px 0 var(--rail-accent);
 }
 .track-name { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 600; }
-.track-name span:nth-child(2) { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.track-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  min-width: 0;
+  padding-block: 4px;
+}
+.track-label { display: flex; min-width: 0; }
+.track-label > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track-label > span:last-child { flex: none; white-space: pre; }
+.track-flags { display: flex; flex-wrap: wrap; gap: 2px 4px; min-width: 0; }
+.track-flag {
+  color: var(--rail-accent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: 1px 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.track-flag.absent { color: var(--rail-danger); }
+.track-flag.coarse { color: var(--rail-warn); }
+#class-list .track-name span:nth-child(2) { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
 .track-name .track-dot, #insp-track-id::before { width: 9px; height: 9px; border-radius: 50%; flex: none; }
 .track-issue { color: var(--danger); }
 .track-unset { color: var(--rail-warn); }

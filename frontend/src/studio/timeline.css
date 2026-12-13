@@ -113,11 +113,13 @@ body[data-theme="dark"] .timeline-dock {
 }
 .expanded .frame-cell { height: 40px; }
 .frame-cell:hover { border-color: var(--tl-teal); color: var(--tl-teal); }
-.frame-cell.is-absent { background: repeating-linear-gradient(-45deg, #f43f5e19 0 4px, transparent 4px 8px); }
+.frame-cell.is-absent {
+  background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--tl-red) 17%, transparent) 0 4px, transparent 4px 8px);
+}
 .frame-cell.is-no-sensor { border-style: dashed; border-color: var(--warn); }
 .frame-cell.is-suggested-review { border-color: var(--tl-purple); }
 .frame-cell.is-active {
-  background: var(--tl-active);
+  background-color: var(--tl-active);
   color: var(--tl-teal);
   border-color: currentColor;
   box-shadow: inset 0 0 0 1px currentColor;
