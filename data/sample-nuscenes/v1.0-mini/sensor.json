@@ -1,0 +1,7 @@
+[
+  {
+    "token": "sensor-lidar-top-sample",
+    "channel": "LIDAR_TOP",
+    "modality": "lidar"
+  }
+]

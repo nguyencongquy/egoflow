@@ -1,0 +1,18 @@
+[
+  {
+    "token": "calib-lidar-top-sample",
+    "sensor_token": "sensor-lidar-top-sample",
+    "translation": [
+      0.94,
+      0.0,
+      1.84
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera_intrinsic": []
+  }
+]

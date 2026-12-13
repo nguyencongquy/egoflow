@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "n1-02b"
+version = "1.0.0"
+description = "N1-02B 3D LiDAR Annotation Pipeline & Production Studio"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+n1-02b = "n1_02b.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["n1_02b*"]
+
+[tool.setuptools.package-data]
+n1_02b = [
+  "data/models/*.json",
+  "web/*.html",
+  "web/*.png",
+  "web/*.css",
+  "web/js/*.js",
+  "web/home/*.css",
+  "web/home/*.txt",
+  "web/home/*.json",
+  "web/home/js/*.js",
+  "web/home/assets/street/*",
+  "web/home/assets/vf9/*",
+  "web/workspace/*",
+  "web/assets/fonts/*",
+  "web/vendor/three/*",
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "token": "sample-scene-0001",
+    "name": "sample-urban-intersection",
+    "description": "Urban intersection with turning car, truck, crossing pedestrian, cones",
+    "nbr_samples": 20,
+    "first_sample_token": "sample-scene-0001-f000",
+    "last_sample_token": "sample-scene-0001-f019"
+  },
+  {
+    "token": "sample-scene-0002",
+    "name": "sample-arterial-cruise",
+    "description": "Arterial cruise with lane-changing vehicles (no pre-labels)",
+    "nbr_samples": 16,
+    "first_sample_token": "sample-scene-0002-f000",
+    "last_sample_token": "sample-scene-0002-f015"
+  },
+  {
+    "token": "sample-scene-0003",
+    "name": "sample-parking-lot",
+    "description": "Parking lot 90-deg ego turn proving global pose invariance",
+    "nbr_samples": 12,
+    "first_sample_token": "sample-scene-0003-f000",
+    "last_sample_token": "sample-scene-0003-f011"
+  }
+]

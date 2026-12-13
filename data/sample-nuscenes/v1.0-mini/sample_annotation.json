@@ -1,0 +1,7178 @@
+[
+  {
+    "token": "ann-sample-scene-0001-f000-car-lead-01",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.0,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-car-turn-02",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      30.0,
+      -6.0,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-car-parked-03",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-car-parked-04",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-truck-01",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      62.0,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-ped-cross-01",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -6.5,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-bike-01",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.0,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-cone-01",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f000-cone-02",
+    "sample_token": "sample-scene-0001-f000",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-car-lead-01",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.6,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-car-turn-02",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      31.32127,
+      -5.945352,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.99914576,
+      0.0,
+      0.0,
+      0.04132497
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-car-parked-03",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-car-parked-04",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-truck-01",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      59.75,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-ped-cross-01",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -5.825,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-bike-01",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      13.6,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-cone-01",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f001-cone-02",
+    "sample_token": "sample-scene-0001-f001",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-car-lead-01",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.2,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-car-turn-02",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      32.633513,
+      -5.781781,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.99658449,
+      0.0,
+      0.0,
+      0.08257935
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-car-parked-03",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-car-parked-04",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-truck-01",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      57.5,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-ped-cross-01",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -5.15,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-bike-01",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      15.2,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-cone-01",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f002-cone-02",
+    "sample_token": "sample-scene-0001-f002",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-car-lead-01",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      25.8,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-car-turn-02",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      33.927768,
+      -5.510404,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.99232058,
+      0.0,
+      0.0,
+      0.12369263
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-car-parked-03",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-car-parked-04",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-truck-01",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      55.25,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-ped-cross-01",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -4.475,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-bike-01",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.8,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-cone-01",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f003-cone-02",
+    "sample_token": "sample-scene-0001-f003",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-car-lead-01",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      28.4,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-car-turn-02",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      35.195192,
+      -5.133076,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.9863613,
+      0.0,
+      0.0,
+      0.16459459
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-car-parked-03",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-car-parked-04",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-truck-01",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      53.0,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-ped-cross-01",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -3.8,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-bike-01",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.4,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-cone-01",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f004-cone-02",
+    "sample_token": "sample-scene-0001-f004",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-car-lead-01",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      31.0,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-car-turn-02",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      36.427127,
+      -4.652373,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.97871685,
+      0.0,
+      0.0,
+      0.20521534
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-car-parked-03",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-car-parked-04",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-truck-01",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      50.75,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-ped-cross-01",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -3.125,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-bike-01",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-cone-01",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f005-cone-02",
+    "sample_token": "sample-scene-0001-f005",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-car-lead-01",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      33.6,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-car-turn-02",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      37.615158,
+      -4.07158,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.96940027,
+      0.0,
+      0.0,
+      0.24548549
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-car-parked-03",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-car-parked-04",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-truck-01",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      48.5,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-ped-cross-01",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -2.45,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-bike-01",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.6,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-cone-01",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f006-cone-02",
+    "sample_token": "sample-scene-0001-f006",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-car-lead-01",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      36.2,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-car-turn-02",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      38.751171,
+      -3.394664,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.95842748,
+      0.0,
+      0.0,
+      0.28533622
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-car-parked-03",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-car-parked-04",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-truck-01",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      46.25,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-ped-cross-01",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -1.775,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-bike-01",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.2,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-cone-01",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f007-cone-02",
+    "sample_token": "sample-scene-0001-f007",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-car-lead-01",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      38.8,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-car-turn-02",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      39.827403,
+      -2.626248,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.94581724,
+      0.0,
+      0.0,
+      0.32469947
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-car-parked-03",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-car-parked-04",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-truck-01",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      44.0,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-ped-cross-01",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -1.1,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-bike-01",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      24.8,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-cone-01",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f008-cone-02",
+    "sample_token": "sample-scene-0001-f008",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-car-lead-01",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      41.4,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-car-turn-02",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      40.836505,
+      -1.771583,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.93159109,
+      0.0,
+      0.0,
+      0.36350797
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-car-parked-03",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-car-parked-04",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-truck-01",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      41.75,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-ped-cross-01",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      -0.425,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-bike-01",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.4,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-cone-01",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f009-cone-02",
+    "sample_token": "sample-scene-0001-f009",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-car-lead-01",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      44.0,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-car-turn-02",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      41.771583,
+      -0.836505,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.91577333,
+      0.0,
+      0.0,
+      0.40169542
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-car-parked-03",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-car-parked-04",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-truck-01",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      39.5,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-ped-cross-01",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      0.25,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-bike-01",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      28.0,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-cone-01",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f010-cone-02",
+    "sample_token": "sample-scene-0001-f010",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-car-lead-01",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      46.6,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-car-turn-02",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      42.626248,
+      0.172597,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.89839098,
+      0.0,
+      0.0,
+      0.43919659
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-car-parked-03",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-car-parked-04",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-truck-01",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      37.25,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-ped-cross-01",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      0.925,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-bike-01",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      29.6,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-cone-01",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f011-cone-02",
+    "sample_token": "sample-scene-0001-f011",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-car-lead-01",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      49.2,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-car-turn-02",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      43.394664,
+      1.248829,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.87947375,
+      0.0,
+      0.0,
+      0.47594739
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-car-parked-03",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-car-parked-04",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-truck-01",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      35.0,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-ped-cross-01",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      1.6,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-bike-01",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      31.2,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-cone-01",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f012-cone-02",
+    "sample_token": "sample-scene-0001-f012",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-car-lead-01",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      51.8,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-car-turn-02",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      44.07158,
+      2.384842,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.85905395,
+      0.0,
+      0.0,
+      0.51188505
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-car-parked-03",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-car-parked-04",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-truck-01",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      32.75,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-ped-cross-01",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      2.275,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-bike-01",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      32.8,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-cone-01",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f013-cone-02",
+    "sample_token": "sample-scene-0001-f013",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-car-lead-01",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      54.4,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-car-turn-02",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      44.652373,
+      3.572873,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.83716648,
+      0.0,
+      0.0,
+      0.54694816
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-car-parked-03",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-car-parked-04",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-truck-01",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      30.5,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-ped-cross-01",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      2.95,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-bike-01",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      34.4,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-cone-01",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f014-cone-02",
+    "sample_token": "sample-scene-0001-f014",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-car-lead-01",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      57.0,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-car-turn-02",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      45.133076,
+      4.804808,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.81384872,
+      0.0,
+      0.0,
+      0.58107682
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-car-parked-03",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-car-parked-04",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-truck-01",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      28.25,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-ped-cross-01",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      3.625,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-bike-01",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      36.0,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-cone-01",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f015-cone-02",
+    "sample_token": "sample-scene-0001-f015",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-car-lead-01",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      59.6,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-car-turn-02",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      45.510404,
+      6.072232,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.78914051,
+      0.0,
+      0.0,
+      0.61421271
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-car-parked-03",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-car-parked-04",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-truck-01",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.0,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-ped-cross-01",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      4.3,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-bike-01",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      37.6,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-cone-01",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f016-cone-02",
+    "sample_token": "sample-scene-0001-f016",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-car-lead-01",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      62.2,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-car-turn-02",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      45.781781,
+      7.366487,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.76308407,
+      0.0,
+      0.0,
+      0.64629924
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-car-parked-03",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-car-parked-04",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-truck-01",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.75,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-ped-cross-01",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      4.975,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-bike-01",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      39.2,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-cone-01",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f017-cone-02",
+    "sample_token": "sample-scene-0001-f017",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-car-lead-01",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      64.8,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-car-turn-02",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      45.945352,
+      8.67873,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.73572391,
+      0.0,
+      0.0,
+      0.67728157
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-car-parked-03",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-car-parked-04",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-truck-01",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.5,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-ped-cross-01",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      5.65,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-bike-01",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      40.8,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-cone-01",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f018-cone-02",
+    "sample_token": "sample-scene-0001-f018",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-car-lead-01",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-car-lead-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      67.4,
+      -0.3,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-car-turn-02",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-car-turn-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      46.0,
+      10.0,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-car-parked-03",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-car-parked-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.0,
+      7.2,
+      0.86
+    ],
+    "size": [
+      1.88,
+      4.48,
+      1.65
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-car-parked-04",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-car-parked-04",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.5,
+      -7.4,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-truck-01",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-truck-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.25,
+      4.2,
+      1.48
+    ],
+    "size": [
+      2.5,
+      7.2,
+      2.95
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-ped-cross-01",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-ped-cross-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      23.5,
+      6.325,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-bike-01",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-bike-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      42.4,
+      -5.2,
+      0.68
+    ],
+    "size": [
+      0.65,
+      1.75,
+      1.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-cone-01",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-cone-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.0,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0001-f019-cone-02",
+    "sample_token": "sample-scene-0001-f019",
+    "instance_token": "sample-sce-cone-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.8,
+      -4.6,
+      0.52
+    ],
+    "size": [
+      0.42,
+      0.42,
+      1.05
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f000-car-lane1",
+    "sample_token": "sample-scene-0002-f000",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      14.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f000-bus-lane2",
+    "sample_token": "sample-scene-0002-f000",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      24.0,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f000-moto-lane1",
+    "sample_token": "sample-scene-0002-f000",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f000-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f000",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.0,
+      -3.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f001-car-lane1",
+    "sample_token": "sample-scene-0002-f001",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      17.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99997188,
+      0.0,
+      0.0,
+      0.00749993
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f001-bus-lane2",
+    "sample_token": "sample-scene-0002-f001",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      26.9,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.9999875,
+      0.0,
+      0.0,
+      0.00499998
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f001-moto-lane1",
+    "sample_token": "sample-scene-0002-f001",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.25,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f001-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f001",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.1,
+      -3.8,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f002-car-lane1",
+    "sample_token": "sample-scene-0002-f002",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      21.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.9998875,
+      0.0,
+      0.0,
+      0.01499944
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f002-bus-lane2",
+    "sample_token": "sample-scene-0002-f002",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      29.8,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99995,
+      0.0,
+      0.0,
+      0.00999983
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f002-moto-lane1",
+    "sample_token": "sample-scene-0002-f002",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      16.5,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f002-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f002",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      24.2,
+      -4.1,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f003-car-lane1",
+    "sample_token": "sample-scene-0002-f003",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      24.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99974689,
+      0.0,
+      0.0,
+      0.0224981
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f003-bus-lane2",
+    "sample_token": "sample-scene-0002-f003",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      32.7,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.9998875,
+      0.0,
+      0.0,
+      0.01499944
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f003-moto-lane1",
+    "sample_token": "sample-scene-0002-f003",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      20.75,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f003-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f003",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      27.3,
+      -4.4,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f004-car-lane1",
+    "sample_token": "sample-scene-0002-f004",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      28.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99955003,
+      0.0,
+      0.0,
+      0.0299955
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f004-bus-lane2",
+    "sample_token": "sample-scene-0002-f004",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      35.6,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99980001,
+      0.0,
+      0.0,
+      0.01999867
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f004-moto-lane1",
+    "sample_token": "sample-scene-0002-f004",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      25.0,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f004-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f004",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      30.4,
+      -4.7,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f005-car-lane1",
+    "sample_token": "sample-scene-0002-f005",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      31.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99929696,
+      0.0,
+      0.0,
+      0.03749121
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f005-bus-lane2",
+    "sample_token": "sample-scene-0002-f005",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      38.5,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99968752,
+      0.0,
+      0.0,
+      0.0249974
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f005-moto-lane1",
+    "sample_token": "sample-scene-0002-f005",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      29.25,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f005-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f005",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      33.5,
+      -5.0,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f006-car-lane1",
+    "sample_token": "sample-scene-0002-f006",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      35.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99898767,
+      0.0,
+      0.0,
+      0.04498481
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f006-bus-lane2",
+    "sample_token": "sample-scene-0002-f006",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      41.4,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99955003,
+      0.0,
+      0.0,
+      0.0299955
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f006-moto-lane1",
+    "sample_token": "sample-scene-0002-f006",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      33.5,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f006-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f006",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      36.6,
+      -5.3,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f007-car-lane1",
+    "sample_token": "sample-scene-0002-f007",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      38.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99862219,
+      0.0,
+      0.0,
+      0.05247589
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f007-bus-lane2",
+    "sample_token": "sample-scene-0002-f007",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      44.3,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99938756,
+      0.0,
+      0.0,
+      0.03499285
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f007-moto-lane1",
+    "sample_token": "sample-scene-0002-f007",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      37.75,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f007-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f007",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      39.7,
+      -5.6,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f008-car-lane1",
+    "sample_token": "sample-scene-0002-f008",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      42.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f008-bus-lane2",
+    "sample_token": "sample-scene-0002-f008",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      47.2,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99920011,
+      0.0,
+      0.0,
+      0.03998933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f008-moto-lane1",
+    "sample_token": "sample-scene-0002-f008",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      42.0,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f008-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f008",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      42.8,
+      -5.9,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f009-car-lane1",
+    "sample_token": "sample-scene-0002-f009",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      45.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99772274,
+      0.0,
+      0.0,
+      0.06744875
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f009-bus-lane2",
+    "sample_token": "sample-scene-0002-f009",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      50.1,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99898767,
+      0.0,
+      0.0,
+      0.04498481
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f009-moto-lane1",
+    "sample_token": "sample-scene-0002-f009",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      46.25,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f009-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f009",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      45.9,
+      -6.2,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f010-car-lane1",
+    "sample_token": "sample-scene-0002-f010",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      49.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99718882,
+      0.0,
+      0.0,
+      0.07492971
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f010-bus-lane2",
+    "sample_token": "sample-scene-0002-f010",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      53.0,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99875026,
+      0.0,
+      0.0,
+      0.04997917
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f010-moto-lane1",
+    "sample_token": "sample-scene-0002-f010",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      50.5,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f010-car-exit-ramp",
+    "sample_token": "sample-scene-0002-f010",
+    "instance_token": "sample-sce-car-exit-ramp",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      49.0,
+      -6.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.5,
+      1.68
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      -0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f011-car-lane1",
+    "sample_token": "sample-scene-0002-f011",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      52.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.9965988,
+      0.0,
+      0.0,
+      0.08240645
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f011-bus-lane2",
+    "sample_token": "sample-scene-0002-f011",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      55.9,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99848788,
+      0.0,
+      0.0,
+      0.05497228
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f011-moto-lane1",
+    "sample_token": "sample-scene-0002-f011",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      54.75,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f012-car-lane1",
+    "sample_token": "sample-scene-0002-f012",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      56.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99595273,
+      0.0,
+      0.0,
+      0.08987855
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f012-bus-lane2",
+    "sample_token": "sample-scene-0002-f012",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      58.8,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      0.05996401
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f012-moto-lane1",
+    "sample_token": "sample-scene-0002-f012",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      59.0,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f013-car-lane1",
+    "sample_token": "sample-scene-0002-f013",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      59.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99525064,
+      0.0,
+      0.0,
+      0.0973456
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f013-bus-lane2",
+    "sample_token": "sample-scene-0002-f013",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      61.7,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99788824,
+      0.0,
+      0.0,
+      0.06495424
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f013-moto-lane1",
+    "sample_token": "sample-scene-0002-f013",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      63.25,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f014-car-lane1",
+    "sample_token": "sample-scene-0002-f014",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      63.0,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99449256,
+      0.0,
+      0.0,
+      0.10480717
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f014-bus-lane2",
+    "sample_token": "sample-scene-0002-f014",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      64.6,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.997551,
+      0.0,
+      0.0,
+      0.06994285
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f014-moto-lane1",
+    "sample_token": "sample-scene-0002-f014",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      67.5,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f015-car-lane1",
+    "sample_token": "sample-scene-0002-f015",
+    "instance_token": "sample-sce-car-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      66.5,
+      -0.2,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.62,
+      1.72
+    ],
+    "rotation": [
+      0.99367855,
+      0.0,
+      0.0,
+      0.11226285
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f015-bus-lane2",
+    "sample_token": "sample-scene-0002-f015",
+    "instance_token": "sample-sce-bus-lane2",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      67.5,
+      4.0,
+      1.68
+    ],
+    "size": [
+      2.9,
+      11.2,
+      3.35
+    ],
+    "rotation": [
+      0.99718882,
+      0.0,
+      0.0,
+      0.07492971
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0002-f015-moto-lane1",
+    "sample_token": "sample-scene-0002-f015",
+    "instance_token": "sample-sce-moto-lane1",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      71.75,
+      -2.6,
+      0.75
+    ],
+    "size": [
+      0.8,
+      2.15,
+      1.5
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f000-car-slot-01",
+    "sample_token": "sample-scene-0003-f000",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f000-car-slot-02",
+    "sample_token": "sample-scene-0003-f000",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f000-car-slot-03",
+    "sample_token": "sample-scene-0003-f000",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f000-barrier-01",
+    "sample_token": "sample-scene-0003-f000",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f000-ped-lot-01",
+    "sample_token": "sample-scene-0003-f000",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      6.5,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f001-car-slot-01",
+    "sample_token": "sample-scene-0003-f001",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f001-car-slot-02",
+    "sample_token": "sample-scene-0003-f001",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f001-car-slot-03",
+    "sample_token": "sample-scene-0003-f001",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f001-barrier-01",
+    "sample_token": "sample-scene-0003-f001",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f001-ped-lot-01",
+    "sample_token": "sample-scene-0003-f001",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      6.95,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f002-car-slot-01",
+    "sample_token": "sample-scene-0003-f002",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f002-car-slot-02",
+    "sample_token": "sample-scene-0003-f002",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f002-car-slot-03",
+    "sample_token": "sample-scene-0003-f002",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f002-barrier-01",
+    "sample_token": "sample-scene-0003-f002",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f002-ped-lot-01",
+    "sample_token": "sample-scene-0003-f002",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      7.4,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f003-car-slot-01",
+    "sample_token": "sample-scene-0003-f003",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f003-car-slot-02",
+    "sample_token": "sample-scene-0003-f003",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f003-car-slot-03",
+    "sample_token": "sample-scene-0003-f003",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f003-barrier-01",
+    "sample_token": "sample-scene-0003-f003",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f003-ped-lot-01",
+    "sample_token": "sample-scene-0003-f003",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      7.85,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f004-car-slot-01",
+    "sample_token": "sample-scene-0003-f004",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f004-car-slot-02",
+    "sample_token": "sample-scene-0003-f004",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f004-car-slot-03",
+    "sample_token": "sample-scene-0003-f004",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f004-barrier-01",
+    "sample_token": "sample-scene-0003-f004",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f004-ped-lot-01",
+    "sample_token": "sample-scene-0003-f004",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.3,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f005-car-slot-01",
+    "sample_token": "sample-scene-0003-f005",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f005-car-slot-02",
+    "sample_token": "sample-scene-0003-f005",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f005-car-slot-03",
+    "sample_token": "sample-scene-0003-f005",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f005-barrier-01",
+    "sample_token": "sample-scene-0003-f005",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f005-ped-lot-01",
+    "sample_token": "sample-scene-0003-f005",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.75,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f006-car-slot-01",
+    "sample_token": "sample-scene-0003-f006",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f006-car-slot-02",
+    "sample_token": "sample-scene-0003-f006",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f006-car-slot-03",
+    "sample_token": "sample-scene-0003-f006",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f006-barrier-01",
+    "sample_token": "sample-scene-0003-f006",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f006-ped-lot-01",
+    "sample_token": "sample-scene-0003-f006",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      9.2,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f007-car-slot-01",
+    "sample_token": "sample-scene-0003-f007",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f007-car-slot-02",
+    "sample_token": "sample-scene-0003-f007",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f007-car-slot-03",
+    "sample_token": "sample-scene-0003-f007",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f007-barrier-01",
+    "sample_token": "sample-scene-0003-f007",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f007-ped-lot-01",
+    "sample_token": "sample-scene-0003-f007",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      9.65,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f008-car-slot-01",
+    "sample_token": "sample-scene-0003-f008",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f008-car-slot-02",
+    "sample_token": "sample-scene-0003-f008",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f008-car-slot-03",
+    "sample_token": "sample-scene-0003-f008",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f008-barrier-01",
+    "sample_token": "sample-scene-0003-f008",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f008-ped-lot-01",
+    "sample_token": "sample-scene-0003-f008",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      10.1,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f009-car-slot-01",
+    "sample_token": "sample-scene-0003-f009",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f009-car-slot-02",
+    "sample_token": "sample-scene-0003-f009",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f009-car-slot-03",
+    "sample_token": "sample-scene-0003-f009",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f009-barrier-01",
+    "sample_token": "sample-scene-0003-f009",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f009-ped-lot-01",
+    "sample_token": "sample-scene-0003-f009",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      10.55,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f010-car-slot-01",
+    "sample_token": "sample-scene-0003-f010",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f010-car-slot-02",
+    "sample_token": "sample-scene-0003-f010",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f010-car-slot-03",
+    "sample_token": "sample-scene-0003-f010",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f010-barrier-01",
+    "sample_token": "sample-scene-0003-f010",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f010-ped-lot-01",
+    "sample_token": "sample-scene-0003-f010",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      11.0,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f011-car-slot-01",
+    "sample_token": "sample-scene-0003-f011",
+    "instance_token": "sample-sce-car-slot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      8.0,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f011-car-slot-02",
+    "sample_token": "sample-scene-0003-f011",
+    "instance_token": "sample-sce-car-slot-02",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      12.2,
+      5.5,
+      0.86
+    ],
+    "size": [
+      1.9,
+      4.55,
+      1.7
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f011-car-slot-03",
+    "sample_token": "sample-scene-0003-f011",
+    "instance_token": "sample-sce-car-slot-03",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      19.5,
+      12.0,
+      0.86
+    ],
+    "size": [
+      1.92,
+      4.6,
+      1.72
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f011-barrier-01",
+    "sample_token": "sample-scene-0003-f011",
+    "instance_token": "sample-sce-barrier-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      18.2,
+      4.5,
+      0.5
+    ],
+    "size": [
+      2.45,
+      0.55,
+      1.0
+    ],
+    "rotation": [
+      0.98006658,
+      0.0,
+      0.0,
+      0.19866933
+    ],
+    "num_lidar_pts": 28
+  },
+  {
+    "token": "ann-sample-scene-0003-f011-ped-lot-01",
+    "sample_token": "sample-scene-0003-f011",
+    "instance_token": "sample-sce-ped-lot-01",
+    "visibility_token": "4",
+    "attribute_tokens": [],
+    "translation": [
+      11.45,
+      9.0,
+      0.88
+    ],
+    "size": [
+      0.68,
+      0.72,
+      1.76
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "num_lidar_pts": 28
+  }
+]

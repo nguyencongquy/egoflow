@@ -1,0 +1,68 @@
+reason
+geometry    35
+no_ref      16
+no_box      16
+points       3
+pass         1
+Name: count, dtype: int64
+reason                  geometry  no_box  no_ref  pass  points
+category                                                      
+human.pedestrian.adult         5       5       8     0       0
+vehicle.bus.rigid              1       5       0     0       0
+vehicle.car                   27       5       5     1       1
+vehicle.truck                  2       1       3     0       2
+                  0   1
+valid        1035.0  55
+covered       922.0  39
+passed        426.0   1
+geo           600.0   4
+tight         500.0   1
+v7            357.0   1
+V8_quality    369.0   1
+V9_cluster    398.0   1
+V10           417.0   1
+V11           426.0   1
+native_auto   623.0  24
+auto_geo      156.0   3
+auto_pass      64.0   2
+c10           571.0   4
+iou95         158.0   0
+wide          514.0   2
+score5        418.0   2
+valid only 1 covered only 2
+criteria tight  0.0  1.0
+geo            
+0.0    248   74
+1.0    174  426
+center failed 222 exclusive 1 whole w/o 1
+heading failed 67 exclusive 27 whole w/o 1
+overlap failed 281 exclusive 9 whole w/o 1
+points_match failed 289 exclusive 43 whole w/o 1
+faces failed 277 exclusive 93 whole w/o 4
+flip full 0.0 2.886579864025407e-15 self 1035.0 thin 142.0 under20 213 jumps 166
+sensitivity ref5     940.0
+ref15    896.0
+dtype: float64 [(38, 46), (13, 39)]
+proxy v native 0.208749030046497 395 0.4469378339123116 gaps invalid_reason
+count     21
+extent     9
+Name: count, dtype: int64
+near                category      move  valid  covered  geo  passed    reason  v7
+case                                                                        
+X2        vehicle.truck  0.000000     15       15   15      14    points  14
+Z117  vehicle.bus.rigid  0.108407     15       15   13      13  geometry  13
+Z19         vehicle.car  0.431669     15       15   14      13  geometry  13
+Z39         vehicle.car  0.000000     15       15   15      15      pass  15
+moving        native_auto  auto_geo  passed  covered  valid
+move                                                
+False          484       128     277      568    577
+True           139        28     149      354    458
+near fail
+case  i pattern  ratio   gap   iou  yaw   xyz  points
+  X2 22       F  0.993 0.244 0.898  0.5 0.120     144
+Z117 11     CIF  0.971 0.317 0.440  0.0 2.751     102
+Z117 14     CIF  0.955 5.079 0.501  0.5 2.387     107
+ Z19 20      IF  0.970 0.531 0.653  1.0 0.254     197
+ Z19 21       F  0.975 0.127 0.823  0.0 0.083     155
+purely moving ['Z21', 'Z52']
+log count 8

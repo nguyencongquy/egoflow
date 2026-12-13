@@ -1,0 +1,128 @@
+[
+  {
+    "token": "sample-sce-car-lead-01",
+    "category_token": "cat-car",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-car-lead-01",
+    "last_annotation_token": "ann-sample-scene-0001-f019-car-lead-01"
+  },
+  {
+    "token": "sample-sce-car-turn-02",
+    "category_token": "cat-car",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-car-turn-02",
+    "last_annotation_token": "ann-sample-scene-0001-f019-car-turn-02"
+  },
+  {
+    "token": "sample-sce-car-parked-03",
+    "category_token": "cat-car",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-car-parked-03",
+    "last_annotation_token": "ann-sample-scene-0001-f019-car-parked-03"
+  },
+  {
+    "token": "sample-sce-car-parked-04",
+    "category_token": "cat-car",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-car-parked-04",
+    "last_annotation_token": "ann-sample-scene-0001-f019-car-parked-04"
+  },
+  {
+    "token": "sample-sce-truck-01",
+    "category_token": "cat-truck",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-truck-01",
+    "last_annotation_token": "ann-sample-scene-0001-f019-truck-01"
+  },
+  {
+    "token": "sample-sce-ped-cross-01",
+    "category_token": "cat-pedestrian",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-ped-cross-01",
+    "last_annotation_token": "ann-sample-scene-0001-f019-ped-cross-01"
+  },
+  {
+    "token": "sample-sce-bike-01",
+    "category_token": "cat-bicycle",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-bike-01",
+    "last_annotation_token": "ann-sample-scene-0001-f019-bike-01"
+  },
+  {
+    "token": "sample-sce-cone-01",
+    "category_token": "cat-traffic_cone",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-cone-01",
+    "last_annotation_token": "ann-sample-scene-0001-f019-cone-01"
+  },
+  {
+    "token": "sample-sce-cone-02",
+    "category_token": "cat-traffic_cone",
+    "nbr_annotations": 20,
+    "first_annotation_token": "ann-sample-scene-0001-f000-cone-02",
+    "last_annotation_token": "ann-sample-scene-0001-f019-cone-02"
+  },
+  {
+    "token": "sample-sce-car-lane1",
+    "category_token": "cat-car",
+    "nbr_annotations": 16,
+    "first_annotation_token": "ann-sample-scene-0002-f000-car-lane1",
+    "last_annotation_token": "ann-sample-scene-0002-f015-car-lane1"
+  },
+  {
+    "token": "sample-sce-bus-lane2",
+    "category_token": "cat-bus",
+    "nbr_annotations": 16,
+    "first_annotation_token": "ann-sample-scene-0002-f000-bus-lane2",
+    "last_annotation_token": "ann-sample-scene-0002-f015-bus-lane2"
+  },
+  {
+    "token": "sample-sce-moto-lane1",
+    "category_token": "cat-motorcycle",
+    "nbr_annotations": 16,
+    "first_annotation_token": "ann-sample-scene-0002-f000-moto-lane1",
+    "last_annotation_token": "ann-sample-scene-0002-f015-moto-lane1"
+  },
+  {
+    "token": "sample-sce-car-exit-ramp",
+    "category_token": "cat-car",
+    "nbr_annotations": 11,
+    "first_annotation_token": "ann-sample-scene-0002-f000-car-exit-ramp",
+    "last_annotation_token": "ann-sample-scene-0002-f010-car-exit-ramp"
+  },
+  {
+    "token": "sample-sce-car-slot-01",
+    "category_token": "cat-car",
+    "nbr_annotations": 12,
+    "first_annotation_token": "ann-sample-scene-0003-f000-car-slot-01",
+    "last_annotation_token": "ann-sample-scene-0003-f011-car-slot-01"
+  },
+  {
+    "token": "sample-sce-car-slot-02",
+    "category_token": "cat-car",
+    "nbr_annotations": 12,
+    "first_annotation_token": "ann-sample-scene-0003-f000-car-slot-02",
+    "last_annotation_token": "ann-sample-scene-0003-f011-car-slot-02"
+  },
+  {
+    "token": "sample-sce-car-slot-03",
+    "category_token": "cat-car",
+    "nbr_annotations": 12,
+    "first_annotation_token": "ann-sample-scene-0003-f000-car-slot-03",
+    "last_annotation_token": "ann-sample-scene-0003-f011-car-slot-03"
+  },
+  {
+    "token": "sample-sce-barrier-01",
+    "category_token": "cat-barrier",
+    "nbr_annotations": 12,
+    "first_annotation_token": "ann-sample-scene-0003-f000-barrier-01",
+    "last_annotation_token": "ann-sample-scene-0003-f011-barrier-01"
+  },
+  {
+    "token": "sample-sce-ped-lot-01",
+    "category_token": "cat-pedestrian",
+    "nbr_annotations": 12,
+    "first_annotation_token": "ann-sample-scene-0003-f000-ped-lot-01",
+    "last_annotation_token": "ann-sample-scene-0003-f011-ped-lot-01"
+  }
+]

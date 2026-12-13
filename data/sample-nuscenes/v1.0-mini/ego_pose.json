@@ -1,0 +1,722 @@
+[
+  {
+    "token": "ep-sample-scene-0001-f000",
+    "timestamp": 1700000000000000,
+    "translation": [
+      4.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f001",
+    "timestamp": 1700000000500000,
+    "translation": [
+      6.1,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f002",
+    "timestamp": 1700000001000000,
+    "translation": [
+      8.2,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f003",
+    "timestamp": 1700000001500000,
+    "translation": [
+      10.3,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f004",
+    "timestamp": 1700000002000000,
+    "translation": [
+      12.4,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f005",
+    "timestamp": 1700000002500000,
+    "translation": [
+      14.5,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f006",
+    "timestamp": 1700000003000000,
+    "translation": [
+      16.6,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f007",
+    "timestamp": 1700000003500000,
+    "translation": [
+      18.7,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f008",
+    "timestamp": 1700000004000000,
+    "translation": [
+      20.8,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f009",
+    "timestamp": 1700000004500000,
+    "translation": [
+      22.9,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f010",
+    "timestamp": 1700000005000000,
+    "translation": [
+      25.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f011",
+    "timestamp": 1700000005500000,
+    "translation": [
+      27.1,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f012",
+    "timestamp": 1700000006000000,
+    "translation": [
+      29.2,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f013",
+    "timestamp": 1700000006500000,
+    "translation": [
+      31.3,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f014",
+    "timestamp": 1700000007000000,
+    "translation": [
+      33.4,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f015",
+    "timestamp": 1700000007500000,
+    "translation": [
+      35.5,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f016",
+    "timestamp": 1700000008000000,
+    "translation": [
+      37.6,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f017",
+    "timestamp": 1700000008500000,
+    "translation": [
+      39.7,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f018",
+    "timestamp": 1700000009000000,
+    "translation": [
+      41.8,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0001-f019",
+    "timestamp": 1700000009500000,
+    "translation": [
+      43.9,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f000",
+    "timestamp": 1700000100000000,
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f001",
+    "timestamp": 1700000100500000,
+    "translation": [
+      3.25,
+      0.039933,
+      0.0
+    ],
+    "rotation": [
+      0.99997188,
+      0.0,
+      0.0,
+      0.00749993
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f002",
+    "timestamp": 1700000101000000,
+    "translation": [
+      6.5,
+      0.079468,
+      0.0
+    ],
+    "rotation": [
+      0.9998875,
+      0.0,
+      0.0,
+      0.01499944
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f003",
+    "timestamp": 1700000101500000,
+    "translation": [
+      9.75,
+      0.118208,
+      0.0
+    ],
+    "rotation": [
+      0.99974689,
+      0.0,
+      0.0,
+      0.0224981
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f004",
+    "timestamp": 1700000102000000,
+    "translation": [
+      13.0,
+      0.155767,
+      0.0
+    ],
+    "rotation": [
+      0.99955003,
+      0.0,
+      0.0,
+      0.0299955
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f005",
+    "timestamp": 1700000102500000,
+    "translation": [
+      16.25,
+      0.19177,
+      0.0
+    ],
+    "rotation": [
+      0.99929696,
+      0.0,
+      0.0,
+      0.03749121
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f006",
+    "timestamp": 1700000103000000,
+    "translation": [
+      19.5,
+      0.225857,
+      0.0
+    ],
+    "rotation": [
+      0.99898767,
+      0.0,
+      0.0,
+      0.04498481
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f007",
+    "timestamp": 1700000103500000,
+    "translation": [
+      22.75,
+      0.257687,
+      0.0
+    ],
+    "rotation": [
+      0.99862219,
+      0.0,
+      0.0,
+      0.05247589
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f008",
+    "timestamp": 1700000104000000,
+    "translation": [
+      26.0,
+      0.286942,
+      0.0
+    ],
+    "rotation": [
+      0.99820054,
+      0.0,
+      0.0,
+      0.05996401
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f009",
+    "timestamp": 1700000104500000,
+    "translation": [
+      29.25,
+      0.313331,
+      0.0
+    ],
+    "rotation": [
+      0.99772274,
+      0.0,
+      0.0,
+      0.06744875
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f010",
+    "timestamp": 1700000105000000,
+    "translation": [
+      32.5,
+      0.336588,
+      0.0
+    ],
+    "rotation": [
+      0.99718882,
+      0.0,
+      0.0,
+      0.07492971
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f011",
+    "timestamp": 1700000105500000,
+    "translation": [
+      35.75,
+      0.356483,
+      0.0
+    ],
+    "rotation": [
+      0.9965988,
+      0.0,
+      0.0,
+      0.08240645
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f012",
+    "timestamp": 1700000106000000,
+    "translation": [
+      39.0,
+      0.372816,
+      0.0
+    ],
+    "rotation": [
+      0.99595273,
+      0.0,
+      0.0,
+      0.08987855
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f013",
+    "timestamp": 1700000106500000,
+    "translation": [
+      42.25,
+      0.385423,
+      0.0
+    ],
+    "rotation": [
+      0.99525064,
+      0.0,
+      0.0,
+      0.0973456
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f014",
+    "timestamp": 1700000107000000,
+    "translation": [
+      45.5,
+      0.39418,
+      0.0
+    ],
+    "rotation": [
+      0.99449256,
+      0.0,
+      0.0,
+      0.10480717
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0002-f015",
+    "timestamp": 1700000107500000,
+    "translation": [
+      48.75,
+      0.398998,
+      0.0
+    ],
+    "rotation": [
+      0.99367855,
+      0.0,
+      0.0,
+      0.11226285
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f000",
+    "timestamp": 1700000200000000,
+    "translation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f001",
+    "timestamp": 1700000200500000,
+    "translation": [
+      1.992408,
+      0.1425,
+      0.0
+    ],
+    "rotation": [
+      0.99745211,
+      0.0,
+      0.0,
+      0.07133918
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f002",
+    "timestamp": 1700000201000000,
+    "translation": [
+      3.944256,
+      0.567098,
+      0.0
+    ],
+    "rotation": [
+      0.98982144,
+      0.0,
+      0.0,
+      0.14231484
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f003",
+    "timestamp": 1700000201500000,
+    "translation": [
+      5.81581,
+      1.265152,
+      0.0
+    ],
+    "rotation": [
+      0.97714687,
+      0.0,
+      0.0,
+      0.21256529
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f004",
+    "timestamp": 1700000202000000,
+    "translation": [
+      7.568971,
+      2.222451,
+      0.0
+    ],
+    "rotation": [
+      0.95949297,
+      0.0,
+      0.0,
+      0.28173256
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f005",
+    "timestamp": 1700000202500000,
+    "translation": [
+      9.16805,
+      3.419506,
+      0.0
+    ],
+    "rotation": [
+      0.93694972,
+      0.0,
+      0.0,
+      0.34946418
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f006",
+    "timestamp": 1700000203000000,
+    "translation": [
+      10.580494,
+      4.83195,
+      0.0
+    ],
+    "rotation": [
+      0.909632,
+      0.0,
+      0.0,
+      0.41541501
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f007",
+    "timestamp": 1700000203500000,
+    "translation": [
+      11.777549,
+      6.431029,
+      0.0
+    ],
+    "rotation": [
+      0.87767899,
+      0.0,
+      0.0,
+      0.47924899
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f008",
+    "timestamp": 1700000204000000,
+    "translation": [
+      12.734848,
+      8.18419,
+      0.0
+    ],
+    "rotation": [
+      0.84125353,
+      0.0,
+      0.0,
+      0.54064082
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f009",
+    "timestamp": 1700000204500000,
+    "translation": [
+      13.432902,
+      10.055744,
+      0.0
+    ],
+    "rotation": [
+      0.80054124,
+      0.0,
+      0.0,
+      0.59927767
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f010",
+    "timestamp": 1700000205000000,
+    "translation": [
+      13.8575,
+      12.007592,
+      0.0
+    ],
+    "rotation": [
+      0.75574957,
+      0.0,
+      0.0,
+      0.65486073
+    ]
+  },
+  {
+    "token": "ep-sample-scene-0003-f011",
+    "timestamp": 1700000205500000,
+    "translation": [
+      14.0,
+      14.0,
+      0.0
+    ],
+    "rotation": [
+      0.70710678,
+      0.0,
+      0.0,
+      0.70710678
+    ]
+  }
+]

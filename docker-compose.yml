@@ -1,0 +1,19 @@
+services:
+  studio:
+    build: .
+    image: n1-02b:latest
+    ports:
+      - "127.0.0.1:${N1_PORT:-8080}:8080"
+    environment:
+      N1_HOST: "0.0.0.0"
+      N1_PORT: "8080"
+      N1_DB_PATH: "/data/studio.sqlite3"
+      N1_SAMPLE_DIR: "/data/sample-nuscenes"
+      N1_DATA_ROOT: "/data/nuscenes-mini"
+      N1_DEFAULT_STRIDE: "${N1_DEFAULT_STRIDE:-1}"
+      N1_MAX_POINTS_3D: "${N1_MAX_POINTS_3D:-25000}"
+      N1_LOG_FORMAT: "${N1_LOG_FORMAT:-text}"
+    volumes:
+      - ./data:/data
+    command: ["python", "-m", "n1_02b", "serve", "--sample"]
+    restart: unless-stopped

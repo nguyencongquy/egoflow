@@ -1,0 +1,11 @@
+# Quy tắc kiểm nhãn LiDAR cho bản quay
+
+1. Mở scan hiện tại. Xem từ trên để chọn cụm, xác định đầu xe, kiểm hai mặt đứng để căn đáy và chiều cao. Chuyển qua camera cùng vùng nhìn và khung lân cận để xác minh ID, loại và vật cản. Dùng ego pose đúng timestamp. Đừng suy chuyển động chỉ từ ảnh.
+2. Không có điểm trong hộp thì kiểm toàn bộ vùng xung quanh trước. Hộp có thể trượt, hoặc đếm nhầm nền, xe bên cạnh. Điểm trong hộp tham chiếu chỉ dùng chấm. Nhiều điểm ở một mặt vẫn có thể thiếu căn cứ cho mặt đối diện. Giữ kích thước thật của xe cứng, tránh ép Fit theo phần nhìn thấy. Kiểm nền nhiều phía trước Chạm đất.
+3. Khi bị vật chắn một phần và vẫn xác định được hình học, dùng Q, kiểm trạng thái được lưu từng khung, bỏ cờ khi hết che. Mép camera cắt xe chưa chứng minh bị che. Với che một phần nhưng không đủ 3D, ghi lý do riêng, không dựng hộp để lưu cờ.
+4. **Chỉ thấy RGB, không có điểm LiDAR hữu dụng thì không xác nhận cuboid 3D.** Chỉ ghi thiếu bằng chứng, không đánh Outside tự động. Không chiếu ngược ảnh thành nhãn. Scan lịch sử, dự báo, mask và hộp tham chiếu không thay thế quan sát hiện tại. Khi đoạn bắt buộc còn thiếu, không nghiệm thu.
+5. Mất hoàn toàn sau khi kiểm mây điểm thô và cả sáu hướng camera hoặc đã ra khỏi cảnh, đặt Outside từ khung vắng đầu tiên theo quy ước demo. Thiếu camera hoặc ID mơ hồ thì chưa kết luận. Không để hộp xuyên đoạn vắng. Khi tái xuất phải xác minh cùng ID. Xác nhận mốc cuối còn thấy và mốc tái xuất trước khi kiểm lại cả hai phía. Kiểm lịch sử, hoàn tác, mở lại và xuất.
+6. Cấm coi bin 1 của nuScenes là mất hoàn toàn. Nó gộp 0–40% trên sáu ảnh. Script prepare_research_demo.py ánh xạ 1 thành heavy tại mốc, không giải quyết chuyển trạng thái ở giữa. Proposal v0.6 tr. 6 xem ít điểm là cảnh báo. Quy ước demo giới hạn việc xác nhận mốc mới, giữ nguyên nhãn nuScenes để chấm riêng.
+7. Thoát ca khi sai ID, yaw lật đầu, đáy nổi/chìm, hộp bám xe cạnh, sai trạng thái hoặc không đủ căn cứ. Đánh dấu chưa đạt và ghi thao tác. Không xóa khung khó khỏi mẫu số.
+
+Đối chiếu [schema](https://github.com/nutonomy/nuscenes-devkit/blob/master/docs/schema_nuscenes.md), [nuScenes](https://arxiv.org/abs/1903.11027) và [CVAT Track](https://docs.cvat.ai/docs/annotation/manual-annotation/modes/track-mode-basics/). Outside tạm thời là quy ước dự án cần kiểm trên Studio.

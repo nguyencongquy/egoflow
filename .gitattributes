@@ -1,0 +1,7 @@
+* text=auto
+*.csv -text
+*.bin binary
+*.glb binary
+n1_02b/web/vendor/** linguist-vendored
+n1_02b/web/workspace/** linguist-generated
+research/** linguist-documentation

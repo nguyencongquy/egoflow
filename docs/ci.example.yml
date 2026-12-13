@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile & run unit/API tests
+        run: |
+          python -B -m compileall -q n1_02b tests
+          python -B -m unittest discover -s tests -v
+      - name: End-to-end CLI smoke test
+        run: |
+          python -B -m n1_02b sample --out /tmp/n1_smoke/sample
+          python -B -m n1_02b ingest --dataroot /tmp/n1_smoke/sample --db /tmp/n1_smoke/studio.sqlite3
+          python -B -m n1_02b import-prelabels --file /tmp/n1_smoke/sample/prelabels.json --db /tmp/n1_smoke/studio.sqlite3
+          python -B -m n1_02b stats --db /tmp/n1_smoke/studio.sqlite3
+          python -B -m n1_02b export --scene sample-urban-intersection --format standard --out /tmp/n1_smoke/export.json --db /tmp/n1_smoke/studio.sqlite3
+          python -B -m n1_02b eval --export /tmp/n1_smoke/export.json --dataroot /tmp/n1_smoke/sample
+          rm -rf /tmp/n1_smoke
+
+  frontend-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify JS ES module syntax
+        run: |
+          for f in n1_02b/web/js/*.js; do node --check "$f" || exit 1; done
+
+  docker-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image & check health endpoint
+        run: |
+          docker build -t n1-02b:ci .
+          docker run -d --rm --name n1-ci -p 18080:8080 n1-02b:ci python -m n1_02b serve --sample
+          sleep 2
+          curl -fsS http://127.0.0.1:18080/api/health
+          docker stop n1-ci

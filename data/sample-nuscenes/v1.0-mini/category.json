@@ -1,0 +1,42 @@
+[
+  {
+    "token": "cat-car",
+    "name": "vehicle.car",
+    "description": "Car"
+  },
+  {
+    "token": "cat-truck",
+    "name": "vehicle.truck",
+    "description": "Truck"
+  },
+  {
+    "token": "cat-bus",
+    "name": "vehicle.bus.rigid",
+    "description": "Bus"
+  },
+  {
+    "token": "cat-pedestrian",
+    "name": "human.pedestrian.adult",
+    "description": "Pedestrian"
+  },
+  {
+    "token": "cat-motorcycle",
+    "name": "vehicle.motorcycle",
+    "description": "Motorcycle"
+  },
+  {
+    "token": "cat-bicycle",
+    "name": "vehicle.bicycle",
+    "description": "Bicycle"
+  },
+  {
+    "token": "cat-barrier",
+    "name": "movable_object.barrier",
+    "description": "Barrier"
+  },
+  {
+    "token": "cat-traffic_cone",
+    "name": "movable_object.trafficcone",
+    "description": "Traffic Cone"
+  }
+]
