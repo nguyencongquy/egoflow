@@ -170,7 +170,10 @@ export function PaneGrid() {
                 onDragStart={(e) => e.dataTransfer.setData("application/x-egoflow-pane", pane.key)}
               >
                 <PaneIcon view={pane.key === "rgb" && measurements ? "main" : pane.key} />
-                <span>{title}</span>
+                <span className="pane-name">
+                  <span>{title}</span>
+                  {section && <span className="section-yaw" title="Góc xoay hộp (Yaw)" />}
+                </span>
               </span>
               {pane.key === "main" && (
                 <>

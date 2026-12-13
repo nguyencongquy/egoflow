@@ -119,8 +119,6 @@ export function drawSectionLabel(
     names[u][0].toUpperCase() +
     names[u].slice(1) +
     ` ${dims[u].toFixed(2)} × ${names[v]} ${dims[v].toFixed(2)} m`;
-  const yawText = v === 1 ? ` · ${angle.toFixed(1)}°` : "";
-  if (height >= 135 && !(focus?.dragging && focus.kind === "resize"))
-    label(width > ctx.measureText(size + yawText).width + 36 ? size + yawText : size, height - 25);
+  if (height >= 135 && !(focus?.dragging && focus.kind === "resize")) label(size, height - 25);
   ctx.restore();
 }

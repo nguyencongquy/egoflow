@@ -311,7 +311,10 @@ export function renderSections(studio, box) {
     const pane = c.parentElement;
     c.hidden = !view;
     pane.querySelector("p").hidden = Boolean(view);
-    const control = pane.closest(".workspace-pane")?.querySelector(".orbit-btn");
+    const header = pane.closest(".workspace-pane")?.querySelector(".pane-header");
+    const control = header?.querySelector(".orbit-btn");
+    const yawLabel = header?.querySelector(".section-yaw");
+    if (!box && yawLabel) yawLabel.textContent = "";
     if (control) control.disabled = !box;
     c.paintPreview = null;
     if (!view) {
@@ -421,6 +424,8 @@ export function renderSections(studio, box) {
           handle = drawHandles(ctx, { corners, center, depth, u, v, horizontal, dims, scale, focus });
         }
         const angle = wrap(yaw+theta);
+        const degrees = angle.toFixed(1) + "°";
+        if (yawLabel && yawLabel.textContent !== degrees) yawLabel.textContent = degrees;
         drawSectionLabel(ctx, {
           width, height, u, v, dims, offset, delta, angle, horizontal, focus, corners, handle,
           orbit: c.orbit, editable: studio._isEditable(),
