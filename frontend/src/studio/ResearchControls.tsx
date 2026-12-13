@@ -7,7 +7,7 @@ export function ResearchControls() {
       <a id="research-mode-link"></a>
       <div id="research-controls" hidden>
         <p className="research-note">
-          Tham chiếu nuScenes. Kết quả tính lại tại thời điểm chạy, chỉ để đánh giá.
+          Đối chiếu nhãn tham chiếu. Kết quả tính lại tại thời điểm chạy, chỉ để đánh giá.
         </p>
         <label>
           Thuật toán <select id="research-method"></select>

@@ -1361,13 +1361,13 @@ export class StudioController {
       const answer = await response.json();
       if (this.sceneToken !== scene || this.frameIndex !== frame || this.selectedTrackId !== box.track_id || this.draftDirty) return;
       if (answer.status !== "inspection_only") {
-        guidance.publish({text: "Chưa đủ bằng chứng. Cần hai mốc người xác nhận và dữ liệu LiDAR hỗ trợ để gợi ý."});
+        guidance.publish({text: this.frameData?.lidar_assist ? "Chưa đủ điểm hoặc đã đến giới hạn đoạn. Kiểm tra thủ công." : "Chưa đủ bằng chứng. Cần hai mốc người xác nhận và dữ liệu LiDAR hỗ trợ để gợi ý."});
         return;
       }
       guidance.publish({
-        text: "Đề xuất kiểm tra, chưa xác nhận nhãn.",
+        text: answer.engine && answer.reasons?.length ? answer.reasons[0] : "Đề xuất kiểm tra, chưa xác nhận nhãn.",
         action: {
-          label: `Mở F${answer.frame_index} (+${answer.elapsed_s.toFixed(2)} s)`,
+          label: `Mở F${answer.frame_index} (${answer.elapsed_s >= 0 ? "+" : ""}${answer.elapsed_s.toFixed(2)} s)`,
           run: () => this.loadFrame(answer.frame_index),
         },
       });
@@ -1542,14 +1542,14 @@ export class StudioController {
     renderCamera(this,box);
   }
 
-  _editDraftGeometry(box) {
+  _editDraftGeometry(box, rotation) {
     const original = this._selectedFrameBox();
     if (this.savingBox || box.frame_index !== this.frameIndex || box.track_id !== original?.track_id) return;
     this.stopPlay();
     this.draftDirty = true;
     this.draftBox = {
       ...box, center_lidar_xyz: [...box.center_lidar_xyz], size_wlh: [...box.size_wlh],
-      rotation_lidar_wxyz: lidarRotationAtYaw(original, box.yaw_lidar_deg),
+      rotation_lidar_wxyz: rotation ?? lidarRotationAtYaw(original, box.yaw_lidar_deg),
     };
     this._applyFrameDisplayFilters();
     this._populateInspectorFields(this.draftBox);
@@ -1677,17 +1677,41 @@ export class StudioController {
     }
   }
 
-  _fitDraft(groundOnly) {
+  async _fitDraft(groundOnly) {
     const box=this._selectedFrameBox();
     if (!box || !this._isEditable()) return;
     const info=document.getElementById("fit-info");
-    const fit=fitLidarBox(box,this.frameData.points_xyz,this.frameData.boxes,groundOnly);
+    const frame = this.frameData;
+    const request = this.fitRequest = Symbol();
+    let fit;
+    if (frame.lidar_assist && !groundOnly) {
+      this.stopPlay();
+      const initial = JSON.stringify(box);
+      try {
+        const response = await fetch(`/api/scenes/${encodeURIComponent(this.sceneToken)}/lidar-fit`, {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({frame_index:this.frameIndex, track_id:box.track_id,
+            nuscenes_category:box.nuscenes_category, center_xyz:box.center_lidar_xyz,
+            size_wlh:box.size_wlh, rotation_wxyz:box.rotation_lidar_wxyz,
+            track_scan:box.source==="propagated" && !this.draftDirty}),
+        });
+        fit = await response.json();
+        if (!response.ok) throw new Error(fit.message || "Không thể căn hộp");
+      } catch (err) {
+        if (frame===this.frameData && request===this.fitRequest) this._handleApiError(err);
+        return;
+      }
+      if (frame!==this.frameData || request!==this.fitRequest || this.savingBox ||
+          !this._isEditable() || initial!==JSON.stringify(this._selectedFrameBox())) return;
+    } else {
+      fit=fitLidarBox(box,frame.points_xyz,frame.boxes,groundOnly);
+    }
     if (!fit.accepted) {
       info.textContent=fit.reason;
       return;
     }
     const before={box,draft:this.draftBox,dirty:this.draftDirty};
-    this._editDraftGeometry({...box,center_lidar_xyz:fit.center,yaw_lidar_deg:fit.yaw});
+    this._editDraftGeometry({...box,center_lidar_xyz:fit.center,size_wlh:fit.size ?? box.size_wlh,yaw_lidar_deg:fit.yaw}, fit.rotation);
     this.fitCompare={before,after:this.draftBox,showBefore:false};
     document.getElementById("btn-compare-fit").textContent="Trước khi căn";
     document.getElementById("btn-compare-fit").hidden=false;

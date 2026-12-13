@@ -142,6 +142,11 @@ def plan_track_predictions(
             edited_frame_index=edited_frame_index,
         )
     extrapolated = compute_bounded_extrapolation(frames, tboxes, absences, end_frame=extrapolation_end)
+    from n1_02b.lidar_assist import enabled
+    if scene.curve_mode == "auto" and enabled(scene):
+        from egoflow_lidar.runtime import refine_specs
+        to_upsert = refine_specs(scene, frames, tboxes, to_upsert, "interval")
+        extrapolated = refine_specs(scene, frames, tboxes, extrapolated, "forecast")
     predicted = {spec.frame_index for spec in extrapolated}
     previous = {
         b.frame_index: b for b in tboxes

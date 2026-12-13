@@ -31,11 +31,11 @@ Tải [nuScenes mini](https://www.nuscenes.org/download) theo điều khoản c�
 
 ```bash
 mkdir -p artifacts/demo/demo_database
-uv run --project backend python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo
-N1_RESEARCH_DATA="$PWD/artifacts/demo/scenarios" uv run --project backend python -B -m n1_02b serve --db artifacts/demo/demo_database/verified.sqlite3 --port 8080
+uv run --project backend --extra lidar python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo
+N1_RESEARCH_DATA="$PWD/artifacts/demo/scenarios" uv run --project backend --extra lidar python -B -m n1_02b serve --db artifacts/demo/demo_database/verified.sqlite3 --port 8080
 ```
 
-Các cảnh nghiên cứu có mốc tham chiếu cài sẵn để đối chiếu. Dùng cảnh trống khi cần đo thao tác người thật. Không di chuyển thư mục cảm biến sau khi dựng vì đường dẫn được lưu trong SQLite. Git không mang theo trạng thái chỉnh sửa của một máy.
+Mỗi ca demo có một mốc đầu đã QC. Chế độ đánh giá đọc mốc riêng để so sánh. [Xem 8 ca, thuật toán và kết quả trước/sau](docs/STUDIO_QC_VI.md). Dùng cảnh trống khi cần đo thao tác người thật. Không di chuyển thư mục cảm biến sau khi dựng vì đường dẫn được lưu trong SQLite. Git không mang theo trạng thái chỉnh sửa của một máy.
 
 ## Bản đồ dự án
 

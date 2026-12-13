@@ -13,6 +13,7 @@ from typing import Any, Mapping, Sequence
 import uuid
 
 from n1_02b.config import AppConfig
+from n1_02b import lidar_assist
 from n1_02b.contract import (
     QuatWXYZ,
     Vec3,
@@ -738,6 +739,7 @@ class StudioService:
             "sensor_available": sensor_avail,
             "frame": frame_dict,
             "boxes": [serialize_box_for_frame(b, frame) for b in frame_boxes],
+            "lidar_assist": lidar_assist.enabled(scene),
             "previews": frame_previews(
                 frame, all_boxes, {b.track_id for b in frame_boxes}, absences, all_frames,
                 Path(scene.dataroot) if scene.scene_token == "sample-scene-0002" and scene.dataroot else None,
@@ -3710,6 +3712,23 @@ class StudioService:
         qc["review_unit_summary"] = summarize_units(units, len(qc["warnings"]))
         return qc
 
+    def lidar_fit_preview(self, token: str, payload: dict) -> dict:
+        scene = self._require_scene(token)
+        frame = self._require_frame(scene.scene_token, payload.get("frame_index"))
+        if not lidar_assist.enabled(scene) or not self._frame_sensor_available(scene, frame):
+            return {"accepted": False, "reason": "Không có scan LiDAR."}
+        from egoflow_lidar.runtime import fit, track_hint
+        geometry = self._parse_box_geometry({**payload, "frame": "lidar"}, frame, default_size=(1, 1, 1))
+        cat = str(payload.get("nuscenes_category", ""))
+        if payload.get("track_scan") is True:
+            tid = str(payload.get("track_id", ""))
+            boxes = self.store.list_track_boxes(scene.scene_token, tid)
+            gaps = self.store.list_absence_intervals(scene.scene_token, track_id=tid)
+            hint = track_hint(scene, self.store.list_frames(scene.scene_token), boxes, gaps, frame)
+            if hint:
+                return hint
+        return fit(scene, frame, geometry, cat)
+
     def suggest_review(self, scene_token: str, track: str, frame_index: int) -> dict:
         scene = self._require_scene(scene_token)
         frame = self._require_frame(scene.scene_token, frame_index)
@@ -3721,6 +3740,22 @@ class StudioService:
         absences = self.store.list_absence_intervals(scene.scene_token, track_id=track)
         next_absence = min((a.start_frame for a in absences if a.start_frame > frame_index), default=scene.frame_count)
         following = [f for f in following if f.frame_index < next_absence]
+        if lidar_assist.enabled(scene):
+            from egoflow_lidar.runtime import guide, review_hint
+            boxes = self.store.list_track_boxes(scene.scene_token, track)
+            frames = self.store.list_frames(scene.scene_token)
+            if len(history) >= 2:
+                hint = review_hint(scene, frames, boxes, absences, history[-2], history[-1])
+                if hint:
+                    return hint
+            future = [b.frame_index for b in boxes
+                      if b.source == "keyframe" and b.frame_index > frame_index]
+            stop = min([next_absence, *future]) - 1
+            limit = history[0].attributes.get("demo_end")
+            if isinstance(limit, int):
+                stop = min(stop, limit)
+            recommendation = guide(scene, frames, history[-1], stop)
+            return recommendation or {"status": "insufficient_evidence", "reasons": ["scan_support"]}
         if len(history) >= 2:
             from n1_02b.gap_calibration import recommend_deployable_interval
             prior, last = history[-2:]

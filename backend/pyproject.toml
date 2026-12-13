@@ -14,8 +14,11 @@ dependencies = []
 n1-02b = "n1_02b.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["n1_02b", "n1_02b.*"]
+include = ["n1_02b", "n1_02b.*", "egoflow_lidar"]
 namespaces = false
 
 [tool.setuptools.package-data]
 n1_02b = ["data/models/*.json"]
+
+[project.optional-dependencies]
+lidar = ["numpy>=1.26,<3", "scipy>=1.12,<2"]

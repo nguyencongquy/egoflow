@@ -120,6 +120,10 @@ class ResearchBench:
     def __init__(self, root: Path):
         self.root = root
         self.catalog = json.loads((root / "catalog.json").read_text())
+        from .lidar_assist import available
+        if not available():
+            for case in self.catalog["cases"]:
+                case["methods"] = [m for m in case["methods"] if m not in ("v7_interval", "v6_forecast")]
         self.cases = {case["id"]: case for case in self.catalog["cases"]}
 
     @classmethod
@@ -132,6 +136,8 @@ class ResearchBench:
         from .independent_scorer import ScorerBox
 
         case = self.cases[case_id]
+        if case.get("outside"):
+            raise ValueError("Không nối qua khoảng ngoài cảnh.")
         rows = json.loads((self.root / "references" / f"{case_id}.json").read_text())
         boxes = [
             ScorerBox(r["scene_token"], r["scene_name"], r["frame_index"], r["sample_token"],
@@ -170,7 +176,7 @@ class ResearchBench:
             if cutoff is not None:
                 anchors = [a for a in anchors if a.frame_index <= cutoff]
         else:
-            frames_for_input = [*case["anchors"]]
+            frames_for_input = list(case.get("benchmark_anchors", case["anchors"]))
             if outer and method in ("dynamic", "c07_ma", "c09_ma"):
                 frames_for_input.extend(case["outer_anchors"])
             anchors = [seeded_by_frame[i] for i in frames_for_input]
@@ -184,16 +190,42 @@ class ResearchBench:
             inside = [a for a in current if start <= a.frame_index <= end]
             if not inside or (inside[0].frame_index, inside[-1].frame_index) != (start, end):
                 raise ValueError(f"Cần đủ mốc F{start} và F{end}.")
-            wanted = [i for i in range(start+1, end) if i not in {a.frame_index for a in inside}]
+            wanted = [
+                i for a, b in zip(inside, inside[1:])
+                if not any(a.frame_index <= hi and b.frame_index >= lo for lo, hi in case.get("outside", []))
+                for i in range(a.frame_index + 1, b.frame_index)
+            ]
         queries = {
             i: TargetQuery(scene_token, i, frames[i].sample_token, frames[i].timestamp_us, case["track_id"])
             for i in wanted
         }
         category = case["category"]
         info = []
+        def assist(rows, pair, mode):
+            from .lidar_assist import enabled
+            if not enabled(scene) or len(pair) != 2:
+                raise ValueError("Cần bật LiDAR và có đủ hai mốc.")
+            from egoflow_lidar.runtime import Pair, SCAN_ERRORS, geom
+            try:
+                engine = Pair(scene, frames, *pair, category)
+            except SCAN_ERRORS:
+                engine = None
+            for row in rows:
+                try:
+                    result = engine and engine.compute(row.frame_index, mode, geom(row))
+                except SCAN_ERRORS:
+                    result = None
+                if result:
+                    yield replace(row, center_xyz=result[0], size_wlh=result[1], rotation_wxyz=result[2],
+                                  method_requested=method, method_used=method, fallback_reason=None)
+                else:
+                    yield replace(row, method_requested=method, fallback_reason="insufficient_scan_support")
+
         def run(which):
             if cutoff is not None:
-                output, diag = forecast(which, current, list(queries.values()), category)
+                output, diag = forecast("cv" if which == "v6_forecast" else which, current, list(queries.values()), category)
+                if which == "v6_forecast":
+                    output = list(assist(output, current[-2:], "forecast"))
                 if which == method:
                     info.append(diag)
                 return output
@@ -216,8 +248,10 @@ class ResearchBench:
                     original = case["original_scene_token"]
                     refinement_anchors = [replace(a, scene_token=original) for a in refinement_anchors]
                     ts = [replace(q, scene_token=original) for q in ts]
-                preds, diag = interpolate(which, refinement_anchors, ts, category,
+                preds, diag = interpolate("auto" if which == "v7_interval" else which, refinement_anchors, ts, category,
                                           neighbors=neighbors, sensor_root=sensor_root, frames=frames)
+                if which == "v7_interval":
+                    preds = list(assist(preds, refinement_anchors, "interval"))
                 output.extend(preds)
                 if which == method:
                     info.append(diag)

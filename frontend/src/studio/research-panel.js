@@ -4,18 +4,20 @@ import { renderCamera } from "./projections.js";
 const METHODS = {
   linear: "Linear", auto: "Hermite tự động", dynamic: "Dynamic Multi-Anchor",
   c07_ma: "C07 Kinematic", c09_2a: "C09 GBDT 2 mốc", c09_ma: "C09 GBDT nhiều mốc",
+  v7_interval: "V7 · Nội suy LiDAR", v6_forecast: "V6 · Dự báo ngoại tuyến",
   hold: "Giữ vị trí global", cv: "Vận tốc không đổi", imm_adaptive: "IMM thích nghi (thử nghiệm)",
   wp4_2hz: "WP4 LiDAR 2 Hz (thử nghiệm)", wp4_20hz: "WP4 LiDAR 20 Hz (thử nghiệm)",
 };
 
 const HELP = {
   static: "So sánh tâm global và tâm LiDAR khi xe tải gần đứng yên nhưng ego di chuyển.",
-  long_gap: "Xem 22 khung giữa hai mốc cách 11,5 s. Nhiều khung thiếu điểm, cần đối chiếu RGB.",
-  turn: "So sánh Linear, Hermite, Dynamic, C07 và C09 với 2 mốc. Bật mốc ngoài đoạn để thử ngân sách 4 mốc.",
+  bus: "Kiểm tra hai đầu xe buýt và đáy hộp trên LiDAR.",
+  long_gap: "Kiểm tra mốc đề xuất và rà lại các khung giữa hai mốc.",
+  turn: "So sánh Linear, Hermite, Dynamic, C07 và C09 với 2 mốc. Kiểm tra hướng xe khi vào cua.",
   speed_change: "Xem các vị trí lệch khi vận tốc thay đổi dù có đủ hai mốc.",
   occlusion: "Theo cùng instance qua đoạn ít điểm. Thiếu điểm không đồng nghĩa vật thể biến mất.",
-  vru: "Đổi hướng và hộp nhỏ làm IoU nhạy với sai số. Dùng kết quả để chọn khung kiểm tra.",
-  forward: "Khóa lịch sử tại mốc cuối. Dữ liệu nhãn F+1–F+10 chỉ dùng để chấm điểm.",
+  vru: "Ít điểm và hộp nhỏ làm IoU nhạy với sai số. Dùng kết quả để chọn khung kiểm tra.",
+  forward: "Xác nhận thêm F20 sau F19. Dự báo dùng hai mốc lịch sử, không dùng scan tương lai.",
   correction: "So sánh mốc tham chiếu, sửa hộp trong workspace, đặt mốc K rồi chạy lại bằng mốc đang lưu.",
 };
 
@@ -60,25 +62,26 @@ export class ResearchPanel {
     byId("research-panel").hidden = false;
     byId("research-panel").open = true;
     byId("research-controls").hidden = !this.benchmark;
+    const anchors = this.benchmark ? (c.benchmark_anchors ?? c.anchors) : c.anchors;
     byId("research-summary").replaceChildren(
       el("p", {class:"research-case-title"},c.title),
-      el("p", {},HELP[c.kind]),
+      el("p", {},c.outside?.length ? "Outside F4–F5. Kiểm tra riêng F0–F2 và F8–F13." : c.kind === "forward" && c.cutoff !== 20 ? `Khóa lịch sử tại F${c.cutoff}.` : HELP[c.kind]),
       el("p", {},`${c.scene} · ${c.category} · F${c.range[0]}–F${c.range[1]} · ${display(c.profile.range_seconds)} s`),
-      el("p", {class:"research-note"},`Mốc tham chiếu · F${c.anchors.join(", F")} · ${c.track_id}`),
+      el("p", {class:"research-note"},`Mốc tham chiếu · F${anchors.join(", F")} · ${c.track_id}`),
       el("div",{id:"research-runtime-meta"})
     );
     byId("research-mode-link").textContent = this.benchmark ? "Về demo chỉnh nhãn" : "So sánh thuật toán";
     byId("research-mode-link").href = route(c.scene_token,this.benchmark ? "guide" : "benchmark");
-    byId("research-anchors").replaceChildren(...c.anchors.map(i =>
+    byId("research-anchors").replaceChildren(...anchors.map(i =>
       el("button",{class:"btn btn-xs",type:"button",onclick:()=>this.jump(i)},`Mốc F${i}`)));
     byId("research-method").replaceChildren(...c.methods.map(id=>el("option",{value:id},METHODS[id]||id)));
-    byId("research-method").value = c.cutoff == null ? "auto" : "cv";
+    byId("research-method").value = c.methods[0].startsWith("v") ? c.methods[0] : (c.cutoff == null ? "auto" : "cv");
     byId("research-input").value = "seeded";
     byId("research-outer").checked = false;
     byId("research-outer").disabled = !c.outer_anchors.length;
     byId("research-result").textContent = "";
     byId("research-oracle-result").textContent = "";
-    byId("research-oracle").hidden = c.cutoff != null;
+    byId("research-oracle").hidden = c.cutoff != null || !!c.outside?.length;
     byId("research-run").disabled = false;
     byId("research-worst").hidden = true;
     document.querySelector('[data-lidar-mode="annotation"]').click();
@@ -178,9 +181,9 @@ export class ResearchPanel {
       const anchors = prov.anchor_frame_indices || seg?.anchor_frames || [];
       const span = seg ? ` · ${display(seg.span_s)} s · ${Math.max(0,seg.end_frame-seg.start_frame-1)} khung giữa mốc` : "";
       meta.replaceChildren(
-        el("p",{},`Yêu cầu: ${prov.method_requested || "—"} · Thực tế: ${box?.method_used || "—"}`),
+        el("p",{},`Yêu cầu: ${prov.method_requested || "—"} · Thực tế: ${box?.attributes?.lidar_assist || box?.method_used || "—"}`),
         el("p",{},`Mốc: ${anchors.map(i=>"F"+i).join(", ") || "—"}${span}`),
-        el("p",{},`Độ tin cậy: ${display(seg?.est_all_pass_prob_095)} · Khung kiểm tra: ${seg?.suggested_review_frame == null ? "—" : "F"+seg.suggested_review_frame}`),
+        el("p",{},`Độ tin cậy: ${display(box?.attributes?.lidar_assist ? null : seg?.est_all_pass_prob_095)} · Khung kiểm tra: ${seg?.suggested_review_frame == null ? "—" : "F"+seg.suggested_review_frame}`),
         ...(prov.fallback_reason ? [el("p",{},`Fallback: ${prov.fallback_reason}`)] : []),
         ...(seg?.suggested_review_frame == null ? [] : [el("button", {
           type:"button", class:"btn btn-xs", onclick:()=>this.jump(seg.suggested_review_frame,true),

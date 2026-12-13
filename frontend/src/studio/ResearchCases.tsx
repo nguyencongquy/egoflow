@@ -9,17 +9,18 @@ interface ResearchCase {
   range?: [number, number];
   profile: { range_seconds: number };
   anchors: number[];
+  benchmark_anchors?: number[];
 }
 
 const modes = {
   clean: ["Gán nhãn", "Cảnh thật, SQLite riêng, bắt đầu với 0 hộp."],
   guide: [
     "Demo nghiên cứu",
-    "Chọn một ca rồi bấm Mốc F… để bắt đầu ở đầu hoặc cuối đoạn. Các mốc dựng sẵn lấy từ tham chiếu nuScenes.",
+    "Chọn một ca để kiểm tra mốc đầu trên LiDAR. Dùng Đề xuất khung kiểm tra trước khi đặt mốc tiếp theo.",
   ],
   benchmark: [
     "Đánh giá thuật toán",
-    "Tính lại dự đoán và đối chiếu với tham chiếu nuScenes trong cùng workspace.",
+    "Tính lại dự đoán và đối chiếu với nhãn tham chiếu trong cùng workspace.",
   ],
 };
 
@@ -61,7 +62,7 @@ export function ResearchCases() {
             </strong>
             <span>
               {c.range
-                ? `${c.scene} · F${c.range[0]}–F${c.range[1]} · ${c.profile.range_seconds.toLocaleString("vi-VN", { maximumFractionDigits: 3 })} s · Mốc F${c.anchors.join(", F")}`
+                ? `${c.scene} · F${c.range[0]}–F${c.range[1]} · ${c.profile.range_seconds.toLocaleString("vi-VN", { maximumFractionDigits: 3 })} s · Mốc F${(mode === "benchmark" ? c.benchmark_anchors ?? c.anchors : c.anchors).join(", F")}`
                 : "Bắt đầu từ hộp đầu tiên"}
             </span>
           </a>

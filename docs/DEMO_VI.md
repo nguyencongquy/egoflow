@@ -45,4 +45,4 @@ EgoFlow có thể tạo các hộp nháp từ hai mốc và cho phép người d
 
 Đã kiểm tra 48 khung LiDAR qua API và thao tác trên trình duyệt ở ba cảnh mô phỏng bằng SQLite riêng. Đây là kiểm tra chức năng. Ba cảnh không có ảnh RGB thật. Chưa chạy tám ca nuScenes và hai cảnh trống do thiếu dữ liệu cảm biến gốc. Các số liệu nghiên cứu ở trên được đọc từ kết quả đã lưu.
 
-Khi có bộ dữ liệu thật, dùng [hướng dẫn dựng demo](../README.md) với thư mục đầu ra mới. Thử lần lượt các ca xe đứng yên, nội suy dài, vào cua, đổi tốc độ, che khuất, người đi bộ và bổ sung mốc. Với ca 07 dự đoán tiến, chỉ dùng lịch sử tới F19 để dự đoán. Giữ các khung sau F19 riêng cho bước chấm.
+Dựng [8 ca QC](STUDIO_QC_VI.md) bằng lệnh trong README với thư mục mới. Ca 07 dùng F19 và F20 làm lịch sử. Dự báo từ F21. Chỉ dùng scan F21 khi chuyển sang bước bám xe.

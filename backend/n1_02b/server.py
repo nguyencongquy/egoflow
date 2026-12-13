@@ -306,6 +306,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 return
             case = bench.cases.get(segs[2])
             if case is not None and len(segs) == 4 and segs[3] == "oracle":
+                if case.get("outside"):
+                    raise BadRequestError("disconnected_interval", "Không nối qua khoảng ngoài cảnh.")
                 self._send_json(HTTPStatus.OK, bench.oracle(segs[2]))
                 return
             if case is None or len(segs) != 3:
@@ -454,6 +456,9 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             if segs[3:] == ["segments", "batch-review"]:
                 body = self._inject_actor_headers(self._read_json_body())
                 self._send_json(HTTPStatus.OK, svc.batch_review_segments(token, body))
+                return
+            if segs[3:] == ["lidar-fit"]:
+                self._send_json(HTTPStatus.OK, svc.lidar_fit_preview(token, self._read_json_body()))
                 return
             if segs[3:] == ["boxes"]:
                 body = self._inject_actor_headers(self._read_json_body())
