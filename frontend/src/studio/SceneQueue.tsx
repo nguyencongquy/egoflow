@@ -92,6 +92,7 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
             </p>
           </div>
           <div className="queue-actions">
+            <a className="btn" href="/dashboard.html"><BarChartOutlined /> Benchmark</a>
             <button
               className="btn"
               type="button"

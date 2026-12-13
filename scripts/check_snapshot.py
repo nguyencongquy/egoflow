@@ -64,14 +64,14 @@ def smoke():
                         return content
 
                 get("/api/health")
-                for page in ("/", "/studio.html"):
+                for page in ("/", "/studio.html", "/dashboard.html"):
                     html = get(page).decode("utf-8")
                     assets = re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"', html)
                     for suffix in (".js", ".css"):
                         require(any(path.endswith(suffix) for path in assets), f"{page} lacks Vite {suffix}")
                     for path in assets:
                         get(path)
-                print("Studio OK · sample, API, both Vite pages and their bundles")
+                print("Studio OK · sample, API, home, Studio and dashboard bundles")
             finally:
                 server.terminate()
                 server.wait(timeout=10)

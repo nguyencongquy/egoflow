@@ -28,6 +28,8 @@ WORKDIR /app/frontend
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
+COPY dashboard-data/*.json /app/dashboard-data/
+COPY research/v8_v11_metrics.json /app/research/
 RUN npm run build
 
 FROM backend AS studio

@@ -11,6 +11,7 @@ export function HomeHeader() {
           <a className="home-nav-link" href="#chapter-data">
             Kết quả
           </a>
+          <a className="home-nav-link" href="/dashboard.html">Benchmark LiDAR</a>
         </nav>
       </div>
     </header>

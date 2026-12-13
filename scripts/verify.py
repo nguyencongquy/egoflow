@@ -18,6 +18,8 @@ def main() -> int:
     commands = (
         (*python, "unittest", "discover", "-s", "tests", "-t", "."),
         (node, "--test", "tests/web.test.mjs"),
+        (*python, "scripts.build_dashboard_data", "--check"),
+        (*python, "scripts.check_v8_v11"),
         (*python, "scripts.check_snapshot"),
     )
     env = os.environ.copy()

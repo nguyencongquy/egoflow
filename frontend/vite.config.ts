@@ -12,7 +12,7 @@ export default defineConfig(({ mode }) => {
     preview: { host: "127.0.0.1", proxy },
     build: {
       rollupOptions: {
-        input: { home: local("index.html"), studio: local("studio.html") },
+        input: { home: local("index.html"), studio: local("studio.html"), dashboard: local("dashboard.html") },
         onwarn(warning, warn) {
           if (warning.code !== "MODULE_LEVEL_DIRECTIVE" || !warning.message.includes('"use client"')) warn(warning);
         },

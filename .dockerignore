@@ -11,4 +11,8 @@
 !frontend/src/**
 !frontend/public/
 !frontend/public/**
+!dashboard-data/
+!dashboard-data/*.json
+!research/
+!research/v8_v11_metrics.json
 **/__pycache__/
