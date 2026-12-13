@@ -4,6 +4,8 @@ Studio hỗ trợ gán nhãn theo Track ID, bù chuyển động xe thu dữ li�
 
 **[Những vấn đề chưa giải quyết](docs/LIMITATIONS_VI.md)** · [Kiểm toán 71 đoạn](research/Audit_before_V12/AUDIT_VI.md) · [Mã nghiên cứu](research/README.md) · [Nguồn tài nguyên](docs/attribution.md)
 
+[Kiến trúc đề xuất kết hợp Studio với V8–V11](docs/ARCHITECTURE_V8_V11_VI.md)
+
 ## Chạy Studio
 
 Cần Python 3.10 trở lên. Bản dựng giao diện đã có sẵn. Không cần Node để chạy demo mẫu.
