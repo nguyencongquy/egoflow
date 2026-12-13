@@ -73,7 +73,7 @@ export function StudioApp() {
 
   return (
     <WorkspaceTheme>
-      <ToastRegion />
+      <ToastRegion editing={editing} />
       <StudioHeader active={editing} onRole={changeRole} />
       <SceneQueue active={ready && !editing} role={role} />
       <Editor active={editing} />

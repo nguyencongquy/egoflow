@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 interface Toast {
   id: number;
@@ -6,7 +7,7 @@ interface Toast {
   kind: string;
 }
 
-export function ToastRegion() {
+export function ToastRegion({ editing }: { editing: boolean }) {
   const [items, setItems] = useState<Toast[]>([]);
   useEffect(() => {
     const timers = new Set<number>();
@@ -25,7 +26,7 @@ export function ToastRegion() {
       timers.forEach((id) => window.clearTimeout(id));
     };
   }, []);
-  return (
+  const region = (
     <div id="toast-region" className="toast-region" aria-live="polite" aria-atomic="true">
       {items.map((item) => (
         <div key={item.id} className="toast" data-kind={item.kind}>
@@ -34,4 +35,6 @@ export function ToastRegion() {
       ))}
     </div>
   );
+  const grid = editing && document.getElementById("workspace-grid");
+  return grid ? createPortal(region, grid) : region;
 }

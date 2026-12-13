@@ -48,12 +48,18 @@ body[data-route="studio"] :focus-visible {outline:2px solid #218d86;outline-offs
 @media(max-width:1023px) {
   body[data-route="studio"] .studio-workspace {position:relative;grid-template-columns:var(--tool-width) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   .studio-workspace>.grip {display:none}
-  .workspace-sidebar {position:absolute;right:0;top:0;bottom:0;width:min(320px,55vw);z-index:12;box-shadow:-2px 0 12px #18243840}
+  .studio-workspace:not(.sidebar-collapsed) {--sidebar-overlay:min(320px,55vw)}
+  .workspace-sidebar {position:absolute;right:0;top:0;bottom:0;width:var(--sidebar-overlay);z-index:12;box-shadow:-2px 0 12px #18243840}
 }
 .pane-source[id^="pane-"] {position:relative}
 .pane-source[id^="pane-"] canvas {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:100%;width:auto;max-width:100%}
-body[data-route="studio"] .toast-region {inset:58px 12px auto auto;max-width:min(300px,90vw);pointer-events:none}
-body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wrap:anywhere}
+#workspace-grid .toast-region {
+  position:absolute;
+  inset:min(100px, 25%) calc(var(--sidebar-overlay, 0px) + 12px) auto 12px;
+  align-items:center;
+  z-index:11;
+}
+#workspace-grid .toast {max-width:min(400px, 100%);pointer-events:none;overflow-wrap:anywhere}
 
 /* Three.js LiDAR pane. Keep camera controls outside the pointer surface. */
 #three-wrap .three-mount > canvas {display:block;width:100%;height:100%;cursor:grab;touch-action:none}
