@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { CheckOutlined, SearchOutlined } from "@ant-design/icons";
-import { BatchPreview, SegmentLists, QualityLists } from "./ReviewLists";
+import { SegmentLists, QualityLists } from "./ReviewLists";
 import { classChoices, trackRows } from "./editorState";
 import { getClassColor, trackName } from "./state.js";
 
@@ -202,38 +202,6 @@ function ClassList() {
 function Segments() {
   return (
     <section id="panel-segments" role="tabpanel" aria-labelledby="tab-segments" className="rail-panel" hidden>
-      <div className="panel-controls batch-controls">
-        <div className="section-label">Duyệt theo nhóm</div>
-        <div className="field-grid-2">
-          <label className="field-stack">
-            <span>Lớp vật thể</span>
-            <select id="batch-filter-class" className="select-compact">
-              <option value="all">Tất cả lớp</option>
-            </select>
-          </label>
-          <label className="field-stack">
-            <span>Rủi ro tối đa</span>
-            <input
-              id="batch-filter-max-risk"
-              type="number"
-              min="0"
-              max="1"
-              step="0.05"
-              defaultValue="0.40"
-              className="input-compact tabular"
-            />
-          </label>
-        </div>
-        <div className="batch-btn-row">
-          <button id="btn-batch-preview" type="button" className="btn btn-xs">
-            Xem trước
-          </button>
-          <button id="btn-batch-apply" type="button" className="btn btn-xs btn-primary">
-            Duyệt nhóm
-          </button>
-        </div>
-        <BatchPreview />
-      </div>
       <SegmentLists />
     </section>
   );

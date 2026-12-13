@@ -6,6 +6,7 @@ import "./workspace.css";
 import "./controls.css";
 import "./panes.css";
 import "./sidebar.css";
+import "./review.css";
 import "./queue.css";
 import "./dialogs.css";
 

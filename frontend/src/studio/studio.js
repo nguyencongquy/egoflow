@@ -1,4 +1,4 @@
-import { playback, lidarOnlyFrame, classChoices, guidance, auditRows, timeline, workflow, trackRows, quality, inspection, segments, sceneMetrics, batchPreview } from "./editorState";
+import { playback, lidarOnlyFrame, classChoices, guidance, auditRows, timeline, workflow, trackRows, quality, inspection, segments, sceneMetrics } from "./editorState";
 import { fitLidarBox } from "./lidar-fit.js";
 import {renderCamera, renderSections} from "./projections.js";
 /* 3D Labeling Studio, Risk-Ranked Segment Review & QA/QC controller (#/scenes/<token>). */
@@ -145,10 +145,6 @@ export class StudioController {
     document.getElementById("btn-accept-scene-prelabels")?.addEventListener("click", async () =>
       await confirmAction("Duyệt gợi ý toàn cảnh?", "Mọi gợi ý trong tất cả khung hình sẽ thành mốc.", "Duyệt toàn cảnh") && this._runTrackOp({ op: "accept_prelabels", scope: "scene", keyframe_stride: 1 }),
     );
-
-    // Scoped batch approval preview & apply
-    document.getElementById("btn-batch-preview")?.addEventListener("click", () => this._runBatchReview(true));
-    document.getElementById("btn-batch-apply")?.addEventListener("click", () => this._runBatchReview(false));
 
     const bindAutoInterp = (id) => {
       document.getElementById(id)?.addEventListener("change", (ev) =>
@@ -581,7 +577,7 @@ export class StudioController {
     workflow.publish(null);
     timeline.publish(null);
     trackRows.publish(null);
-    for (const panel of [inspection, quality, segments, sceneMetrics, batchPreview]) panel.publish(null);
+    for (const panel of [inspection, quality, segments, sceneMetrics]) panel.publish(null);
     this.research.leave();
     this.stopPlay();
     this.frameAbort?.abort();
@@ -711,18 +707,6 @@ export class StudioController {
       trackSel.value = this.classFilter;
     }
 
-    const batchSel = document.getElementById("batch-filter-class");
-    if (batchSel) {
-      const prevB = batchSel.value || "all";
-      clearChildren(batchSel);
-      batchSel.appendChild(el("option", { value: "all" }, "All classes"));
-      for (const cat of categories) {
-        batchSel.appendChild(el("option", { value: cat }, `${cat} (${counts[cat]})`));
-      }
-      batchSel.value = [...batchSel.options].some((o) => o.value === prevB) ? prevB : "all";
-    }
-
-    // Ensure any custom categories present in scene are selectable in Inspector
     this._populateClassSelect(categories);
   }
 
@@ -1084,9 +1068,6 @@ export class StudioController {
     document.getElementById("btn-undo").disabled = !editable || !this.sceneData.undo_available;
     const discBtn = document.getElementById("btn-discover-intermediate");
     if (discBtn) discBtn.disabled = !editable;
-    const batchApplyBtn = document.getElementById("btn-batch-apply");
-    if (batchApplyBtn) batchApplyBtn.disabled = !editable;
-
     for (const id of ["toggle-auto-interp", "toggle-auto-interp-active"]) {
       const elNode = document.getElementById(id);
       if (elNode) elNode.checked = Boolean(sc.auto_interpolate);
@@ -1147,6 +1128,19 @@ export class StudioController {
     });
   }
 
+  _reviewContext() {
+    return {
+      scene: this.sceneToken,
+      names: new Map(this.sceneData.tracks.map(t => [t.track_id, trackName(t)])),
+      jump: (id, frame) => {
+        if (!this.allowNavigation()) return;
+        this.stopPlay();
+        this.selectedTrackId = id || null;
+        this.loadFrame(frame);
+      },
+    };
+  }
+
   _renderSegmentsPanel() {
     const segs = this.segmentsData?.segments || [];
     const summary = this.segmentsData?.summary || {};
@@ -1156,13 +1150,18 @@ export class StudioController {
 
     const tabCount = document.getElementById("segments-count");
     if (tabCount) tabCount.textContent = String(summary.unreviewed_segments ?? segs.length);
+    const scene = this.sceneData;
+    const context = this._reviewContext();
+    const counts = scene.class_counts_scene || {};
     segments.publish({
+      ...context,
+      revision: scene.scene.revision,
+      categories: Object.keys(counts).sort().map(value => ({
+        value, label: (value === "proposal.class_agnostic" ? "Chưa phân lớp" : formatCategoryShort(value)) + " (" + counts[value] + ")",
+      })),
+      review: (category, risk, preview) => this._runBatchReview(context.scene, scene.scene.revision, category, risk, preview),
       list: segs, candidates: reids, intermediate: intermediates, editable,
       unreviewed: summary.unreviewed_segments ?? 0,
-      jump: (id, frame) => {
-        this.selectedTrackId = id;
-        this.loadFrame(frame);
-      },
       resolve: (candidate, action) => this._runTrackOp({
         op: "resolve_reid", track_id: candidate.track_id, target_track_id: candidate.target_track_id, action,
       }),
@@ -1172,34 +1171,30 @@ export class StudioController {
     });
   }
 
-  async _runBatchReview(preview) {
-    if (!this.sceneData) return;
-    const clsVal = document.getElementById("batch-filter-class")?.value || "all";
-    const maxRiskRaw = Number(document.getElementById("batch-filter-max-risk")?.value);
-    const payload = {
-      preview: Boolean(preview),
-      action: "approve",
-      max_risk_score: Number.isFinite(maxRiskRaw) ? maxRiskRaw : 1.0,
-    };
-    if (clsVal !== "all") {
-      payload.class_names = [clsVal];
-    }
-    if (!preview) {
-      payload.base_revision = this.sceneData.scene.revision;
+  async _runBatchReview(token, revision, category, risk, preview) {
+    const current = () => token === this.sceneToken && revision === this.sceneData?.scene.revision;
+    if (!current()) return null;
+    if (preview && (!this._isEditable() || !this.allowNavigation())) return null;
+    const payload = { preview: !preview, action: "approve", max_risk_score: risk };
+    if (category !== "all") payload.class_names = [category];
+    if (preview) {
+      payload.base_revision = preview.revision;
+      payload.segment_ids = preview.matched_segment_ids;
     }
     try {
-      const res = await api.batchReviewSegments(this.sceneToken, payload);
-      batchPreview.publish(preview ? res : null);
-      if (!preview) {
-        showToast(
-          `Batch approved ${res.affected_box_count} draft box(es) across ${res.affected_track_ids.length} track(s).`,
-          "ok",
-        );
-        await this.reloadAll();
+      const res = await api.batchReviewSegments(token, payload);
+      if (!current()) return null;
+      if (!preview && res.revision === revision) return res;
+      if (preview) {
+        showToast(`Đã duyệt ${res.affected_box_count} hộp của ${res.affected_track_ids.length} vật thể.`, "ok");
+      } else {
+        showToast("Cảnh đã thay đổi. Hãy xem trước lại.", "info");
       }
+      await this.reloadAll();
     } catch (err) {
-      this._handleApiError(err);
+      if (current()) this._handleApiError(err);
     }
+    return null;
   }
 
   _renderQaPanel() {

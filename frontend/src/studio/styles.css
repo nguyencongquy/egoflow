@@ -502,17 +502,6 @@ html, body {
   gap: 6px;
 }
 
-.batch-preview-box {
-  padding: 8px;
-  border-radius: 6px;
-  background: var(--bg);
-  border: 1px solid var(--accent);
-  font-size: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
 .badge-row {
   display: flex;
   flex-wrap: wrap;
@@ -574,21 +563,6 @@ html, body {
 
 .inspector-head-title {
   min-width: 0;
-}
-
-.seg-meta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.seg-actions-row {
-  display: flex;
-  gap: 6px;
-  margin-top: 2px;
 }
 
 .qa-toolbar {

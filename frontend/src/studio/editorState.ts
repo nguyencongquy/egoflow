@@ -118,24 +118,34 @@ interface Candidate {
   reason: string;
 }
 
-export const segments = createPanel<{
+interface ReviewContext {
+  scene: string;
+  names: Map<string, string>;
+  jump: (id: string | undefined, frame: number) => void;
+}
+
+export const segments = createPanel<ReviewContext & {
+  revision: number;
+  categories: { value: string; label: string }[];
+  review: (category: string, risk: number, preview?: BatchPreview) => Promise<BatchPreview | null>;
   list: Segment[];
   candidates: Candidate[];
   intermediate: (Track & { elapsed_s: number; box_count: number })[];
   editable: boolean;
   unreviewed: number;
-  jump: (id: string, frame: number) => void;
   resolve: (candidate: Candidate, action: "merge" | "keep_separate") => void;
   accept: (segment: Segment) => void;
 }>();
 
-export const batchPreview = createPanel<{
+export interface BatchPreview {
+  revision: number;
+  blocked_untrusted_segments: string[];
   affected_box_count: number;
   affected_track_ids: string[];
   matched_segment_ids: string[];
   preserved_keyframe_count: number;
   skipped_needs_categorization_count: number;
-}>();
+}
 
 interface Finding {
   track_id?: string;
