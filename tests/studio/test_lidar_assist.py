@@ -30,7 +30,7 @@ class IntegrationTests(TestCase):
 
     def test_no_offline_imports(self):
         for p in (ROOT / "backend/egoflow_lidar").glob("*.py"):
-            for node in ast.walk(ast.parse(p.read_text())):
+            for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
                 if isinstance(node, ast.ImportFrom):
                     self.assertNotIn(
                         node.module,
@@ -49,8 +49,8 @@ class IntegrationTests(TestCase):
                     )
 
     def test_paired_evidence(self):
-        roster = json.loads((ROOT / "research/yaw_qc/roster.json").read_text())
-        with (ROOT / "docs/STUDIO_QC.csv").open() as f:
+        roster = json.loads((ROOT / "research/yaw_qc/roster.json").read_text(encoding="utf-8"))
+        with (ROOT / "docs/STUDIO_QC.csv").open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
         for task, count in (("interval", 51), ("forecast", 9), ("preview", 9)):
             subset = [r for r in rows if r["task"] == task]

@@ -119,7 +119,7 @@ def geometry(box, frame, source):
 class ResearchBench:
     def __init__(self, root: Path):
         self.root = root
-        self.catalog = json.loads((root / "catalog.json").read_text())
+        self.catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
         from .lidar_assist import available
         if not available():
             for case in self.catalog["cases"]:
@@ -138,7 +138,7 @@ class ResearchBench:
         case = self.cases[case_id]
         if case.get("outside"):
             raise ValueError("Không nối qua khoảng ngoài cảnh.")
-        rows = json.loads((self.root / "references" / f"{case_id}.json").read_text())
+        rows = json.loads((self.root / "references" / f"{case_id}.json").read_text(encoding="utf-8"))
         boxes = [
             ScorerBox(r["scene_token"], r["scene_name"], r["frame_index"], r["sample_token"],
                       r["timestamp_us"], r["track_id"], r["category_name"], tuple(r["center_xyz"]),
@@ -153,7 +153,7 @@ class ResearchBench:
         scene = store.get_scene(scene_token)
         frames = {f.frame_index: f for f in store.list_frames(scene_token)}
         # The input bundle contains only specifically designated anchor geometry.
-        inputs = json.loads((self.root / "anchors" / f"{case_id}.json").read_text())
+        inputs = json.loads((self.root / "anchors" / f"{case_id}.json").read_text(encoding="utf-8"))
         seeded_by_frame = {a["frame_index"]: as_anchor(a) for a in inputs["anchors"]}
         start, end = case["range"]
         cutoff = case.get("cutoff")
@@ -275,7 +275,7 @@ class ResearchBench:
         latency_ms = (perf_counter() - start_time) * 1000
         baseline = {p.frame_index: p for p in run(baseline_method)}
         # Held-out boxes are first accessed here, strictly for scoring and disclosed overlays.
-        held_out = json.loads((self.root / "references" / f"{case_id}.json").read_text())
+        held_out = json.loads((self.root / "references" / f"{case_id}.json").read_text(encoding="utf-8"))
         refs = {b["frame_index"]: b for b in held_out}
         anchors_by_frame = {a.frame_index: a for a in current}
         display_start = cutoff if cutoff is not None else start

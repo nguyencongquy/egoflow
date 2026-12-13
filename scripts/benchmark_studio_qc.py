@@ -169,11 +169,11 @@ def main():
     parser.add_argument("csv", type=Path)
     args = parser.parse_args()
     root = args.demo.resolve()
-    cases = json.loads((root / "scenarios/catalog.json").read_text())["cases"]
+    cases = json.loads((root / "scenarios/catalog.json").read_text(encoding="utf-8"))["cases"]
     labels = json.loads(
         (
             Path(__file__).resolve().parents[1] / "research/yaw_qc/labels.json"
-        ).read_text()
+        ).read_text(encoding="utf-8")
     )
     assert len(cases) == 8
     rows = []
@@ -205,7 +205,7 @@ def main():
                     ],
                     set(v["engine"] for v in new.values()),
                 )
-    with args.csv.open("w", newline="") as f:
+    with args.csv.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

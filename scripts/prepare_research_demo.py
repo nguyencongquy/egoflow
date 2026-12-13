@@ -29,7 +29,7 @@ TITLES = {
 
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
 def camera_support(gt, frame, root):
@@ -69,9 +69,9 @@ def build(root, demo):
         raise FileExistsError(db)
     ds = NuScenesMiniDataset(root, require_annotations=True, category_name=None, preserve_native_categories=True)
     anno_path = ds.table_dir / "sample_annotation.json"
-    anno = {r["token"]: r for r in json.loads(anno_path.read_text())}
-    roster = json.loads((QC / "roster.json").read_text())
-    labels = json.loads((QC / "labels.json").read_text())
+    anno = {r["token"]: r for r in json.loads(anno_path.read_text(encoding="utf-8"))}
+    roster = json.loads((QC / "roster.json").read_text(encoding="utf-8"))
+    labels = json.loads((QC / "labels.json").read_text(encoding="utf-8"))
     if len(roster) != 8 or {c["id"] for c in roster} != set(TITLES) or len({c["track"] for c in roster}) != 8:
         raise ValueError("Invalid QC roster")
     named = {c["scene"] for c in roster}
