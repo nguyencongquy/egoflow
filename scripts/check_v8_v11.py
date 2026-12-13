@@ -40,6 +40,17 @@ def paired(data, before, after):
     )
 
 
+def matches_freeze(path, digest):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() == digest:
+        return True
+    # Git can check out these LF text files with CRLF on Windows.
+    # Keep CSV (-text) and binary artifacts byte-exact.
+    return path.suffix in {".py", ".json"} and (
+        hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest() == digest
+    )
+
+
 def verify_freezes():
     for folder in ("V8_motion", "V8_quality", "V8_research", "V10", "V11"):
         for name in (
@@ -58,8 +69,7 @@ def verify_freezes():
                 digest, rel = line.split(maxsplit=1)
                 path = (file.parent / rel).resolve()
                 check(
-                    path.is_relative_to(ROOT)
-                    and hashlib.sha256(path.read_bytes()).hexdigest() == digest,
+                    path.is_relative_to(ROOT) and matches_freeze(path, digest),
                     str(path),
                 )
 
