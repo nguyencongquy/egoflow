@@ -1,6 +1,6 @@
 # Studio trên dev · kiểm tra tám ca LiDAR
 
-Dựng dữ liệu mới bằng [README](../README.md). Khi chạy cả hai lệnh với `--extra lidar`, Studio bật hỗ trợ cho hai nhóm research-guide và research-clean. Chỉ chạy `--sample` hoặc Docker mẫu vẫn dùng thuật toán cũ. Đặt `N1_LIDAR_ASSIST=0` khi khởi động để tắt hỗ trợ. Biến này không hoàn tác nhãn đã lưu.
+Chạy `python scripts/start_demo.py` theo [README](../README.md) rồi chọn **QC (8)**. Studio mặc định bật hỗ trợ LiDAR cho hai nhóm research-guide và research-clean. [Legacy](DEMO_CASES_VI.md#tám-ca-legacy) có nhóm riêng và không tham gia bảng kết quả QC. Chỉ chạy `--sample` hoặc Docker mẫu vẫn dùng thuật toán cũ. Đặt `N1_LIDAR_ASSIST=0` khi khởi động để tắt hỗ trợ. Biến này không hoàn tác nhãn đã lưu.
 
 ## Thao tác trong UI hiện có
 

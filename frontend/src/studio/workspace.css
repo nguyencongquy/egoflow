@@ -82,11 +82,14 @@ body[data-route="studio"] :focus-visible {outline:2px solid #218d86;outline-offs
 
 .research-entry {padding:18px 22px;margin:0 0 18px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
 .research-entry h2 {margin:0 0 8px;font-size:18px}
+.research-options {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .research-modes {display:flex;gap:6px;flex-wrap:wrap}
 .research-modes button {border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);padding:6px 12px;cursor:pointer}
 .research-modes button[aria-pressed="true"] {color:#fff;background:#08736f;border-color:#08736f}
+.research-suites button[aria-pressed="true"] {color:#075953;background:#ddf5f0}
+.research-card .research-extra {color:var(--accent,#06756d);font-weight:600}
 #research-entry-note {font-size:13px;color:var(--text-muted);margin:9px 0}
-.research-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:7px}
+.research-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:7px}
 .research-card {display:flex;flex-direction:column;gap:3px;min-width:0;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:9px 12px}
 .research-card:hover {border-color:#08736f}
 .research-card span {color:var(--text-muted);font-size:12px}
@@ -98,7 +101,7 @@ body[data-route="studio"] :focus-visible {outline:2px solid #218d86;outline-offs
 .research-note {color:var(--text-muted)}
 .research-anchor-buttons {display:flex;gap:4px;margin:6px 0}
 #research-controls {border-top:1px solid var(--border);padding-top:5px;margin-top:6px}
-#research-controls > label {display:flex;justify-content:space-between;gap:6px;align-items:center;margin:5px 0}
+#research-controls > label:not([hidden]) {display:flex;justify-content:space-between;gap:6px;align-items:center;margin:5px 0}
 #research-controls > label:has(input) {justify-content:flex-start}
 #research-controls select {min-width:0;max-width:190px;padding:3px;border:1px solid var(--border);color:var(--text);background:var(--surface)}
 .research-layers {border:0;padding:0;margin:7px 0;display:flex;gap:4px 10px;flex-wrap:wrap}

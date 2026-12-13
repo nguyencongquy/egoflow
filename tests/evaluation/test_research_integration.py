@@ -13,6 +13,40 @@ from n1_02b.service import StudioService
 from n1_02b.store import StudioStore
 
 
+class TestDemoCatalog(unittest.TestCase):
+    def test_qc_and_legacy_cases_keep_independent_anchor_plans(self):
+        from scripts.prepare_research_demo import QC, case_specs
+
+        roster = json.loads((QC / "roster.json").read_text(encoding="utf-8"))
+        cases = {c["id"]: c for c in case_specs(roster)}
+        self.assertEqual(len(cases), 16)
+        for row in roster:
+            qc, legacy = cases[row["id"]], cases["legacy-" + row["id"]]
+            self.assertEqual(qc["seeds"], [row["a"]])
+            self.assertEqual(qc["reference_source"], "lidar_qc")
+            self.assertEqual(legacy["reference_source"], "nuscenes")
+            self.assertEqual(legacy["seeds"], legacy["used"])
+        self.assertEqual({k: v["outer"] for k, v in cases.items() if v["outer"]},
+                         {"legacy-03": [7, 24], "legacy-04": [3, 21]})
+        self.assertEqual(cases["legacy-07"]["used"], [15, 17, 19])
+        self.assertEqual(cases["07"]["used"], [19, 20])
+        self.assertEqual(cases["05"]["outside"], [[4, 5]])
+        self.assertEqual(cases["legacy-05"]["outside"], [])
+
+    def test_launcher_refuses_to_replace_an_existing_single_suite(self):
+        from scripts.start_demo import DB, check_demo
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / DB).parent.mkdir()
+            (root / DB).write_bytes(b"existing labels")
+            (root / "scenarios").mkdir()
+            (root / "scenarios/catalog.json").write_text('{"cases": [{"id": "01"}]}')
+            with self.assertRaisesRegex(SystemExit, "--demo"):
+                check_demo(root, root)
+            self.assertEqual((root / DB).read_bytes(), b"existing labels")
+
+
 class TestResearchIntegration(unittest.TestCase):
     def setUp(self):
         temp = TemporaryDirectory()
@@ -75,6 +109,35 @@ class TestResearchIntegration(unittest.TestCase):
         self.assertEqual(actual["status"],"inspection_only")
         self.assertEqual(actual["frame_index"],4)
         self.assertAlmostEqual(actual["elapsed_s"],1.06)
+
+    def test_legacy_outer_anchors_are_optional_and_reference_only(self):
+        case = dict(id="legacy-03", scene_token="s", range=[1, 5], track_id="car-a",
+                    anchors=[1, 5], outer_anchors=[0, 6], category="vehicle.car",
+                    methods=["linear", "dynamic", "c07_ma", "c09_ma"])
+        anchors = [self.anchor(i, i) for i in (1, 5)]
+        bundle = [dict(b.to_snapshot_dict(), scene_token="s") for b in anchors]
+        for i, box in [(0, bundle[0]), (6, bundle[1])]:
+            frame = self.store.list_frames("s")[i]
+            bundle.append(dict(box, frame_index=i, timestamp_us=frame.timestamp_us,
+                               sample_token=frame.sample_token, center_xyz=[i, 1, 0]))
+        (self.root / "anchors").mkdir()
+        (self.root / "references").mkdir()
+        (self.root / "catalog.json").write_text(json.dumps({"cases": [case]}))
+        (self.root / "anchors/legacy-03.json").write_text(json.dumps({"anchors": bundle}))
+        (self.root / "references/legacy-03.json").write_text("[]")
+        bench = ResearchBench(self.root)
+        for method in case["methods"]:
+            with self.subTest(method=method):
+                two = bench.compare(case["id"], method, self.store)
+                four = bench.compare(case["id"], method, self.store, outer=True)
+                saved = bench.compare(case["id"], method, self.store, input_kind="workspace", outer=True)
+                self.assertEqual(two["anchor_frames"], [1, 5])
+                self.assertEqual(saved["anchor_frames"], [1, 5])
+                self.assertEqual(four["anchor_frames"], [1, 5] if method == "linear" else [0, 1, 5, 6])
+                self.assertEqual([row["frame"] for row in four["rows"]], list(range(1, 6)))
+                if method != "linear":
+                    self.assertFalse(two["case_diagnostics"][0]["neighbor_coupled"])
+                    self.assertTrue(four["case_diagnostics"][0]["neighbor_coupled"])
 
     def test_multi_anchor_comparison_isolates_both_sides_of_outside(self):
         anchors = [self.anchor(i, i) for i in (0, 2, 4, 6)]

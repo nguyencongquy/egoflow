@@ -21,6 +21,19 @@ const HELP = {
   correction: "So sánh mốc tham chiếu, sửa hộp trong workspace, đặt mốc K rồi chạy lại bằng mốc đang lưu.",
 };
 
+function instructions(c) {
+  if (c.outer_anchors?.length) return "So sánh Dynamic Multi-Anchor, C07 hoặc C09 nhiều mốc với 2 và 4 mốc tham chiếu.";
+  if (c.outside?.length) return "Outside F4–F5. Kiểm tra riêng F0–F2 và F8–F13.";
+  if (c.kind === "forward" && c.cutoff !== 20) return `Khóa lịch sử tại F${c.cutoff}.`;
+  return HELP[c.kind];
+}
+
+function defaultMethod(c) {
+  if (c.outer_anchors?.length) return "dynamic";
+  if (c.methods[0].startsWith("v")) return c.methods[0];
+  return c.cutoff == null ? "auto" : "cv";
+}
+
 const byId = id => document.getElementById(id);
 const route = (token, mode) => `#/scenes/${encodeURIComponent(token)}?mode=${mode}`;
 const display = value => value == null ? "—" : Number(value).toLocaleString("vi-VN", {maximumFractionDigits: 3});
@@ -45,9 +58,28 @@ export class ResearchPanel {
     for (const cb of document.querySelectorAll(".research-layers input")) {
       cb.addEventListener("input", () => this.renderFrame());
     }
-    byId("research-input").addEventListener("change", () => {
-      byId("research-outer").disabled = byId("research-input").value !== "seeded" || !this.case?.outer_anchors.length;
-    });
+    for (const id of ["research-input", "research-method", "research-outer"]) {
+      byId(id).addEventListener("change", () => {
+        this.updateOuter();
+        this.request?.abort();
+        this.request = this.result = null;
+        byId("research-run").disabled = false;
+        byId("research-result").textContent = "";
+        byId("research-worst").hidden = true;
+        byId("research-chart").hidden = true;
+        this.renderFrame();
+      });
+    }
+  }
+
+  updateOuter() {
+    const outer = byId("research-outer");
+    const frames = this.case?.outer_anchors ?? [];
+    const supported = ["dynamic", "c07_ma", "c09_ma"].includes(byId("research-method").value);
+    outer.disabled = frames.length !== 2 || !supported || byId("research-input").value !== "seeded";
+    outer.parentElement.hidden = outer.disabled;
+    if (outer.disabled) outer.checked = false;
+    byId("research-outer-label").textContent = `Thêm hai mốc ngoài đoạn F${frames.join(" và F")}`;
   }
 
   async enter(sceneToken) {
@@ -63,9 +95,10 @@ export class ResearchPanel {
     byId("research-panel").open = true;
     byId("research-controls").hidden = !this.benchmark;
     const anchors = this.benchmark ? (c.benchmark_anchors ?? c.anchors) : c.anchors;
+    const suite = c.reference_source === "lidar_qc" ? "QC" : "Legacy";
     byId("research-summary").replaceChildren(
-      el("p", {class:"research-case-title"},c.title),
-      el("p", {},c.outside?.length ? "Outside F4–F5. Kiểm tra riêng F0–F2 và F8–F13." : c.kind === "forward" && c.cutoff !== 20 ? `Khóa lịch sử tại F${c.cutoff}.` : HELP[c.kind]),
+      el("p", {class:"research-case-title"},`${suite} ${c.id.replace(/^legacy-/, "")} · ${c.title}`),
+      el("p", {},instructions(c)),
       el("p", {},`${c.scene} · ${c.category} · F${c.range[0]}–F${c.range[1]} · ${display(c.profile.range_seconds)} s`),
       el("p", {class:"research-note"},`Mốc tham chiếu · F${anchors.join(", F")} · ${c.track_id}`),
       el("div",{id:"research-runtime-meta"})
@@ -75,10 +108,10 @@ export class ResearchPanel {
     byId("research-anchors").replaceChildren(...anchors.map(i =>
       el("button",{class:"btn btn-xs",type:"button",onclick:()=>this.jump(i)},`Mốc F${i}`)));
     byId("research-method").replaceChildren(...c.methods.map(id=>el("option",{value:id},METHODS[id]||id)));
-    byId("research-method").value = c.methods[0].startsWith("v") ? c.methods[0] : (c.cutoff == null ? "auto" : "cv");
+    byId("research-method").value = defaultMethod(c);
     byId("research-input").value = "seeded";
     byId("research-outer").checked = false;
-    byId("research-outer").disabled = !c.outer_anchors.length;
+    this.updateOuter();
     byId("research-result").textContent = "";
     byId("research-oracle-result").textContent = "";
     byId("research-oracle").hidden = c.cutoff != null || !!c.outside?.length;
@@ -90,7 +123,7 @@ export class ResearchPanel {
 
   leave() {
     this.request?.abort();
-    this.case = this.result = null;
+    this.request = this.case = this.result = null;
     this.benchmark = false;
     byId("research-panel").hidden = true;
     byId("research-chart").hidden = true;
@@ -117,7 +150,7 @@ export class ResearchPanel {
       this.result = result;
       const low = result.rows.find(r => r.frame === result.worst_frame)?.score?.iou_3d;
       const runtime = result.case_diagnostics.map(x=>x.refinement).filter(Boolean).join(", ");
-      out.textContent = `${result.scored}/${result.targets} khung chấm · IoU thấp nhất ${display(low)} · ${display(result.latency_ms)} ms${runtime ? " · "+runtime : ""}`;
+      out.textContent = `${result.anchor_frames.length} mốc · F${result.anchor_frames.join(", F")} · ${result.scored}/${result.targets} khung chấm · IoU thấp nhất ${display(low)} · ${display(result.latency_ms)} ms${runtime ? " · "+runtime : ""}`;
       byId("research-worst").hidden = result.worst_frame == null;
       this.renderChart();
       this.renderFrame();

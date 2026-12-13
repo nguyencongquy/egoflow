@@ -19,8 +19,8 @@ export function ResearchControls() {
             <option value="workspace">Mốc đang lưu</option>
           </select>
         </label>
-        <label>
-          <input id="research-outer" type="checkbox" /> Thêm hai mốc ngoài đoạn (nếu có)
+        <label hidden>
+          <input id="research-outer" type="checkbox" /> <span id="research-outer-label"></span>
         </label>
         <button id="research-run" type="button" className="btn btn-sm btn-primary">
           Chạy so sánh

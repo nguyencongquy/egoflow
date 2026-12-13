@@ -45,4 +45,4 @@ EgoFlow có thể tạo các hộp nháp từ hai mốc và cho phép người d
 
 Đã kiểm tra 48 khung LiDAR qua API và thao tác trên trình duyệt ở ba cảnh mô phỏng bằng SQLite riêng. Ba cảnh này không có ảnh RGB thật. Tám ca nuScenes mini có kiểm tra riêng qua [benchmark Studio](STUDIO_QC_VI.md). Trang Benchmark LiDAR hiển thị kết quả pilot đã lưu.
 
-Dựng [8 ca QC](STUDIO_QC_VI.md) bằng lệnh trong README với thư mục mới. Ca 07 dùng F19 và F20 làm lịch sử. Dự báo từ F21. Chỉ dùng scan F21 khi chuyển sang bước bám xe.
+Chạy `python scripts/start_demo.py` theo [README](../README.md) để mở cả [8 ca QC](STUDIO_QC_VI.md) và [8 ca Legacy](DEMO_CASES_VI.md#tám-ca-legacy). Ca QC 07 dùng F19 và F20 làm lịch sử. Dự báo từ F21. Chỉ dùng scan F21 khi chuyển sang bước bám xe.

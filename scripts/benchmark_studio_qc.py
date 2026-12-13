@@ -170,6 +170,7 @@ def main():
     args = parser.parse_args()
     root = args.demo.resolve()
     cases = json.loads((root / "scenarios/catalog.json").read_text(encoding="utf-8"))["cases"]
+    cases = [case for case in cases if case.get("reference_source") == "lidar_qc"]
     labels = json.loads(
         (
             Path(__file__).resolve().parents[1] / "research/yaw_qc/labels.json"

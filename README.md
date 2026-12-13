@@ -6,7 +6,32 @@ Studio hỗ trợ gán nhãn theo Track ID, bù chuyển động xe thu dữ li�
 
 [Kiến trúc đề xuất kết hợp Studio với V8–V11](docs/ARCHITECTURE_V8_V11_VI.md)
 
-## Chạy Studio
+## Chạy QC và Legacy bằng một lệnh
+
+Cần Python 3.10+, uv, Node.js 22.13+ và npm. Tải [nuScenes mini](https://www.nuscenes.org/download) theo điều khoản của bộ dữ liệu. Đặt `v1.0-mini/`, `samples/LIDAR_TOP/` và sáu kênh camera trong `data/nuscenes-mini/`. Chạy từ gốc dự án trên Windows, macOS hoặc Linux.
+
+```bash
+python scripts/start_demo.py
+```
+
+Mở [Studio](http://127.0.0.1:58947/studio.html#/) và chọn **Demo nghiên cứu** hoặc **Đánh giá thuật toán**. Chuyển bộ bằng **QC (8)** và **Legacy (8)**. Mục **Gán nhãn** có hai cảnh trống dùng chung.
+
+- **QC** có một mốc đầu đã duyệt cho từng ca. [Dashboard](http://127.0.0.1:58947/dashboard.html) và [báo cáo V6/V7](docs/STUDIO_QC_VI.md) dùng riêng tám ca này.
+- **Legacy** giữ mốc gốc nuScenes. Để thử Multi-Anchor, chọn **Đánh giá thuật toán → Legacy → 03 hoặc 04**. Giữ **Mốc tham chiếu**, chạy một lần với hai mốc, bật **Thêm hai mốc ngoài đoạn** và chạy lại. [Xem mốc của từng ca](docs/DEMO_CASES_VI.md#tám-ca-legacy).
+
+Script cài thư viện, dựng giao diện và tạo `artifacts/demo-combined/` ở lần đầu. Các lần sau dùng lại SQLite để giữ nhãn đã sửa. Hai bộ cũ trong `artifacts/demo/` và `artifacts/demo-dev/` vẫn độc lập. Script đọc cảm biến tại chỗ nên cần giữ nguyên đường dẫn dữ liệu. Dừng bằng Ctrl+C.
+
+| Tùy chọn | Công dụng |
+|---|---|
+| `--data PATH` | Dùng nuScenes mini ở đường dẫn khác |
+| `--demo PATH` | Tạo bộ mới tại đường dẫn chưa tồn tại hoặc mở lại bộ kết hợp đã dựng |
+| `--port 58948` | Đổi cổng nếu 58947 đang bận |
+| `--prepare-only` | Dựng bộ nghiên cứu và giao diện rồi thoát |
+| `--sample` | Chạy ba cảnh mô phỏng đi kèm khi chưa có nuScenes mini |
+
+Để lưu riêng bản sao ảnh và LiDAR, chạy `uv run --project backend --extra lidar python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo-copy` một lần, sau đó mở bằng `python scripts/start_demo.py --demo artifacts/demo-copy`.
+
+## Chạy Studio với ba cảnh mô phỏng
 
 [Kịch bản trình bày, hướng dẫn thao tác và kiểm thử ba cảnh mẫu](docs/DEMO_VI.md)
 
@@ -30,25 +55,6 @@ Mở [dashboard](http://127.0.0.1:8080/dashboard.html) từ trang chủ hoặc d
 ## Chạy riêng backend và frontend
 
 Từ gốc dự án, dùng `uv run --project backend python -B -m n1_02b serve --api-only --sample --db artifacts/frontend-test.sqlite3` để mở API ở cổng 8080 với SQLite thử nghiệm. Ở cửa sổ khác, vào `frontend/` và chạy `npm ci` rồi `npm run dev`. Vite chuyển tiếp `/api` đến Python. Xem [cách chạy backend](backend/README.md) và [hướng dẫn giao diện](frontend/README.md).
-
-## Dựng 8 cảnh nghiên cứu và 2 cảnh trống
-
-Tải [nuScenes mini](https://www.nuscenes.org/download) theo điều khoản của bộ dữ liệu. Đặt thư mục có `v1.0-mini/`, `samples/LIDAR_TOP/` cùng sáu kênh camera tại `data/nuscenes-mini/`. Chạy từ gốc dự án. Dùng thư mục đầu ra mới để tránh ghi đè.
-
-```bash
-uv run --project backend --extra lidar python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo
-N1_RESEARCH_DATA="$PWD/artifacts/demo/scenarios" uv run --project backend --extra lidar python -B -m n1_02b serve --db artifacts/demo/demo_database/verified.sqlite3 --port 8080
-```
-
-Trên PowerShell, dùng thư mục riêng nếu máy đã có bản demo cũ. Chỉ chạy lệnh đầu một lần khi tạo bộ mới.
-
-```powershell
-uv run --project backend --extra lidar python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo-dev
-$env:N1_RESEARCH_DATA = (Resolve-Path artifacts/demo-dev/scenarios).Path
-uv run --project backend --extra lidar python -B -m n1_02b serve --db artifacts/demo-dev/demo_database/verified.sqlite3 --port 58946
-```
-
-Mở [Benchmark LiDAR trên cổng 58946](http://127.0.0.1:58946/dashboard.html). Mỗi ca demo có một mốc đầu đã QC. Chế độ đánh giá đọc mốc riêng để so sánh. [Xem 8 ca, thuật toán và kết quả trước/sau](docs/STUDIO_QC_VI.md). Dùng cảnh trống khi cần đo thao tác người thật. Không di chuyển thư mục cảm biến sau khi dựng vì đường dẫn được lưu trong SQLite. Git không mang theo trạng thái chỉnh sửa của một máy.
 
 ## Bản đồ dự án
 
