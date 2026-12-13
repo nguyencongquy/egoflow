@@ -1,6 +1,6 @@
 # Tám ca QC | Nội dung thẻ demo
 
-Dùng [demo-cases.json](../dashboard-data/demo-cases.json) cho tên, track, khoảng thao tác và cửa sổ chấm. Đối chiếu [roster](../research/yaw_qc/roster.json) và [nhãn QC](../research/yaw_qc/labels.json). Bộ demo mặc định trong scripts/prepare_research_demo.py vẫn là danh sách cũ. Không ánh xạ thẻ sang research-01…08 chỉ bằng số thứ tự.
+[Script dựng demo](../scripts/prepare_research_demo.py) dùng [danh sách vật thể](../research/yaw_qc/roster.json) và [nhãn QC](../research/yaw_qc/labels.json). Trang Benchmark LiDAR đối chiếu cảnh, mã vật thể và hai đầu khoảng trong [demo-cases.json](../dashboard-data/demo-cases.json) với bộ QC đang mở. Nếu đang dùng bộ demo cũ, hãy [dựng bộ mới ở thư mục riêng](../README.md#dựng-8-cảnh-nghiên-cứu-và-2-cảnh-trống).
 
 | ID | Vật thể | Scene | Khoảng | Nội suy đạt / chấm được ở cả V6 và V7 | Lưu ý |
 |---|---|---|---|---|---|

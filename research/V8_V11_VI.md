@@ -31,6 +31,8 @@ Các số cứu và làm hỏng so với đầu vào gốc. Không cộng dồn 
 
 ## Kiểm tra từ gốc repo
 
+Khi dựng lại 16 mô hình V8 trên Windows với Python 3.12, cách chọn `aggressive` đạt 43/188 thay vì 44/188 trong bảng lưu. Ba khóa đổi kết quả là X10 F10 (trượt → đạt), Z35 F10 và Z43 F12 (đạt → trượt). Hiện tượng lặp lại với scikit-learn 1.9.0 và 1.10.0. Chưa xác định nguyên nhân. Giữ riêng đầu ra tái huấn luyện để đối chiếu. `check_v8_v11.py` xác minh bảng lịch sử và chấp nhận CRLF của Git trên Windows cho mã Python và JSON.
+
 Chạy Python 3.11–3.13. Lệnh đầu chỉ cần thư viện chuẩn, kiểm hash lịch sử, khóa từng cặp, số đoạn và bảng tổng hợp. Thêm --write khi chủ động tái tạo JSON.
 
 ```bash

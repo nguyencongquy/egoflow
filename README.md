@@ -10,7 +10,7 @@ Studio hỗ trợ gán nhãn theo Track ID, bù chuyển động xe thu dữ li�
 
 [Kịch bản trình bày, hướng dẫn thao tác và kiểm thử ba cảnh mẫu](docs/DEMO_VI.md)
 
-Dùng Python 3.10 trở lên, uv và Node.js 22.13 trở lên. Từ gốc dự án, cài thư viện và dựng hai trang bằng Vite. Nếu đã có môi trường Python riêng, có thể dùng `python -m pip install -e ./backend` thay `uv sync --project backend` và bỏ tiền tố `uv run --project backend` ở các lệnh bên dưới.
+Dùng Python 3.10 trở lên, uv và Node.js 22.13 trở lên. Từ gốc dự án, cài thư viện và dựng giao diện bằng Vite. Nếu đã có môi trường Python riêng, có thể dùng `python -m pip install -e ./backend` thay `uv sync --project backend` và bỏ tiền tố `uv run --project backend` ở các lệnh bên dưới.
 
 ```bash
 uv sync --project backend
@@ -23,6 +23,10 @@ Khi chạy lại, chỉ cần lệnh cuối. Sau khi sửa giao diện, dựng l
 
 Mở [Studio trên máy](http://127.0.0.1:8080/). Chọn cảnh, nhấn **N** để vẽ rồi **K** để lưu mốc đầu. Chuyển khung, kiểm tra cùng vật thể và chỉnh hộp trước khi lưu mốc tiếp theo. Kiểm tra lại đoạn vừa nội suy. SQLite mặc định nằm ở `data/studio.sqlite3`. Đổi cổng bằng `--port` và kho dữ liệu bằng `--db`.
 
+## Benchmark LiDAR
+
+Mở [dashboard](http://127.0.0.1:8080/dashboard.html) từ trang chủ hoặc danh sách cảnh. So sánh V6/V7, chọn một trong [8 ca QC](docs/DEMO_CASES_VI.md) và xem kết quả từng khung. [Số liệu pilot](docs/BENCHMARK_METHODOLOGY.md) và [nghiên cứu V8–V11](research/V8_V11_VI.md) đi kèm bản dựng. Bạn có thể xem khi chạy mẫu. Liên kết mở từng ca trong Studio chỉ xuất hiện nếu bộ demo đang chạy khớp với dữ liệu QC.
+
 ## Chạy riêng backend và frontend
 
 Từ gốc dự án, dùng `uv run --project backend python -B -m n1_02b serve --api-only --sample --db artifacts/frontend-test.sqlite3` để mở API ở cổng 8080 với SQLite thử nghiệm. Ở cửa sổ khác, vào `frontend/` và chạy `npm ci` rồi `npm run dev`. Vite chuyển tiếp `/api` đến Python. Xem [cách chạy backend](backend/README.md) và [hướng dẫn giao diện](frontend/README.md).
@@ -32,12 +36,19 @@ Từ gốc dự án, dùng `uv run --project backend python -B -m n1_02b serve -
 Tải [nuScenes mini](https://www.nuscenes.org/download) theo điều khoản của bộ dữ liệu. Đặt thư mục có `v1.0-mini/`, `samples/LIDAR_TOP/` cùng sáu kênh camera tại `data/nuscenes-mini/`. Chạy từ gốc dự án. Dùng thư mục đầu ra mới để tránh ghi đè.
 
 ```bash
-mkdir -p artifacts/demo/demo_database
 uv run --project backend --extra lidar python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo
 N1_RESEARCH_DATA="$PWD/artifacts/demo/scenarios" uv run --project backend --extra lidar python -B -m n1_02b serve --db artifacts/demo/demo_database/verified.sqlite3 --port 8080
 ```
 
-Mỗi ca demo có một mốc đầu đã QC. Chế độ đánh giá đọc mốc riêng để so sánh. [Xem 8 ca, thuật toán và kết quả trước/sau](docs/STUDIO_QC_VI.md). Dùng cảnh trống khi cần đo thao tác người thật. Không di chuyển thư mục cảm biến sau khi dựng vì đường dẫn được lưu trong SQLite. Git không mang theo trạng thái chỉnh sửa của một máy.
+Trên PowerShell, dùng thư mục riêng nếu máy đã có bản demo cũ. Chỉ chạy lệnh đầu một lần khi tạo bộ mới.
+
+```powershell
+uv run --project backend --extra lidar python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo-dev
+$env:N1_RESEARCH_DATA = (Resolve-Path artifacts/demo-dev/scenarios).Path
+uv run --project backend --extra lidar python -B -m n1_02b serve --db artifacts/demo-dev/demo_database/verified.sqlite3 --port 58946
+```
+
+Mở [Benchmark LiDAR trên cổng 58946](http://127.0.0.1:58946/dashboard.html). Mỗi ca demo có một mốc đầu đã QC. Chế độ đánh giá đọc mốc riêng để so sánh. [Xem 8 ca, thuật toán và kết quả trước/sau](docs/STUDIO_QC_VI.md). Dùng cảnh trống khi cần đo thao tác người thật. Không di chuyển thư mục cảm biến sau khi dựng vì đường dẫn được lưu trong SQLite. Git không mang theo trạng thái chỉnh sửa của một máy.
 
 ## Bản đồ dự án
 
@@ -64,7 +75,7 @@ npm --prefix frontend run build
 python -B -m scripts.verify
 ```
 
-Lệnh này chạy unittest, kiểm thử JavaScript, kiểm tra số liệu kiểm toán và khởi động Studio trên cổng tạm với SQLite riêng. Hai bài tích hợp cần dữ liệu nuScenes thật, trong đó một bài còn cần đầu ra detector.
+Lệnh này chạy unittest, kiểm thử JavaScript, kiểm tra sáu JSON của dashboard, hash và số liệu V8–V11, đối chiếu kiểm toán và khởi động Studio trên cổng tạm với SQLite riêng. Hai bài tích hợp cần dữ liệu nuScenes thật, trong đó một bài còn cần đầu ra detector.
 
 Nếu có Make, dùng các lệnh sau.
 
@@ -73,7 +84,7 @@ make verify
 make frontend-check
 ```
 
-`make verify` gọi cùng bộ kiểm tra trên. `make frontend-check` cài theo lockfile, kiểm kiểu, lint, chạy kiểm thử JavaScript và dựng hai trang bằng Vite.
+`make verify` gọi cùng bộ kiểm tra trên. `make frontend-check` cài theo lockfile, kiểm kiểu, lint, chạy kiểm thử JavaScript và dựng giao diện bằng Vite.
 
 Xem [hướng dẫn phát triển giao diện](frontend/README.md) để chạy Vite, kiểm tra thay đổi và dựng bản phát hành. Có thể dùng `docker compose up --build` cho demo mẫu. Chỉ dùng trên máy cục bộ hoặc môi trường đã kiểm soát truy cập.
 

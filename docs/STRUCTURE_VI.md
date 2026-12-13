@@ -29,9 +29,9 @@ Ví dụ khi sửa nội suy, bắt đầu ở `propagate.py` nếu hình học 
 
 ## Giao diện và đóng gói
 
-- [Trang chủ](../frontend/src/home/HomePage.tsx) và [Studio](../frontend/src/studio/StudioApp.tsx) dựng giao diện bằng React và TSX. Hai tệp HTML ở `frontend/` chỉ khởi động từng trang.
+- [Trang chủ](../frontend/src/home/HomePage.tsx), [Studio](../frontend/src/studio/StudioApp.tsx) và [dashboard](../frontend/src/dashboard/main.tsx) dựng giao diện bằng React và TSX. Ba tệp HTML ở `frontend/` chỉ khởi động từng trang.
 - [Studio](../frontend/src/studio/main.tsx) dùng [SceneQueue](../frontend/src/studio/SceneQueue.tsx) để chọn cảnh. Khi mở một cảnh, [bộ điều khiển](../frontend/src/studio/studio.js) cập nhật các bảng React qua [editorState.ts](../frontend/src/studio/editorState.ts).
-- [Vite](../frontend/vite.config.ts) dựng cả hai trang, CSS, Three.js và worker LiDAR vào `frontend/dist/`. Chỉ dữ liệu tĩnh, giấy phép, ảnh, mô hình và phông chữ nằm trong `frontend/public/`. Xem [quy trình kiểm tra và phát hành](../frontend/README.md).
+- [Vite](../frontend/vite.config.ts) dựng cả ba trang, CSS, Three.js và worker LiDAR vào `frontend/dist/`. Chỉ dữ liệu tĩnh, giấy phép, ảnh, mô hình và phông chữ nằm trong `frontend/public/`. Xem [quy trình kiểm tra và phát hành](../frontend/README.md).
 - [Gói Python](../backend/pyproject.toml) chứa mã backend và mô hình ở `backend/n1_02b/data/`. Khi chạy chung, Python phục vụ bản Vite từ `frontend/dist/`. Docker dựng giao diện ở bước riêng, rồi chép kết quả sang ảnh Studio.
 
 ## Dữ liệu và nghiên cứu

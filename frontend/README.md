@@ -1,10 +1,11 @@
 # Frontend EgoFlow
 
-Trang chủ và Studio dùng React, TypeScript và [Vite](vite.config.ts). Hai tệp `index.html` và `studio.html` chỉ khai báo thông tin trang, điểm gắn React và mô-đun khởi động. Các đường dẫn cũ như `/studio.html#/scenes/...` vẫn mở thẳng vào cảnh.
+Trang chủ, Studio và dashboard dùng React, TypeScript và [Vite](vite.config.ts). Ba tệp `index.html`, `studio.html` và `dashboard.html` chỉ khai báo thông tin trang, điểm gắn React và mô-đun khởi động. Các đường dẫn cũ như `/studio.html#/scenes/...` vẫn mở thẳng vào cảnh.
 
 | Phần cần sửa | Mã nguồn |
 |---|---|
 | Trang chủ và nội dung nghiên cứu | [HomePage.tsx](src/home/HomePage.tsx), [ResearchStory.tsx](src/home/ResearchStory.tsx), [BenchmarkResults.tsx](src/home/BenchmarkResults.tsx) |
+| Benchmark LiDAR và kết quả từng khung | [Dashboard](src/dashboard/main.tsx), [CSS](src/dashboard/dashboard.css), [dữ liệu](../dashboard-data) |
 | Logo dùng chung | [Logo.tsx](src/Logo.tsx) |
 | Điều hướng và thanh trên của Studio | [StudioApp.tsx](src/studio/StudioApp.tsx), [StudioHeader.tsx](src/studio/StudioHeader.tsx) |
 | Chọn cảnh, tìm kiếm và lọc | [SceneQueue.tsx](src/studio/SceneQueue.tsx), [SceneTable.tsx](src/studio/SceneTable.tsx), [queue.css](src/studio/queue.css) |
@@ -43,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-Kiểm tra [kịch bản demo](../docs/DEMO_VI.md) trên địa chỉ preview. Vite tạo các tệp có tên chứa mã băm cho cả hai trang, React, CSS, Three.js và worker. Không chỉnh sửa hoặc commit `dist/`.
+Kiểm tra [kịch bản demo](../docs/DEMO_VI.md) trên địa chỉ preview. Vite tạo các tệp có tên chứa mã băm cho cả ba trang, React, CSS, Three.js và worker. Không chỉnh sửa hoặc commit `dist/`.
 
 Để kiểm tra [bố cục trang chọn cảnh](../tests/browser/scene-queue.js) ở tám độ rộng và thao tác xóa bộ lọc, chạy Vite ở cổng 5187 với dữ liệu mẫu. Từ `frontend/`, dùng Playwright CLI trong một phiên riêng.
 
@@ -56,5 +57,7 @@ npx @playwright/cli -s=queue-test close
 Để kiểm tra [36 thao tác kéo hộp](../tests/browser/section-drag.js), dùng một phiên trình duyệt riêng và SQLite thử nghiệm. Mở `sample-parking-lot`, nhận cảnh và giữ bố cục mặc định ở F0. Chạy `npx @playwright/cli -s=queue-test run-code --filename ../tests/browser/section-drag.js` trước khi đóng phiên `queue-test`. Bài kiểm tra dùng xe thứ hai trong danh sách gốc, đối chiếu tọa độ và kích thước sau mỗi lượt kéo rồi hủy bản nháp bằng Esc.
 
 Trong cùng phiên thử nghiệm, chạy `npx @playwright/cli -s=queue-test run-code --filename ../tests/browser/sidebar.js` để kiểm tra chọn vật thể, lọc, đổi tab, hoàn nguyên nháp và bố cục thanh bên. [Bài kiểm tra dòng thời gian](../tests/browser/timeline.js) dùng cùng cú pháp với một cảnh mẫu đang mở.
+
+Để kiểm tra [dashboard](../tests/browser/dashboard.js), mở `/dashboard.html` với bộ demo QC mới, rồi chạy `npx @playwright/cli -s=queue-test run-code --filename ../tests/browser/dashboard.js` trong phiên tương ứng. Bài kiểm tra duyệt các phép thử, kết quả theo khung và liên kết tới 8 ca. Vite đọc trực tiếp JSON tại `dashboard-data/` và `research/v8_v11_metrics.json` từ gốc repo khi dựng giao diện.
 
 Để triển khai riêng, phục vụ nội dung `dist/` ở gốc website và chuyển tiếp `/api` tới Python. `EGOFLOW_API_URL` chỉ cấu hình Vite khi phát triển và xem thử. Để chạy chung, xem [hướng dẫn tại gốc dự án](../README.md#chạy-studio).

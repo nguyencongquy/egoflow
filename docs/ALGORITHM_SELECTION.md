@@ -1,6 +1,6 @@
 # EgoFlow | Chọn thuật toán cho dashboard
 
-Dành cho team giao diện. [Dữ liệu JSON](../dashboard-data) mô tả pilot LiDAR đã chạy trên nuScenes mini. Studio mặc định chưa tích hợp các thành phần nghiên cứu này. Xem [8 ca QC](DEMO_CASES_VI.md) và [cách chấm](BENCHMARK_METHODOLOGY.md).
+Trang [Benchmark LiDAR](../frontend/src/dashboard/main.tsx) hiển thị [kết quả pilot](../dashboard-data) đã lưu trên nuScenes mini. [Studio với gói lidar](STUDIO_QC_VI.md) dùng V7 cho nội suy Auto và căn hộp, V6 cho dự báo và bám scan trong bộ demo QC. Chế độ mẫu giữ thuật toán nền. Xem [8 ca QC](DEMO_CASES_VI.md) và [cách chấm](BENCHMARK_METHODOLOGY.md).
 
 ## Nội dung đề xuất cho trang tổng quan
 
