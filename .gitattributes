@@ -2,6 +2,5 @@
 *.csv -text
 *.bin binary
 *.glb binary
-n1_02b/web/vendor/** linguist-vendored
-n1_02b/web/workspace/** linguist-generated
+frontend/src/vendor/** linguist-vendored
 research/** linguist-documentation
