@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import ExitStack
+
 import math
 from pathlib import Path
 import tempfile
@@ -26,9 +28,9 @@ class TestWorkflowService(unittest.TestCase):
         return svc, sc.scene_token
 
     def test_direct_frame_jump_previews_then_confirms_one_track(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             svc, token = self._setup_service(tmp)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
             scene = svc.store.get_scene(token)
             revision = scene.revision
             tracks = ["car-001", "car-002", "car-003"]
@@ -81,9 +83,9 @@ class TestWorkflowService(unittest.TestCase):
             self.assertEqual([box.frame_index for box in svc.store.list_track_boxes(token, tracks[0])], [0])
 
     def test_full_workflow_lifecycle_locks_and_role_guards(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             svc, token = self._setup_service(tmp)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             sc = svc.store.get_scene(token)
             assert sc is not None
@@ -227,16 +229,16 @@ class TestWorkflowService(unittest.TestCase):
             svc.close()
             store2 = StudioStore(db_path)
             svc2 = StudioService(store2, load_config(db_path=db_path))
-            self.addCleanup(svc2.close)
+            resources.callback(svc2.close)
             reloaded = svc2.get_scene(token)
             self.assertEqual(reloaded["scene"]["status"], "rework")
             self.assertEqual(reloaded["scene"]["rework_count"], 2)
             self.assertEqual(len(store2.list_exports(token)), 1)
 
     def test_track_batch_ops_undo_and_timing_metrics(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             svc, token = self._setup_service(tmp)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             sc = svc.store.get_scene(token)
             assert sc is not None

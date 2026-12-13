@@ -11,6 +11,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from tests import REPO_ROOT
 from n1_02b.config import AppConfig
 from n1_02b.contract import AnchorBox, PoseTransform, quat_from_yaw
 from n1_02b.farthest_pair_eval import (
@@ -421,7 +422,7 @@ class TestFarthestPairAndDeployableRecommendation(unittest.TestCase):
 
     def test_runtime_modules_pure_stdlib_and_zero_gt_leakage(self) -> None:
         """Verify Studio runtime modules never import offline GT evaluators or third-party packages."""
-        pkg_dir = Path(__file__).resolve().parent.parent / "n1_02b"
+        pkg_dir = REPO_ROOT / "backend" / "n1_02b"
         offline_only = {"independent_scorer.py", "farthest_pair_eval.py", "equal_budget_and_cvat.py"}
         forbidden_runtime_imports = {
             "n1_02b.independent_scorer",
@@ -431,7 +432,7 @@ class TestFarthestPairAndDeployableRecommendation(unittest.TestCase):
             "sklearn",
             "torch",
         }
-        for py_path in sorted(pkg_dir.glob("*.py")):
+        for py_path in sorted(pkg_dir.rglob("*.py")):
             if py_path.name in offline_only:
                 continue
             tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))

@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from tests import REPO_ROOT
 from n1_02b.contract import AnchorBox, PoseTransform, ProposalBox, TargetQuery, quat_from_yaw, yaw_from_quat
 from n1_02b.gap_calibration import (
     MINI_TRAIN_CALIBRATION_TABLE,
@@ -38,11 +39,10 @@ from n1_02b.track_lifecycle import (
 )
 from tests.fixtures.shared_contract_fixture import build_acceptance_16f_fixture
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
 _WP2_RUNTIME_FILES = (
-    _REPO_ROOT / "n1_02b" / "track_lifecycle.py",
-    _REPO_ROOT / "n1_02b" / "motion_adapters.py",
-    _REPO_ROOT / "n1_02b" / "gap_calibration.py",
+    REPO_ROOT / "backend" / "n1_02b" / "track_lifecycle.py",
+    REPO_ROOT / "backend" / "n1_02b" / "motion_adapters.py",
+    REPO_ROOT / "backend" / "n1_02b" / "gap_calibration.py",
 )
 _FORBIDDEN_IMPORTS = frozenset({"numpy", "scipy", "sklearn", "torch", "mmdet3d", "pandas", "cv2"})
 _FORBIDDEN_GT_TOKENS = ("sample_annotation.json", "instance.json", "ground_truth_store", "GroundTruthStore")

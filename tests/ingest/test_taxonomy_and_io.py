@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import ExitStack
+
 import json
 import math
 from pathlib import Path
@@ -36,7 +38,7 @@ class TestTaxonomyAndIO(unittest.TestCase):
             normalize_class_name("spaceship")
 
     def test_sample_generation_ingest_without_gt_prelabels_and_eval(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             sample_dir = root / "sample"
             info = generate_sample_dataset(sample_dir)
@@ -65,7 +67,7 @@ class TestTaxonomyAndIO(unittest.TestCase):
             cfg = load_config(db_path=db_path, sample_dir=sample_dir)
             store = StudioStore(db_path)
             svc = StudioService(store, cfg)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             ing = ingest_nuscenes_into_store(store, sensor_only, batch_name="Sensor Batch")
             self.assertEqual(len(ing["ingested"]), 3)

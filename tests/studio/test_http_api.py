@@ -23,7 +23,11 @@ class TestHttpApi(unittest.TestCase):
             db_path=root / "studio.sqlite3",
             sample_dir=root / "sample",
         )
-        self.server = create_server(cfg, quiet=True)
+        web = root / "dist"
+        (web / "assets").mkdir(parents=True)
+        for name in ("index.html", "studio.html", "assets/app.js", "assets/app.css", "assets/font.woff2"):
+            (web / name).write_bytes(b"static fixture for " + name.encode())
+        self.server = create_server(cfg, web_dir=web, quiet=True)
         self.port = self.server.server_address[1]
         self._thread = threading.Thread(target=self.server.serve_forever, daemon=True)
         self._thread.start()
@@ -65,14 +69,27 @@ class TestHttpApi(unittest.TestCase):
         status, _, raw = self._req(method, path, body=body, headers=headers)
         return status, json.loads(raw.decode("utf-8"))
 
+    def test_api_only_serves_health_without_exposing_frontend(self) -> None:
+        cfg = load_config(host="127.0.0.1", port=0, db_path=Path(self._tmp.name) / "api.sqlite3")
+        with create_server(cfg, api_only=True, quiet=True) as api:
+            thread = threading.Thread(target=api.serve_forever, daemon=True)
+            thread.start()
+            try:
+                self.port = api.server_address[1]
+                self.assertEqual(self._json("GET", "/api/health")[0], 200)
+                for path in ("/", "/studio.html", "/assets/app.js", "/assets/app.css"):
+                    self.assertEqual(self._req("GET", path)[0], 404, path)
+            finally:
+                api.shutdown()
+                thread.join(timeout=3)
+
     def test_static_assets_and_path_traversal_guard(self) -> None:
         for path, expected_ct in (
             ("/", "text/html"),
-            ("/styles.css", "text/css"),
-            ("/js/main.js", "application/javascript"),
-            ("/vendor/three/three.module.js", "application/javascript"),
-            ("/vendor/three/OrbitControls.js", "application/javascript"),
-            ("/assets/fonts/be-vietnam-pro-400-vietnamese.woff2", "font/woff2"),
+            ("/studio.html", "text/html"),
+            ("/assets/app.js", "application/javascript"),
+            ("/assets/app.css", "text/css"),
+            ("/assets/font.woff2", "font/woff2"),
         ):
             status, hdrs, body = self._req("GET", path)
             self.assertEqual(status, 200, f"Failed static GET {path}")

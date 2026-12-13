@@ -41,12 +41,14 @@ def audit():
 
 
 def smoke():
+    require((ROOT / "frontend/dist/studio.html").is_file(), "Build the frontend first: npm --prefix frontend run build")
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         args = [sys.executable, "-B", "-m", "n1_02b", "serve", "--sample", "--host", "127.0.0.1", "--port", "0", "--db", str(base/"test.sqlite3")]
         import os
         env = {**os.environ, "N1_SAMPLE_DIR": str(base/"sample")}
         env.pop("N1_RESEARCH_DATA", None)
+        env["PYTHONPATH"] = str(ROOT / "backend")
         with subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE, text=True, env=env) as server:
             try:
                 for line in server.stdout:
@@ -55,10 +57,21 @@ def smoke():
                         break
                 else:
                     raise RuntimeError("Studio failed to start")
-                for path in ("/api/health", "/", "/studio.html", "/workspace/workspace.js"):
+                def get(path):
                     with urllib.request.urlopen(match.group() + path, timeout=10) as response:
-                        require(response.status == 200 and response.read(1), path)
-                print("Studio OK · sample, API, homepage, editor, workspace")
+                        content = response.read()
+                        require(response.status == 200 and content, path)
+                        return content
+
+                get("/api/health")
+                for page in ("/", "/studio.html"):
+                    html = get(page).decode("utf-8")
+                    assets = re.findall(r'(?:src|href)="(/assets/[^"]+\.(?:js|css))"', html)
+                    for suffix in (".js", ".css"):
+                        require(any(path.endswith(suffix) for path in assets), f"{page} lacks Vite {suffix}")
+                    for path in assets:
+                        get(path)
+                print("Studio OK · sample, API, both Vite pages and their bundles")
             finally:
                 server.terminate()
                 server.wait(timeout=10)

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import ExitStack
+
 import math
 from pathlib import Path
 import tempfile
@@ -18,13 +20,13 @@ from n1_02b.store import StudioStore
 
 class TestPropagateAndQC(unittest.TestCase):
     def test_auto_interpolation_hermite_vs_linear_and_orphan_cleanup(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             sample_info = generate_sample_dataset(root / "sample")
             cfg = load_config(db_path=root / "studio.sqlite3", sample_dir=root / "sample")
             store = StudioStore(cfg.db_path)
             svc = StudioService(store, cfg)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             svc.ingest_nuscenes(sample_info["dataroot"])
             sc = store.resolve_scene("sample-arterial-cruise")
@@ -84,13 +86,13 @@ class TestPropagateAndQC(unittest.TestCase):
             self.assertIn(2, r3["changed_frames"])
 
     def test_forward_and_backward_propagation_cv_and_hold(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             sample_info = generate_sample_dataset(root / "sample")
             cfg = load_config(db_path=root / "studio.sqlite3", sample_dir=root / "sample")
             store = StudioStore(cfg.db_path)
             svc = StudioService(store, cfg)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             svc.ingest_nuscenes(sample_info["dataroot"])
             sc = store.resolve_scene("sample-arterial-cruise")
@@ -144,12 +146,12 @@ class TestPropagateAndQC(unittest.TestCase):
             self.assertGreater(r2["revision"], r1["revision"])
 
     def test_auto_qc_catches_sample_imperfections_and_point_support(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             cfg = load_config(db_path=root / "studio.sqlite3", sample_dir=root / "sample")
             store = StudioStore(cfg.db_path)
             svc = StudioService(store, cfg)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             svc.ingest_sample()
             sc = store.resolve_scene("sample-urban-intersection")

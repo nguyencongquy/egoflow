@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import ExitStack
+
 import ast
 import contextlib
 import gzip
@@ -15,6 +17,7 @@ import tempfile
 import threading
 import unittest
 
+from tests import REPO_ROOT
 from n1_02b.cli import main as cli_main
 from n1_02b.config import load_config
 from n1_02b.contract import quat_from_yaw
@@ -38,7 +41,7 @@ from tests.fixtures.shared_contract_fixture import (
 
 class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
     def test_schema_v1_to_v2_migration_preserves_existing_data(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             db_path = Path(tmp) / "legacy_v1.sqlite3"
             conn = sqlite3.connect(str(db_path))
             conn.executescript(
@@ -111,7 +114,7 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             conn.close()
 
             store = StudioStore(db_path)
-            self.addCleanup(store.close)
+            resources.callback(store.close)
             self.assertEqual(store.get_schema_version(), "2")
 
             box = store.get_box("sc1", 0, "car-001")
@@ -140,14 +143,14 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             self.assertEqual(store.get_import_ledger_entry("sc1", "ver123"), led)
 
     def test_wp3_acceptance_16f_sequence_isolation_absence_reid_batch_undo_reload(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             fix = build_acceptance_16f_fixture(root / "accept")
             db_path = root / "studio.sqlite3"
             cfg = load_config(db_path=db_path)
             store = StudioStore(db_path)
             svc = StudioService(store, cfg)
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             ing = svc.ingest_nuscenes(fix["dataroot"], version=fix["version"])
             self.assertEqual(len(ing["ingested"]), 1)
@@ -497,7 +500,7 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
 
             store2 = StudioStore(db_path)
             svc2 = StudioService(store2, load_config(db_path=db_path))
-            self.addCleanup(svc2.close)
+            resources.callback(svc2.close)
             reloaded_scene = svc2.get_scene(token)
             self.assertEqual(reloaded_scene["scene"]["status"], status_before_batch)
             self.assertEqual(reloaded_scene["scene"]["revision"], rev)
@@ -506,13 +509,13 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             self.assertEqual(len(reloaded_scene["absence_intervals"]), 1)
 
     def test_100_track_fixture_counts_class_filtering_risk_review_and_edit_isolation(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             fix = build_100_track_fixture(root / "scale100")
             db_path = root / "scale100.sqlite3"
             store = StudioStore(db_path)
             svc = StudioService(store, load_config(db_path=db_path))
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             svc.ingest_nuscenes(fix["dataroot"], version=fix["version"])
             pre_raw = json.loads(Path(fix["prelabels_path"]).read_text(encoding="utf-8"))
@@ -577,13 +580,13 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             self.assertEqual(others_before, others_after)
 
     def test_clean_db_export_reimport_roundtrip_all_categories_and_exact_geometry(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             fix = build_100_track_fixture(root / "rt_src")
             src_db = root / "src.sqlite3"
             store = StudioStore(src_db)
             svc = StudioService(store, load_config(db_path=src_db))
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             svc.ingest_nuscenes(fix["dataroot"], version=fix["version"])
             pre_raw = json.loads(Path(fix["prelabels_path"]).read_text(encoding="utf-8"))
@@ -655,10 +658,10 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
                         rc = cli_main(["import-export", "--file", str(export_file), "--db", str(clean_db)])
                     self.assertEqual(rc, 0)
                     clean_store = StudioStore(clean_db)
-                    self.addCleanup(clean_store.close)
+                    resources.callback(clean_store.close)
                 else:
                     clean_store = StudioStore(clean_db)
-                    self.addCleanup(clean_store.close)
+                    resources.callback(clean_store.close)
                     rep = reimport_export_into_store(clean_store, export_payload, dataroot=fix["dataroot"])
                     self.assertEqual(rep["imported_boxes"], len(orig_boxes))
 
@@ -700,13 +703,13 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
                 self.assertEqual(re_abs[0].reason, "temporary_occlusion")
 
     def test_idempotent_double_import_detections_service_and_cli(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             fix = build_acceptance_16f_fixture(root / "accept_det")
             db_path = root / "det.sqlite3"
             store = StudioStore(db_path)
             svc = StudioService(store, load_config(db_path=db_path))
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             svc.ingest_nuscenes(fix["dataroot"], version=fix["version"])
             token = fix["scene_token"]
@@ -790,11 +793,11 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
                 )
             self.assertEqual(rc, 0)
             store_check = StudioStore(db_path)
-            self.addCleanup(store_check.close)
+            resources.callback(store_check.close)
             self.assertEqual(len(store_check.list_boxes(token)), count_after_1)
 
     def test_http_api_wp3_routes_qc_flags_and_missing_sensor_coverage(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             fix = build_acceptance_16f_fixture(root / "http_accept")
             # Remove one .pcd.bin file (F15) to verify coverage_gap_no_sensor reporting in API & QC!
@@ -806,7 +809,7 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             port = server.server_address[1]
             t = threading.Thread(target=server.serve_forever, daemon=True)
             t.start()
-            self.addCleanup(lambda: (server.shutdown(), server.server_close(), t.join(timeout=3)))
+            resources.callback(lambda: (server.shutdown(), server.server_close(), t.join(timeout=3)))
 
             def req_json(method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
@@ -917,7 +920,7 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             self.assertEqual(reimp["imported_boxes"], 2)
 
     def test_wp3_pure_stdlib_and_zero_gt_leakage_ast(self) -> None:
-        pkg_dir = Path(__file__).resolve().parent.parent / "n1_02b"
+        pkg_dir = REPO_ROOT / "backend" / "n1_02b"
         forbidden_imports = {"numpy", "scipy", "sklearn", "torch", "mmdet3d", "cv2", "pandas"}
         forbidden_gt_tokens = ("sample_annotation.json", "instance.json", "ground_truth_store", "GroundTruthStore")
         wp3_runtime_files = (
@@ -927,6 +930,7 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
             "service.py",
             "server.py",
             "cli.py",
+            *(path.relative_to(pkg_dir) for path in sorted((pkg_dir / "studio").rglob("*.py"))),
         )
         for fname in wp3_runtime_files:
             src = (pkg_dir / fname).read_text(encoding="utf-8")
@@ -950,12 +954,12 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
         if not (mini_root / "v1.0-mini" / "scene.json").is_file():
             self.skipTest("Local work/nuscenes-mini not present")
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as resources:
             root = Path(tmp)
             db_path = root / "mini_studio.sqlite3"
             store = StudioStore(db_path)
             svc = StudioService(store, load_config(db_path=db_path))
-            self.addCleanup(svc.close)
+            resources.callback(svc.close)
 
             ing = svc.ingest_nuscenes(mini_root, version="v1.0-mini", scene_names=["scene-0103"])
             self.assertEqual(len(ing["ingested"]), 1)
@@ -999,7 +1003,7 @@ class TestWP3StudioWorkflowAndRoundTrip(unittest.TestCase):
                 # Export and re-import into a clean DB verifying exact round-trip on real nuScenes scene
                 exp_payload, _sha = svc.export_scene(token, fmt="standard")
                 clean_store = StudioStore(root / "mini_clean.sqlite3")
-                self.addCleanup(clean_store.close)
+                resources.callback(clean_store.close)
                 re_res = reimport_export_into_store(clean_store, exp_payload, dataroot=mini_root)
                 self.assertEqual(re_res["imported_boxes"], cnt1)
                 self.assertEqual(re_res["frame_count"], 40)

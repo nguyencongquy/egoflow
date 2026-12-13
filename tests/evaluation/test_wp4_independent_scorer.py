@@ -10,6 +10,7 @@ import random
 import tempfile
 import unittest
 
+from tests import REPO_ROOT
 from n1_02b.contract import quat_from_yaw, quat_mul, quat_rotate_vec
 from n1_02b.equal_budget_and_cvat import (
     EqualBudgetRecorder,
@@ -610,7 +611,7 @@ class TestWp4AnchorExclusionAndCvatProtocol(unittest.TestCase):
 
     def test_wp4_modules_strictly_pure_stdlib_ast(self) -> None:
         forbidden = {"numpy", "scipy", "sklearn", "torch", "mmdet3d", "pandas"}
-        root = Path(__file__).resolve().parent.parent / "n1_02b"
+        root = REPO_ROOT / "backend" / "n1_02b"
         for fname in ("independent_scorer.py", "equal_budget_and_cvat.py"):
             tree = ast.parse((root / fname).read_text(encoding="utf-8"), filename=fname)
             for node in ast.walk(tree):

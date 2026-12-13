@@ -45,6 +45,42 @@ class RecoveryWorkflowTest(unittest.TestCase):
     def frame(self, index):
         return self.svc.get_frame(self.token, index, include_points=False)
 
+    def test_demo_both_anchor_orders_delete_undo_and_reload(self):
+        scenes = self.store.list_scenes_with_stats()
+        self.assertEqual(len(scenes), 3)
+        for scene in scenes:
+            self.token = scene["scene_token"]
+            for start, end in ((0, 4), (4, 0)):
+                with self.subTest(scene=self.token, first=start):
+                    self.track = f"demo-{start}"
+                    original = self.store.list_boxes(self.token)
+                    self.save(start)
+                    self.save(end)
+
+                    def sources():
+                        return [(b.frame_index, b.source) for b in self.store.list_track_boxes(self.token, self.track)]
+
+                    expected = [(0, "keyframe"), (1, "interpolated"), (2, "interpolated"),
+                                (3, "interpolated"), (4, "keyframe")]
+                    self.assertEqual(sources(), expected)
+                    for idx in (1, 2, 3):
+                        self.assertAlmostEqual(self.label(idx).center_xyz[0], 10 + idx)
+                        self.assertEqual(tuple(self.label(idx).source_anchors), (0, 4))
+                    self.svc.delete_box(self.token, 2, self.track, **self.payload())
+                    self.assertEqual(sources(), expected[:2] + expected[3:])
+                    self.svc.undo(self.token, self.payload())
+                    self.assertEqual(sources(), expected)
+                    self.svc.delete_box(self.token, end, self.track, **self.payload())
+                    self.assertEqual(sources(), [(start, "keyframe")])
+                    self.svc.undo(self.token, self.payload())
+                    reopened = StudioStore(self.store.db_path)
+                    try:
+                        saved = reopened.list_track_boxes(self.token, self.track)
+                        self.assertEqual([(b.frame_index, b.source) for b in saved], expected)
+                        self.assertEqual([b for b in reopened.list_boxes(self.token) if b.track_id != self.track], original)
+                    finally:
+                        reopened.close()
+
     def test_real_data_hold_is_read_only_and_stops_after_second_anchor(self):
         self.save(0)
         revision = self.payload()

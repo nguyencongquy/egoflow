@@ -10,6 +10,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from tests import REPO_ROOT
 from n1_02b.contract import PoseTransform, box_global_to_lidar, quat_from_yaw
 from n1_02b.detection_ingest import (
     KHOA_CHECKPOINT_SHA256,
@@ -43,7 +44,6 @@ from tests.fixtures.shared_contract_fixture import (
     build_acceptance_16f_fixture,
 )
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
 REAL_MINI_ROOT = Path("data/nuscenes-mini")
 REAL_TRAINVAL_ROOT = Path("data/nuscenes-trainval")
 KHOA_DET_DIR = Path(
@@ -474,7 +474,7 @@ class TestWP1TaxonomyAndDetection(unittest.TestCase):
             "ground_truth_store",
             "GroundTruthStore",
         )
-        for rel in ("n1_02b/taxonomy.py", "n1_02b/detection_ingest.py"):
+        for rel in ("backend/n1_02b/taxonomy.py", "backend/n1_02b/detection_ingest.py"):
             src = (REPO_ROOT / rel).read_text(encoding="utf-8")
             tree = ast.parse(src, filename=rel)
             for node in ast.walk(tree):
@@ -487,8 +487,8 @@ class TestWP1TaxonomyAndDetection(unittest.TestCase):
                 self.assertNotIn(tok, src, f"Forbidden GT reference {tok!r} found in {rel}")
 
         # Also verify load_scene_sensor_records and inventory_dataroot_sensors never touch GT tables in code
-        nusc_src = (REPO_ROOT / "n1_02b/nuscenes_mini.py").read_text(encoding="utf-8")
-        nusc_tree = ast.parse(nusc_src, filename="n1_02b/nuscenes_mini.py")
+        nusc_src = (REPO_ROOT / "backend/n1_02b/nuscenes_mini.py").read_text(encoding="utf-8")
+        nusc_tree = ast.parse(nusc_src, filename="backend/n1_02b/nuscenes_mini.py")
         for node in nusc_tree.body:
             if isinstance(node, ast.FunctionDef) and node.name in (
                 "load_scene_sensor_records",
