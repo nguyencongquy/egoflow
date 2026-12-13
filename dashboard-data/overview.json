@@ -1,0 +1,25 @@
+{
+  "indexed_tracks": 183,
+  "scored_tracks": 182,
+  "unscored_ids": [
+    "Z38"
+  ],
+  "demo_cases": 8,
+  "demo_interpolation": {
+    "total": 53,
+    "valid": 51,
+    "v6": 51,
+    "v7_trial": 51,
+    "rescued": 0,
+    "broken": 0
+  },
+  "clean_anchors": {
+    "total": 1595,
+    "valid": 1595,
+    "v6": 1595,
+    "v7_trial": 1595,
+    "rescued": 0,
+    "broken": 0
+  },
+  "evidence": "retrospective"
+}

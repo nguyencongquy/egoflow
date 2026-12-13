@@ -1,0 +1,40 @@
+{
+  "I": {
+    "paired": 1078,
+    "road_available": 1076,
+    "v6": {
+      "road": 160,
+      "neighbor": 80
+    },
+    "v7_trial": {
+      "road": 123,
+      "neighbor": 80
+    },
+    "ground_only_pass": 446
+  },
+  "L": {
+    "paired": 938,
+    "road_available": 934,
+    "v6": {
+      "road": 160,
+      "neighbor": 96
+    },
+    "v7_trial": {
+      "road": 114,
+      "neighbor": 95
+    },
+    "ground_only_pass": 338
+  },
+  "noise": {
+    "paired": 1595,
+    "road_available": 1587,
+    "v6": {
+      "road": 196,
+      "neighbor": 47
+    },
+    "v7_trial": {
+      "road": 164,
+      "neighbor": 49
+    }
+  }
+}

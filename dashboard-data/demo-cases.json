@@ -1,0 +1,408 @@
+[
+  {
+    "id": "01",
+    "scene": "scene-0916",
+    "log": "5bd40b613ac740cd9dbacdfbc3d68201",
+    "track": "7a770e392a814e7aa80e6eb74dfa91ef",
+    "cat": "vehicle.truck",
+    "a": 12,
+    "b": 19,
+    "title": "Xe tải",
+    "windows": [
+      {
+        "task": "I",
+        "left": 12,
+        "right": 19,
+        "total": 6,
+        "valid": 6,
+        "v6": 6,
+        "v7_trial": 6,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 12,
+        "right": 13,
+        "total": 4,
+        "valid": 4,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 12,
+        "right": 13,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  },
+  {
+    "id": "02",
+    "scene": "scene-0916",
+    "log": "5bd40b613ac740cd9dbacdfbc3d68201",
+    "track": "8a26f7d33ff04b1a8c8679f8c4a7da91",
+    "cat": "vehicle.bus.rigid",
+    "a": 20,
+    "b": 23,
+    "title": "Bus NUS",
+    "windows": [
+      {
+        "task": "I",
+        "left": 20,
+        "right": 23,
+        "total": 2,
+        "valid": 2,
+        "v6": 2,
+        "v7_trial": 2,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 20,
+        "right": 21,
+        "total": 2,
+        "valid": 2,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 20,
+        "right": 21,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  },
+  {
+    "id": "03",
+    "scene": "scene-0103",
+    "log": "53cf9c55dd8644bea67b9f009fc1ee38",
+    "track": "dc762bf1bc694d3e8141bf592f9b1456",
+    "cat": "vehicle.car",
+    "a": 10,
+    "b": 19,
+    "title": "SUV vào cua",
+    "windows": [
+      {
+        "task": "I",
+        "left": 10,
+        "right": 19,
+        "total": 8,
+        "valid": 8,
+        "v6": 8,
+        "v7_trial": 8,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 10,
+        "right": 11,
+        "total": 4,
+        "valid": 4,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 10,
+        "right": 11,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  },
+  {
+    "id": "04",
+    "scene": "scene-0553",
+    "log": "881dd2f8aaec49b681eb54be5bf3b3e2",
+    "track": "d2583621ada8434c9b7265403b95054f",
+    "cat": "vehicle.car",
+    "a": 21,
+    "b": 29,
+    "title": "Xe đổi tốc",
+    "windows": [
+      {
+        "task": "I",
+        "left": 21,
+        "right": 29,
+        "total": 7,
+        "valid": 5,
+        "v6": 5,
+        "v7_trial": 5,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 25,
+        "right": 26,
+        "total": 3,
+        "valid": 3,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 25,
+        "right": 26,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  },
+  {
+    "id": "05",
+    "scene": "scene-0916",
+    "log": "5bd40b613ac740cd9dbacdfbc3d68201",
+    "track": "6dafc154a9ef43ff8fd680620dc90433",
+    "cat": "vehicle.car",
+    "a": 0,
+    "b": 13,
+    "title": "Che khuất",
+    "windows": [
+      {
+        "task": "I",
+        "left": 0,
+        "right": 2,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "I",
+        "left": 8,
+        "right": 13,
+        "total": 4,
+        "valid": 4,
+        "v6": 4,
+        "v7_trial": 4,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 0,
+        "right": 1,
+        "total": 1,
+        "valid": 1,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 0,
+        "right": 1,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 8,
+        "right": 9,
+        "total": 4,
+        "valid": 4,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 8,
+        "right": 9,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": [
+      [
+        4,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "06",
+    "scene": "scene-1094",
+    "log": "8fefc430cbfa4c2191978c0df302eb98",
+    "track": "155047a77309452a908e6c96ddd60b55",
+    "cat": "human.pedestrian.adult",
+    "a": 14,
+    "b": 16,
+    "title": "Người đi bộ",
+    "windows": [
+      {
+        "task": "I",
+        "left": 14,
+        "right": 16,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 14,
+        "right": 15,
+        "total": 1,
+        "valid": 1,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 14,
+        "right": 15,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  },
+  {
+    "id": "07",
+    "scene": "scene-0103",
+    "log": "53cf9c55dd8644bea67b9f009fc1ee38",
+    "track": "045cd82a77a1472499e8c15100cb5ff3",
+    "cat": "vehicle.car",
+    "a": 19,
+    "b": 29,
+    "title": "Sedan",
+    "windows": [
+      {
+        "task": "I",
+        "left": 19,
+        "right": 29,
+        "total": 9,
+        "valid": 9,
+        "v6": 9,
+        "v7_trial": 9,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 19,
+        "right": 20,
+        "total": 4,
+        "valid": 4,
+        "v6": 0,
+        "v7_trial": 0,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 19,
+        "right": 20,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  },
+  {
+    "id": "08",
+    "scene": "scene-0757",
+    "log": "3a43824b84534c98bda1d07548db5817",
+    "track": "0c3833f73f0e43288758cb87c9d2a4fe",
+    "cat": "vehicle.car",
+    "a": 13,
+    "b": 29,
+    "title": "Toyota",
+    "windows": [
+      {
+        "task": "I",
+        "left": 13,
+        "right": 29,
+        "total": 15,
+        "valid": 15,
+        "v6": 15,
+        "v7_trial": 15,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "P",
+        "left": 13,
+        "right": 14,
+        "total": 4,
+        "valid": 4,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      },
+      {
+        "task": "T",
+        "left": 13,
+        "right": 14,
+        "total": 1,
+        "valid": 1,
+        "v6": 1,
+        "v7_trial": 1,
+        "rescued": 0,
+        "broken": 0
+      }
+    ],
+    "outside_inclusive": []
+  }
+]
