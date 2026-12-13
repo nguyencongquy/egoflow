@@ -2,9 +2,9 @@ import { LidarSettings, SettingsHeading } from "./Settings";
 import {
   AimOutlined, AppstoreOutlined, BorderOutlined, CloudOutlined, FullscreenOutlined,
   ReloadOutlined, RotateLeftOutlined, RotateRightOutlined, SlidersOutlined,
-  VideoCameraOutlined, EyeOutlined,
+  EyeOutlined,
 } from "@ant-design/icons";
-import { lidarOnlyFrame } from "./editorState";
+import { boxReadout } from "./editorState";
 
 export function LidarPane() {
   return (
@@ -82,15 +82,12 @@ export function LidarPane() {
 }
 
 function LidarReadout() {
-  const frame = lidarOnlyFrame.useSnapshot();
+  const frame = boxReadout.useSnapshot();
   if (!frame) return null;
   const box = frame.selected;
   const values = box ? [box.size[1], box.size[0], box.size[2], ...box.center] : [];
   return (
     <div className="lidar-readout">
-      <p className="camera-note">
-        <VideoCameraOutlined /> Khung này không có ảnh RGB
-      </p>
       {box ? (
         <>
           <div className="readout-heading">
@@ -132,7 +129,6 @@ function LidarReadout() {
 export function CameraPane() {
   return (
     <section id="camera-strip" className="pane-source">
-      <LidarReadout />
       <div className="rgb-tools">
         <select id="camera-choice" className="select-compact" aria-label="Camera hiển thị"></select>
         <button type="button" id="zoom-out" hidden title="Trở lại lưới camera">
@@ -147,6 +143,7 @@ export function CameraPane() {
           <CloudOutlined /> <span>LiDAR</span>
         </label>
       </div>
+      <LidarReadout />
       <div id="rgb-grid"></div>
       <small id="rgb-status">Bấm ảnh để phóng to</small>
     </section>

@@ -218,7 +218,7 @@
 }
 #rgb-grid > div {
   position: relative;
-  background: #101a26;
+  background: #080e15;
   color: #dfedf5;
   overflow: hidden;
   border-radius: 5px;
@@ -230,11 +230,16 @@
 #rgb-grid [data-unavailable]::before {
   content: attr(data-unavailable);
   position: absolute;
-  inset: 0 0 10px;
+  inset: 0 0 18px;
   display: grid;
   place-content: center;
   color: #afbed0;
   font-size: 11px;
+}
+@container (max-height: 115px) {
+  #rgb-grid [data-unavailable]::before { display: none; }
+  #rgb-grid [data-unavailable] span { bottom: 50%; transform: translateY(50%); }
+  #rgb-grid [data-unavailable] { color: #afbed0; }
 }
 #rgb-grid canvas { display: block; width: 100%; height: 100%; object-fit: contain; touch-action: none; }
 #rgb-grid span {
@@ -263,12 +268,11 @@
 .workspace-pane:has(#camera-strip:not(.single-camera), #rgb-grid [data-unavailable]) :is(.zoom-step, .pane-reset) { display: none; }
 @container (max-width: 315px) {
   .rgb-tools label span:not(.anticon) { display: none; }
-  #camera-choice { max-width: 55%; }
+  #camera-strip:not(:has(.lidar-readout)) #camera-choice { max-width: 55%; }
 }
 @container (max-height: 170px) {
   #rgb-status { display: none; }
 }
-.lidar-readout .camera-note { font-size: 11px; color: var(--text-muted); }
 @container (max-width: 235px) {
   .lidar-readout dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .lidar-readout dd { font-size: 14px; }

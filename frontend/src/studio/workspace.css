@@ -153,9 +153,8 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 .lidar-labels [data-selected="true"] {font-size:16px;outline:1px solid currentColor;background:#080f18}
 
 
-/* When a frame has no camera channels, use its pane for live measurements. */
-#camera-strip:has(.lidar-readout) > :not(.lidar-readout) {display:none}
-#camera-strip:has(.lidar-readout) {container-type:size}
+/* Keep the mode selector available when viewing measurements. */
+#camera-strip:has(.lidar-readout) :is(#rgb-grid, #rgb-status, .rgb-tools label) {display:none}
 .lidar-readout {
   width:100%;
   max-width:550px;
@@ -164,13 +163,13 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
   font-size:13px;
   font-variant-numeric:tabular-nums;
 }
-.readout-heading,.lidar-readout .camera-note,.readout-tips {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.readout-heading,.readout-tips {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .readout-heading {justify-content:space-between}
 .readout-heading strong {font-size:15px;overflow-wrap:anywhere}
 .readout-heading strong .anticon,.readout-empty .anticon {color:var(--accent)}
 .lidar-readout dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
 .lidar-readout dl div {padding:clamp(7px,2.6cqw,14px);background:var(--surface-elev);border-radius:7px}
-.lidar-readout dt,.lidar-readout dd small,.readout-heading>span,.lidar-readout .camera-note {color:var(--text-muted);font-size:12px;font-weight:400}
+.lidar-readout dt,.lidar-readout dd small,.readout-heading>span {color:var(--text-muted);font-size:12px;font-weight:400}
 .lidar-readout dd {margin:4px 0 0;font-weight:600;font-size:clamp(15px,4.6cqw,23px)}
 .readout-tips {font-size:12px;gap:5px}
 .readout-tips kbd {border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 5px;font:600 11px system-ui}
@@ -178,13 +177,11 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 .readout-empty {text-align:center;display:grid;gap:8px;color:var(--text-muted)}
 .readout-empty .anticon {font-size:28px;justify-self:center}
 .readout-empty strong {font-size:16px;color:var(--text)}
-.lidar-readout .camera-note {margin:0 0 14px;justify-content:center}
 @container (max-height:270px) or (max-width:325px) {
   .lidar-readout {padding:6px}
   .lidar-readout dl {margin:6px 0}
   .lidar-readout dl div {padding:6px}
   .readout-tips {display:none}
-  .lidar-readout .camera-note {margin-bottom:6px}
 }
 
 #studio-crumb .status-pill {white-space:nowrap}
@@ -192,7 +189,4 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
   .lidar-readout {max-width:780px;padding:4px 10px}
   .lidar-readout dl {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
   .lidar-readout dd {font-size:16px;margin:0}
-}
-@container (max-height:135px) {
-  .lidar-readout .camera-note {display:none}
 }

@@ -1,5 +1,5 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
-import { lidarOnlyFrame } from "./editorState";
+import { boxReadout } from "./editorState";
 import { CameraPane, LidarPane, SectionPane } from "./Panes";
 import { App, ConfigProvider } from "antd";
 import {
@@ -42,7 +42,7 @@ export function PaneGrid() {
   const [order, setOrder] = useState(panes.map((p) => p.key));
   const [maximized, setMaximized] = useState<string>();
   const [rear, setRear] = useState(true);
-  const measurements = lidarOnlyFrame.useAvailable();
+  const measurements = boxReadout.useAvailable();
   const [rgb, setRgb] = useState(false);
   const [wide, setWide] = useState(true);
   const [wideSplit, setWideSplit] = useState([56, 61, 33, 66]);

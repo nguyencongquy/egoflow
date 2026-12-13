@@ -10,7 +10,17 @@ async page => {
   await find(".track-item").first().waitFor({ state: "visible", timeout: 5000 });
   if (await find("#btn-cancel-draft").isVisible()) throw new Error("Unfinished edit");
   await find(".track-item").nth(1).click();
-  await find(".lidar-readout dl").waitFor({ state: "visible" });
+  const choice = find("#camera-choice");
+  const grid = find("#rgb-grid");
+  const tiles = grid.locator("[data-camera]");
+  check(await choice.inputValue() === "" && await tiles.count() === 6, "Six cameras on entry");
+  check(await grid.locator("[data-unavailable]").count() === 6, "Six missing images on LiDAR-only frames");
+  check(await grid.locator("[role=button]").count() === 0, "Missing cameras are not interactive");
+  await choice.selectOption("measurements");
+  await find(".lidar-readout dl").waitFor({ state: "visible", timeout: 4000 });
+  check(await choice.isVisible() && !await grid.isVisible(), "Optional box measurements");
+  await choice.selectOption("");
+  check(await tiles.count() === 6 && await grid.isVisible(), "Return to six cameras");
   const sizes = [[1024, 700], [1280, 720], [1440, 900], [1920, 938]];
   let layouts = 0;
   const settled = () => page.evaluate(() => new Promise(resolve =>
@@ -79,6 +89,10 @@ async page => {
   await page.route(cameraPath, image);
   try {
     await page.reload();
+    await tiles.first().waitFor({state: "visible", timeout: 5000});
+    check(await tiles.count() === 6 && await choice.inputValue() === "", "Six cameras with RGB");
+    await choice.selectOption("auto");
+    check(await tiles.count() === 1, "Follow selected track");
     const canvas = page.locator("#rgb-grid canvas").first();
     await canvas.waitFor({ state: "visible", timeout: 4500 });
     await page.waitForFunction(() => document.querySelector("#rgb-grid canvas")?.width === 800, null, { timeout: 4000 });
@@ -108,9 +122,11 @@ async page => {
     await find("#camera-strip.zoom").waitFor({ state: "visible", timeout: 4000 });
     await click("#zoom-out");
     check(await find("#rgb-grid [role=button]").count() === 5, "Return to camera grid");
+    await choice.selectOption("measurements");
     await find("#pane-layout").selectOption("classic");
+    check(await choice.inputValue() === "measurements", "Changing layout preserves user choice");
     await click("#workspace-toolbar button:has-text('Đặt lại')");
-    check(await find("#camera-choice").inputValue() === "auto", "Default layout should follow selection");
+    check(await choice.inputValue() === "" && await tiles.count() === 6, "Reset restores all cameras");
     check(!errors.length, JSON.stringify(errors));
     return { layouts, camera: "zoom, pan, reset, overlays, grid and missing image", errors };
   } finally {

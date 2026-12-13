@@ -1,4 +1,4 @@
-import { lidarOnlyFrame } from "./editorState.js";
+import { boxReadout } from "./editorState.js";
 import { drawHandles, drawSectionLabel } from "./section-overlay.js";
 import { getClassColor, trackName } from "./state.js";
 import { Vector3, Quaternion } from "../vendor/three/three.module.js";
@@ -124,27 +124,21 @@ export function renderCamera(studio, box) {
   const grid = document.getElementById("rgb-grid");
   const status = document.getElementById("rgb-status");
   const choice = document.getElementById("camera-choice");
-  const layout = document.getElementById("pane-layout");
   if (!choice.options.length) {
-    choice.add(new Option("Theo vật thể","auto"));
     choice.add(new Option("6 camera", ""));
-    channels.forEach((ch,i) => choice.add(new Option(labels[i],"CAM_"+ch)));
-    choice.value = layout.value === "classic" ? "" : "auto";
-    choice.onchange = () => {
-      studio.largeCamera = null;
-      choice.blur();
-      renderCamera(studio,studio._selectedFrameBox());
-    };
-    layout.addEventListener("change", () => {
-      choice.value = layout.value === "classic" ? "" : "auto";
-      choice.onchange();
-    });
+    choice.add(new Option("Theo vật thể", "auto"));
+    channels.forEach((ch, i) => choice.add(new Option(labels[i], "CAM_" + ch)));
+    choice.add(new Option("Thông số hộp", "measurements"));
   }
-  if (!frame.camera_channels.length) {
-    studio.largeCamera = null;
-    strip.classList.remove("single-camera", "zoom");
+  const hasImages = frame.camera_channels.length > 0;
+  if (!hasImages) studio.largeCamera = null;
+  choice.hidden = !!studio.largeCamera;
+  document.getElementById("zoom-out").hidden = !studio.largeCamera;
+  strip.classList.toggle("zoom", Boolean(studio.largeCamera));
+  if (choice.value === "measurements") {
+    strip.classList.remove("single-camera");
     if (grid.childElementCount) grid.replaceChildren();
-    lidarOnlyFrame.publish({
+    boxReadout.publish({
       selected: box ? {
         name: trackName(box),
         center: box.center_lidar_xyz,
@@ -155,7 +149,7 @@ export function renderCamera(studio, box) {
     });
     return;
   }
-  lidarOnlyFrame.publish(null);
+  boxReadout.publish(null);
   let chosen = choice.value;
   if (chosen === "auto") {
     chosen = frame.camera_channels.includes("CAM_FRONT") ? "CAM_FRONT" : frame.camera_channels[0] || "";
@@ -173,11 +167,10 @@ export function renderCamera(studio, box) {
   }
   const single = studio.largeCamera || chosen;
   strip.classList.toggle("single-camera",Boolean(single));
-  choice.hidden = !!studio.largeCamera;
   const key = `${studio.sceneToken}/${frame.frame_index}/${single || ""}`;
-  strip.classList.toggle("zoom", Boolean(studio.largeCamera));
-  document.getElementById("zoom-out").hidden = !studio.largeCamera;
-  status.textContent = single ? "Cuộn để thu phóng · Kéo để dịch ảnh" : "Chọn camera để phóng to";
+  status.textContent = !hasImages ? "Khung này không có ảnh RGB."
+    : single && !frame.camera_channels.includes(single) ? "Camera này thiếu ảnh ở khung hiện tại."
+    : single ? "Cuộn để thu phóng · Kéo để dịch ảnh" : "Chọn camera để phóng to";
 
   if (grid.dataset.frameKey !== key || !grid.childElementCount) {
     grid.dataset.frameKey = key;

@@ -195,7 +195,7 @@ export const auditRows = createPanel<
   }[]
 >();
 
-export const lidarOnlyFrame = createPanel<{
+export const boxReadout = createPanel<{
   selected: {
     name: string;
     center: number[];

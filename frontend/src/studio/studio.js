@@ -1,4 +1,4 @@
-import { playback, lidarOnlyFrame, classChoices, guidance, auditRows, timeline, workflow, trackRows, quality, inspection, segments, sceneMetrics } from "./editorState";
+import { playback, boxReadout, classChoices, guidance, auditRows, timeline, workflow, trackRows, quality, inspection, segments, sceneMetrics } from "./editorState";
 import { fitLidarBox } from "./lidar-fit.js";
 import {renderCamera, renderSections} from "./projections.js";
 /* 3D Labeling Studio, Risk-Ranked Segment Review & QA/QC controller (#/scenes/<token>). */
@@ -122,10 +122,21 @@ export class StudioController {
     for (const id of ["rgb-boxes","rgb-points"]) {
       document.getElementById(id).onchange = () => renderCamera(this,this._selectedFrameBox());
     }
-    document.getElementById("zoom-out").onclick = () => {
+    const cameraChoice = document.getElementById("camera-choice");
+    const changeCamera = () => {
       this.largeCamera = null;
       renderCamera(this, this._selectedFrameBox());
     };
+    cameraChoice.onchange = () => {
+      cameraChoice.blur();
+      changeCamera();
+    };
+    const showGrid = () => {
+      cameraChoice.value = "";
+      changeCamera();
+    };
+    document.getElementById("zoom-out").onclick = showGrid;
+    addEventListener("egoflow-reset-layout", showGrid, { signal });
     document.getElementById("btn-reset-cam")?.addEventListener("click", () => this._resetCameras());
     document.getElementById("btn-focus-box")?.addEventListener("click", () => this._focusSelected());
     document.getElementById("btn-undo")?.addEventListener("click", () => this._handleUndo());
@@ -552,6 +563,7 @@ export class StudioController {
       document.getElementById("lidar-preset").value = "perspective";
     }
     this.largeCamera = null;
+    document.getElementById("camera-choice").value = "";
     this._clearDraft();
     this.sceneToken = sceneToken;
     this.previewDismissed = false;
@@ -935,7 +947,7 @@ export class StudioController {
     document.getElementById("fit-info").textContent="";
     this.viewer3d?.setFrameData({});
     document.getElementById("rgb-grid").replaceChildren();
-    lidarOnlyFrame.publish(null);
+    boxReadout.publish(null);
     renderSections(this, null);
     this._renderInspector();
     const loading = document.getElementById("frame-message");
