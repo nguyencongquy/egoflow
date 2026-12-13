@@ -34,8 +34,8 @@ import time
 from typing import Any, Sequence
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-if str(_REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(_REPO_ROOT))
+if str(_REPO_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT / "backend"))
 
 from n1_02b.contract import AnchorBox, ProposalBox, TargetQuery, wrap_angle_rad, yaw_from_quat
 from n1_02b.gap_calibration import (

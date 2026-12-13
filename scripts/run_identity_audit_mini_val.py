@@ -22,8 +22,8 @@ import tempfile
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+if str(REPO_ROOT / "backend") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "backend"))
 
 from n1_02b.config import AppConfig
 from n1_02b.independent_scorer import load_nuscenes_all23_gt_offline
