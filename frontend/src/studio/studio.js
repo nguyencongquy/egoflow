@@ -433,7 +433,7 @@ export class StudioController {
       ) {
         return;
       }
-      if (document.querySelector("dialog[open], #workspace-settings:popover-open, #lidar-settings:popover-open, #section-settings:popover-open")) return;
+      if (document.querySelector("dialog[open], #workspace-settings:popover-open, #lidar-settings:popover-open, #lidar-views:popover-open, #section-settings:popover-open")) return;
       if (ev.key === "Escape" && this.tool !== "select") {
         this.setTool("select");
         return;

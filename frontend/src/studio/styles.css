@@ -1086,7 +1086,6 @@ summary {cursor:pointer;color:var(--accent);padding:10px 0;white-space:normal}
 .studio-right .field-grid-2 {grid-template-columns:repeat(2,minmax(0,1fr))}
 #next-action {color:var(--text);line-height:1.5;padding:9px;border-left:3px solid var(--accent);background:var(--bg);margin:10px 0}
 #camera-strip {background:var(--surface)}
-#camera-strip.zoom {position:fixed;inset:6% 10%;z-index:50;box-shadow:0 0 0 100vw #000a;padding:14px}
 .rgb-tools {display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:6px;flex-wrap:wrap}
 #rgb-channel {max-width:55%}
 #sections {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--surface);padding:4px}
@@ -1101,17 +1100,8 @@ summary {cursor:pointer;color:var(--accent);padding:10px 0;white-space:normal}
   .view-studio {height:auto;overflow:auto}
   .studio-right {overflow:visible}
 }
-#rgb-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
-#rgb-grid>div {position:relative;overflow:hidden;background:#060d15;aspect-ratio:16/9;cursor:zoom-in}
-#rgb-grid canvas {display:block;width:100%;height:100%;touch-action:none}
-#rgb-grid span {position:absolute;bottom:0;left:0;padding:2px 4px;color:white;background:#000b;font-size:10px;pointer-events:none}
-.zoom #rgb-grid {display:block;max-width:min(100%,130vh);margin:auto}
-.zoom #rgb-grid canvas {cursor:grab}
-.zoom #rgb-grid span {font-size:14px}
 #rgb-status {color:var(--text-muted)}
 #draw-hint {background:#163e53;color:#edfbff;padding:8px}
 .studio-left .rail-tab {font-size:12px;padding:7px 2px}
 .studio-right summary {font-size:13px}
-#camera-strip.zoom {overflow:auto}
-#rgb-grid>div {border-radius:4px}
 .studio-right {scrollbar-gutter:stable}

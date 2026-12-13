@@ -26,11 +26,6 @@ body[data-route="studio"] .studio-workspace.sidebar-collapsed {grid-template-col
 .rgl-wrap {position:relative}
 .react-grid-layout {min-height:100%}
 .workspace-pane {background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:5px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.pane-header {height:29px;min-height:29px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding:0 4px 0 8px;gap:5px;font-size:12px}
-.pane-drag {font-weight:650;flex:1;cursor:move;user-select:none;touch-action:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pane-drag .anticon {color:var(--text-muted);margin-right:4px}
-.pane-actions {display:flex;align-items:center}
-.pane-actions .ant-btn {height:24px}
 .pane-body {flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .pane-body .viewport-grid {min-height:0;height:100%}
 .pane-body .canvas-pane {min-height:0}
@@ -45,16 +40,6 @@ body[data-route="studio"] .studio-workspace.sidebar-collapsed {grid-template-col
 #workspace-grid:has(#camera-strip.zoom) .workspace-pane:has(#camera-strip.zoom) {visibility:visible;z-index:10}
 .workspace-pane:has(#camera-strip.zoom) >.react-resizable-handle,.workspace-pane.pane-maximized >.react-resizable-handle {display:none}
 .react-resizable-handle {z-index:3;filter:contrast(1.4);touch-action:none}
-#camera-strip {flex:auto;display:flex;flex-direction:column;padding:4px 6px;min-height:0;min-width:0;overflow:auto}
-#camera-strip .rgb-tools {display:flex;justify-content:flex-start;margin:0 0 3px;font-size:11px;gap:9px;flex:none}
-#rgb-grid {flex:1;min-height:120px;grid-template-rows:repeat(2,minmax(56px,1fr));gap:4px}
-#rgb-grid>div {aspect-ratio:auto;min-width:0;min-height:0;border-radius:3px}
-#rgb-grid canvas {object-fit:contain}
-#rgb-grid span {font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rgb-status {font-size:10px;line-height:1.4;flex:none}
-#camera-strip.zoom {position:static;inset:auto;box-shadow:none;padding:6px}
-#camera-strip.zoom #rgb-grid {flex:1;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;max-width:none}
-#camera-strip.zoom #rgb-grid>div {width:auto;height:100%;aspect-ratio:16/9;max-width:100%}
 body[data-route="studio"] :focus-visible {outline:2px solid #218d86;outline-offset:2px}
 @media(max-width:1340px) {
   body[data-route="studio"] .studio-workspace {grid-template-columns:var(--tool-width) minmax(0,1fr) 5px var(--right,306px)}
@@ -71,49 +56,28 @@ body[data-route="studio"] .toast-region {inset:58px 12px auto auto;max-width:min
 body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wrap:anywhere}
 
 /* Three.js LiDAR pane. Keep camera controls outside the pointer surface. */
-#three-wrap {background:#292b31;color:#f6f7fa;isolation:isolate}
 #three-wrap .three-mount > canvas {display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 #three-wrap .three-mount > canvas:active {cursor:grabbing}
-#three-wrap .lidar-controls {position:absolute;inset:8px 8px auto;display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px;pointer-events:none;z-index:2}
-.lidar-controls .lidar-tools {display:flex;align-items:center;gap:2px;padding:2px;background:#15181de8;border:1px solid #ffffff24;border-radius:6px;pointer-events:auto}
-.lidar-controls button,.lidar-controls select {border:0;background:transparent;color:#f1f3f7;padding:3px 6px;border-radius:4px;font-family:inherit;font-size:11px;font-weight:600;line-height:18px;cursor:pointer;white-space:nowrap}
-.lidar-controls select {color-scheme:dark;background:#282d36}
-.lidar-controls button:is(:hover,[aria-pressed="true"]),.lidar-controls select:hover {background:#404855}
-.lidar-controls #lidar-settings-button {margin-left:auto;background:#15181de8;border:1px solid #ffffff24;font-size:15px;pointer-events:auto}
-#lidar-box-toggle {padding-inline:3px;font-size:11px;cursor:pointer;white-space:nowrap}
-#lidar-box-toggle input {vertical-align:middle;accent-color:#9fceb7}
 #lidar-settings {inset:95px 14px auto auto;margin:0;max-width:calc(100vw - 28px);width:280px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);box-shadow:0 8px 30px #10151c35}
 #lidar-settings:popover-open {display:grid;gap:10px}
 #lidar-settings label {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
 #lidar-settings label:has(input[type="checkbox"]) {justify-content:flex-start}
 #lidar-settings select,#lidar-settings button {background:var(--bg);color:var(--text);border:1px solid var(--border);padding:4px 6px;border-radius:4px}
 #lidar-settings input[type="range"] {width:94px}
-.lidar-status {position:absolute;bottom:8px;left:8px;max-width:calc(100% - 16px);border-radius:4px;padding:3px 6px;background:#15181de8;color:#e1e3e8;font-size:11px;font-variant-numeric:tabular-nums;pointer-events:none}
-.lidar-status:empty {display:none}
 .lidar-labels {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lidar-labels span {position:absolute;left:0;top:0;padding:1px 4px;border-radius:3px;background:#15181ddc;color:#e3e9ef;line-height:15px;font-size:10px;white-space:nowrap}
 .lidar-labels [data-selected="true"] {background:#272019;color:#ffdc95;font-weight:700;z-index:1}
 .lidar-labels [data-source="preview"] {border:1px dashed currentColor}
 #three-wrap:fullscreen {border:0;width:100vw;height:100dvh}
-#three-wrap:fullscreen .lidar-controls {inset:14px 14px auto}
-
 .split-grid {position:absolute;inset:0 -5px -5px 0}
 .split-grid .workspace-pane {position:absolute}
 #workspace-grid {overflow:hidden}
 #workspace-grid>.ant-app {height:100%}
 .split-grid .pane-maximized {width:calc(100% - 5px)!important;height:calc(100% - 5px)!important}
-.pane-resize {position:absolute;bottom:0;right:0;width:21px;height:21px;z-index:4;cursor:ns-resize;touch-action:none;background:linear-gradient(135deg,transparent 46%,#08766e 47%)}
-.pane-resize.slot-0 {cursor:nwse-resize}
-.pane-resize:hover {background-color:#16b9ab66}
-.zoom-step {font:17px/1 sans-serif;width:24px;height:24px;background:none;border:0;cursor:pointer;color:inherit}
-.zoom-step:hover {background:#08766e20}
 .draw-class {display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
 #draw-class {width:185px}
 .pane-source[id^="pane-"] canvas {width:100%;height:100%;object-fit:fill}
 .workspace-sidebar summary {cursor:pointer;padding:5px 0;font-size:12px}
-#rgb-grid {min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}
-#camera-strip.zoom #rgb-grid {container-type:size}
-#camera-strip.zoom #rgb-grid>div {width:min(100cqw,177.7778cqh);height:auto}
 #panel-classes {overflow:auto;padding:7px}
 #panel-classes small {color:var(--text-muted)}
 #class-list {display:grid;gap:2px;margin-top:5px}
@@ -159,26 +123,10 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 .research-chart [data-state="worst"] {--bar:#ed9a98;border-color:#a33030}
 .research-chart [data-visibility="1"]::after {content:"•";position:absolute;top:-4px;right:2px;color:#7a4609}
 
-#three-wrap .ego-toggle {position:absolute;right:24px;bottom:8px;z-index:3;display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:5px;background:#101b24dc;color:#81f5e6;font-size:11px;cursor:pointer}
-.ego-toggle input {accent-color:#008e86;margin:0}
-@media (max-width:1100px) {#three-wrap .ego-toggle {bottom:29px}}
-
-/* Wide inspection layout */
-#camera-strip.single-camera #rgb-grid {container-type:size;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;max-width:none}
-#camera-strip.single-camera #rgb-grid>div {width:min(100cqw,177.7778cqh);height:auto;aspect-ratio:16/9;max-width:100%}
-#camera-strip .rgb-tools {flex-wrap:wrap}
-#camera-choice,#pane-layout {font-size:12px;font-weight:600;padding:3px;border:1px solid var(--border);border-radius:5px;color:var(--text);background:var(--surface)}
-.wide .pane-resize:is(.slot-1,.slot-2){cursor:ew-resize}
-.orbit-btn {font:600 12px system-ui;padding:3px 6px;background:#e7f2f5;border:0;border-radius:5px;color:#104759;cursor:pointer}
-.orbit-btn[aria-pressed=true] {background:#08766e;color:white}
-.orbit-btn:disabled {opacity:.45;cursor:default}
+#pane-layout {font-size:12px;font-weight:600;width:auto;max-width:100%}
 .pane-source[id^="pane-"] canvas.orbit {cursor:grab}
 .pane-source[id^="pane-"] canvas.orbit:active {cursor:grabbing}
-@media(max-width:1200px){.pane-header{padding-left:4px}.zoom-step{width:19px}.pane-drag .anticon{display:none}.pane-actions .ant-btn{padding-inline:4px}#draw-class{width:122px}}
-#pane-layout,#camera-choice {width:auto;max-width:100%}
-#camera-strip:not(.single-camera) #rgb-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-.split-grid:has(#camera-strip:not(.single-camera)) [data-pane="rgb"] .zoom-step {display:none}
-
+@media(max-width:1200px){#draw-class{width:122px}}
 
 #section-options {anchor-name:--section-options}
 .section-settings {
@@ -212,46 +160,9 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 .section-settings p + strong {margin-top:12px}
 @media(max-width:720px){.section-settings{left:4vw}}
 
-.lidar-view-options {position:relative}
-.lidar-view-options[open] {z-index:3}
-.lidar-view-options > div {position:absolute;top:calc(100% + 3px);left:0;background:#17232e;padding:5px;border-radius:5px;display:flex;gap:4px;white-space:nowrap}
 .lidar-labels span {font-size:14px;line-height:20px;font-weight:650;padding:2px 6px;background:#080f18ed}
 .lidar-labels [data-selected="true"] {font-size:16px;outline:1px solid currentColor;background:#080f18}
 
-
-/* Separate pane controls from editable geometry. */
-.workspace-pane {container-type:inline-size;border-radius:8px}
-.pane-header {height:32px;min-height:32px;padding-inline:9px 5px}
-.pane-actions {gap:2px}
-.pane-header .face-toggle {font-size:17px;line-height:1;padding:0;width:24px;color:var(--text)}
-.pane-actions .zoom-step {border-radius:4px;height:24px}
-.pane-actions .orbit-btn {font-family:inherit;font-weight:600;min-height:22px}
-.pane-actions .orbit-btn[aria-pressed="true"] {background:#066960;color:white}
-.workspace-pane:has(canvas.orbit) {border-color:#0ba996}
-.workspace-pane:has(.pane-source canvas:active) {border-color:#0ba996}
-.navigation-hint {font-size:11px;color:var(--text-muted);white-space:nowrap;margin-right:8px}
-@container (max-width:455px) {.navigation-hint {display:none}}
-@container (max-width:275px) {
-  .pane-actions {gap:0}
-  .pane-actions .zoom-step {width:19px}
-  .pane-drag .anticon {display:none}
-  .pane-header {padding-inline:5px 2px;gap:2px}
-}
-@container (max-width:222px) {
-  .workspace-pane:is([data-pane=top],[data-pane=side],[data-pane=front]) .pane-actions .zoom-step {display:none}
-  .pane-actions .orbit-btn {padding-inline:3px}
-}
-.lidar-view-options summary {
-  color:#ecf6ff;
-  font-size:11px;
-  font-weight:600;
-  padding:3px 6px;
-  line-height:18px;
-  border-radius:4px;
-}
-.lidar-view-options summary:hover,.lidar-view-options[open] summary {background:#404855}
-.lidar-view-options > div {left:auto;right:-46px}
-.lidar-controls #lidar-focus:disabled {opacity:.55;cursor:default}
 
 /* When a frame has no camera channels, use its pane for live measurements. */
 #camera-strip:has(.lidar-readout) > :not(.lidar-readout) {display:none}
@@ -278,14 +189,13 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 .readout-empty {text-align:center;display:grid;gap:8px;color:var(--text-muted)}
 .readout-empty .anticon {font-size:28px;justify-self:center}
 .readout-empty strong {font-size:16px;color:var(--text)}
-.lidar-readout .camera-note {margin:12px 0 0}
-.readout-empty + .camera-note {justify-content:center}
+.lidar-readout .camera-note {margin:0 0 14px;justify-content:center}
 @container (max-height:270px) or (max-width:325px) {
   .lidar-readout {padding:6px}
   .lidar-readout dl {margin:6px 0}
   .lidar-readout dl div {padding:6px}
   .readout-tips {display:none}
-  .lidar-readout .camera-note {margin-top:6px}
+  .lidar-readout .camera-note {margin-bottom:6px}
 }
 
 #studio-crumb .status-pill {white-space:nowrap}

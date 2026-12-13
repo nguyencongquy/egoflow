@@ -4,6 +4,7 @@ import { appState } from "./state.js";
 import "./styles.css";
 import "./workspace.css";
 import "./controls.css";
+import "./panes.css";
 import "./sidebar.css";
 import "./queue.css";
 

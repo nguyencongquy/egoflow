@@ -63,7 +63,7 @@ export class Lidar3DViewer {
     this.scene = new THREE.Scene();
     this.ego = egoVehicle();
     this.scene.add(this.ego);
-    this.scene.background = new THREE.Color(0x292b31);
+    this.scene.background = new THREE.Color(0x101a26);
     this.cache = new Map();
     this.boxes = new Map();
     this.job = 0;
@@ -277,7 +277,7 @@ export class Lidar3DViewer {
     else if (state === "empty") message = "Thiếu dữ liệu LiDAR";
     else if (this.settings.color === "rgb") {
       if (state === "loading") message = `${pointLabel} · Đang lấy màu RGB…`;
-      else if (state === "fallback") message = `${pointLabel} · Thiếu RGB, dùng trắng`;
+      else if (state === "fallback") message = `${pointLabel} · Không có RGB`;
       else message = `${format.format(count)} / ${pointLabel} RGB · ${channels.length}/6 camera`;
     }
     this.status.value = message;

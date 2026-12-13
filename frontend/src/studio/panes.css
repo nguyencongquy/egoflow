@@ -1,0 +1,306 @@
+/* Pane headers share a single set of controls. Keep the canvas free of toolbar hit targets. */
+.workspace-pane {
+  container-type: inline-size;
+  border-radius: 8px;
+  --glass: #08141fdf;
+}
+.workspace-pane:focus-within,
+.workspace-pane:has(canvas.orbit, canvas:active) { border-color: var(--control-ink); }
+.pane-header, .pane-drag, .pane-actions, .lidar-controls, .lidar-tools, .lidar-actions,
+.lidar-footer, .rgb-tools {
+  display: flex;
+  align-items: center;
+}
+.pane-header {
+  flex: 0 0 35px;
+  border-bottom: 1px solid var(--border);
+  padding-inline: 10px 4px;
+  gap: 6px;
+  font-size: 12px;
+}
+.pane-drag {
+  flex: 1;
+  gap: 7px;
+  cursor: grab;
+  min-width: 0;
+  height: 100%;
+  font-weight: 600;
+  user-select: none;
+  touch-action: none;
+}
+.pane-drag:active { cursor: grabbing; }
+.pane-drag span:last-child, .lidar-status, #rgb-grid span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pane-drag :is(.anticon, .pane-cube) {
+  flex: none;
+  font-size: 16px;
+  width: 16px;
+  color: var(--control-ink);
+}
+.pane-actions { gap: 2px; }
+.pane-actions button, .lidar-controls button, #zoom-out {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.pane-actions button:hover:enabled, #zoom-out:hover {
+  color: var(--control-ink);
+  background: var(--control-bg);
+}
+.pane-actions .orbit-btn {
+  color: var(--control-ink);
+  background: var(--control-bg);
+  width: 41px;
+  height: 24px;
+  font-weight: 600;
+  font-size: 11px;
+  margin-inline: 2px;
+}
+.pane-actions .orbit-btn[aria-pressed="true"] { color: #fff; background: #08766e; }
+.pane-actions .orbit-btn:disabled { color: var(--text-muted); background: var(--bg); opacity: .6; cursor: default; }
+.pane-actions .face-toggle { font-size: 16px; }
+.navigation-hint { color: var(--text-muted); font-size: 11px; }
+@container (max-width: 462px) { .navigation-hint { display: none; } }
+@container (max-width: 290px) {
+  .pane-header { padding-inline: 5px 2px; gap: 2px; }
+  .pane-actions { gap: 0; }
+  .pane-actions button:not(.orbit-btn) { width: 23px; }
+  .pane-drag { gap: 4px; }
+}
+@container (max-width: 269px) {
+  .pane-drag .pane-cube { display: none; }
+}
+@container (max-width: 248px) {
+  .pane-actions .zoom-step { display: none; }
+}
+@container (max-width: 199px) {
+  .pane-actions .pane-reset { display: none; }
+  .pane-actions .orbit-btn { width: 32px; }
+  .pane-drag { font-size: 11px; }
+}
+.pane-resize {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 21px;
+  height: 21px;
+  z-index: 4;
+  cursor: ns-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent 52%, #76cbbd 53% 58%, transparent 59% 65%, #76cbbd 66% 72%, transparent 73%);
+}
+.pane-resize.slot-0 { cursor: nwse-resize; }
+.wide .pane-resize:is(.slot-1, .slot-2) { cursor: ew-resize; }
+.pane-resize:hover { background-color: #16b9ab55; }
+
+/* LiDAR controls stay in the fullscreen element and outside Three.js pointer coordinates. */
+#three-wrap {
+  display: flex;
+  flex-direction: column;
+  background: #101a26;
+  color: #e4eff9;
+  isolation: isolate;
+  container-type: inline-size;
+}
+#three-mount { position: relative; flex: 1; min-height: 0; }
+.lidar-controls {
+  order: -1;
+  flex: none;
+  padding: 4px 6px;
+  justify-content: space-between;
+  background: #172534;
+  border-bottom: 1px solid #ffffff14;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.lidar-tools, .lidar-actions { gap: 2px; }
+.lidar-controls button { color: #d3e3ee; font-size: 15px; }
+.lidar-tools button { width: auto; font-size: 11px; font-weight: 500; padding: 0 8px; }
+.lidar-controls button:enabled:hover { background: #324656; }
+.lidar-controls button[aria-pressed="true"],
+#three-wrap:has(#lidar-settings:popover-open) #lidar-settings-button,
+#three-wrap:has(#lidar-views:popover-open) #lidar-views-button {
+  background: #11534f;
+  color: #9bf4dd;
+  box-shadow: inset 0 0 0 1px #3b978c;
+}
+.lidar-controls button:disabled { opacity: .4; cursor: default; }
+#lidar-box-toggle, .ego-toggle { font-size: 11px; white-space: nowrap; cursor: pointer; }
+#lidar-box-toggle { margin-left: 5px; }
+#three-wrap input, .rgb-tools input { accent-color: #0f9386; }
+#three-wrap input[type="checkbox"] { margin: 0 2px 0 0; vertical-align: -2px; }
+.lidar-footer {
+  position: absolute;
+  bottom: 6px;
+  inset-inline: 6px 19px;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.ego-toggle, .lidar-status:not(:empty) {
+  padding: 3px 6px;
+  font-size: 11px;
+  background: var(--glass);
+  border-radius: 5px;
+  color: #c4d6e5;
+}
+.ego-toggle { margin-left: auto; pointer-events: auto; }
+@container (max-width: 390px) {
+  .ego-toggle span { display: none; }
+  .lidar-tools button { padding-inline: 5px; }
+  .lidar-actions { gap: 0; }
+  .lidar-actions button { width: 25px; }
+}
+#lidar-settings-button { anchor-name: --lidar-settings; }
+#lidar-views-button { anchor-name: --lidar-views; }
+#lidar-views {
+  margin: 0;
+  inset: 120px auto auto 10vw;
+  width: 242px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 8px 30px #10151c35;
+}
+#lidar-views:popover-open {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  font-size: 12px;
+  gap: 8px;
+}
+#lidar-views :is(button,select) {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  min-height: 30px;
+  cursor: pointer;
+}
+#lidar-views button:hover { color: var(--control-ink); background: var(--control-bg); }
+@supports (position-anchor: --lidar-settings) {
+  #lidar-settings { position-anchor: --lidar-settings; }
+  #lidar-views { position-anchor: --lidar-views; }
+  :is(#lidar-views, #lidar-settings) {
+    inset: calc(anchor(bottom) + 7px) auto auto max(8px, calc(anchor(right) - 246px));
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+/* Image controls and live box measurements share the camera pane. */
+#camera-strip {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 5px 7px;
+  overflow: auto;
+  gap: 5px;
+}
+.rgb-tools { gap: 5px; flex: none; flex-wrap: wrap; font-size: 12px; }
+#camera-choice, #zoom-out, .rgb-tools label {
+  height: 29px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  width: auto;
+}
+#camera-choice, #zoom-out { margin-right: auto; }
+.rgb-tools label:has(:checked) { color: var(--control-ink); background: var(--control-bg); }
+.rgb-tools label { position: relative; }
+.rgb-tools label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rgb-tools label:focus-within { outline: 2px solid var(--control-ink); }
+#rgb-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  container-type: size;
+}
+#rgb-grid > div {
+  position: relative;
+  background: #101a26;
+  color: #dfedf5;
+  overflow: hidden;
+  border-radius: 5px;
+  min-width: 0;
+  min-height: 0;
+}
+#rgb-grid [role="button"] { cursor: zoom-in; }
+#rgb-grid [role="button"]:is(:hover,:focus-visible) { outline: 2px solid var(--control-ink); outline-offset: -2px; }
+#rgb-grid [data-unavailable]::before {
+  content: attr(data-unavailable);
+  position: absolute;
+  inset: 0 0 10px;
+  display: grid;
+  place-content: center;
+  color: #afbed0;
+  font-size: 11px;
+}
+#rgb-grid canvas { display: block; width: 100%; height: 100%; object-fit: contain; touch-action: none; }
+#rgb-grid span {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  max-width: calc(100% - 8px);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  background: var(--glass);
+  pointer-events: none;
+}
+#camera-strip.single-camera #rgb-grid {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+  place-items: center;
+  background: #101a26;
+  border-radius: 5px;
+}
+.single-camera #rgb-grid > div {
+  aspect-ratio: var(--image-ratio, 1.77778);
+  width: min(100cqw, calc(100cqh * var(--image-ratio, 1.77778)));
+}
+#rgb-status { text-align: center; font-size: 11px; color: var(--text-muted); }
+.workspace-pane:has(#camera-strip:not(.single-camera), #rgb-grid [data-unavailable]) :is(.zoom-step, .pane-reset) { display: none; }
+@container (max-width: 315px) {
+  .rgb-tools label span:not(.anticon) { display: none; }
+  #camera-choice { max-width: 55%; }
+}
+@container (max-height: 170px) {
+  #rgb-status { display: none; }
+}
+.lidar-readout .camera-note { font-size: 11px; color: var(--text-muted); }
+@container (max-width: 235px) {
+  .lidar-readout dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .lidar-readout dd { font-size: 14px; }
+}
+.readout-heading strong .anticon, .readout-empty .anticon { color: var(--control-ink); }
+.lidar-readout dl div { background: var(--bg); border: 1px solid var(--border); }
+.lidar-readout dl div:nth-child(-n+3) { background: var(--control-bg); border-color: transparent; }
+.lidar-readout dl div:nth-child(-n+3) :is(dd, dt, small) { color: var(--control-ink); }

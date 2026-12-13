@@ -218,11 +218,6 @@ body[data-route="studio"] #workspace-header-actions {
 @container (max-width: 445px) {
   .pane-header:has(#draw-hint:not([hidden])) .pane-drag { flex: 0; }
 }
-body[data-theme="dark"] .pane-actions .ant-btn { color: var(--text); }
-body[data-theme="dark"] .pane-actions .orbit-btn[aria-pressed="false"] {
-  background: var(--surface-elev);
-  color: var(--control-ink);
-}
 @media (max-width: 1250px) {
   #btn-back-queue span:not(.anticon) { display: none; }
   #workspace-save-state { max-width: 96px; }

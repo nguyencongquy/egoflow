@@ -13,6 +13,7 @@ function createPanel<T>() {
   };
   return {
     useSnapshot: () => useSyncExternalStore(subscribe, getSnapshot),
+    useAvailable: () => useSyncExternalStore(subscribe, () => current !== null),
     publish(value: T | null) {
       current = value;
       listeners.forEach((listener) => listener());
