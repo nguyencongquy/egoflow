@@ -88,7 +88,8 @@ function AuditList() {
 
 const shortcuts = [
   ["Điều hướng", [
-    ["Khung trước / sau", "←", "→"], ["Mốc trước / sau", "[", "]"], ["Phát / Tạm dừng", "Space"],
+    ["Khung trước", "A", "←"], ["Khung sau", "D", "→"], ["Mốc trước / sau", "[", "]"],
+    ["Phát / Tạm dừng", "Space"],
     ["Về toàn cảnh", "R"], ["Cận cảnh vật thể", "Nhấp đúp"],
   ]],
   ["Gán nhãn", [
