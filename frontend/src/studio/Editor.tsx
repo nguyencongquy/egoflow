@@ -1,4 +1,4 @@
-import type { PointerEvent } from "react";
+import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { PaneGrid, Toolbar, WorkspaceControls } from "./workspace";
 import { Inspector } from "./Inspector";
 import { TrackPanels } from "./TrackPanels";
@@ -18,6 +18,61 @@ function resizeSidebar(event: PointerEvent<HTMLDivElement>) {
   grip.onlostpointercapture = () => {
     grip.onpointermove = null;
   };
+}
+
+function ListDivider() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [percent, setPercent] = useState(40);
+  const reset = () => ref.current?.parentElement?.style.removeProperty("--list-height");
+  useLayoutEffect(() => {
+    const panel = ref.current!.parentElement!;
+    const list = panel.querySelector<HTMLElement>(".workspace-tracks")!;
+    const observer = new ResizeObserver(() => {
+      if (panel.clientHeight) setPercent(Math.round(100 * list.clientHeight / panel.clientHeight));
+    });
+    observer.observe(list);
+    observer.observe(panel);
+    window.addEventListener("egoflow-reset-layout", reset);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("egoflow-reset-layout", reset);
+    };
+  }, []);
+  function adjust(value: number) {
+    const height = Math.max(25, Math.min(60, Math.round(value)));
+    ref.current!.parentElement!.style.setProperty("--list-height", height + "%");
+  }
+  return (
+    <div
+      ref={ref}
+      role="separator"
+      tabIndex={0}
+      className="list-divider"
+      aria-label="Chiều cao danh sách vật thể"
+      aria-orientation="horizontal"
+      aria-valuemin={Math.min(25, percent)}
+      aria-valuemax={Math.max(60, percent)}
+      aria-valuenow={percent}
+      title="Kéo hoặc dùng ↑ ↓ để chia vùng. Nhấp đúp để đặt lại."
+      onDoubleClick={reset}
+      onKeyDown={(event) => {
+        if (event.key === "Home") reset();
+        else if (event.key === "ArrowUp" || event.key === "ArrowDown")
+          adjust(percent + (event.key === "ArrowDown" ? 5 : -5));
+        else return;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
+      onPointerDown={(event) => {
+        if (event.button !== 0) return;
+        const grip = event.currentTarget;
+        grip.setPointerCapture(event.pointerId);
+        const bounds = grip.parentElement!.getBoundingClientRect();
+        grip.onpointermove = (move) => adjust(100 * (move.clientY - bounds.top) / bounds.height);
+        grip.onlostpointercapture = () => { grip.onpointermove = null; };
+      }}
+    />
+  );
 }
 
 export function Editor({ active }: { active: boolean }) {
@@ -63,6 +118,7 @@ export function Editor({ active }: { active: boolean }) {
         ></div>
         <div id="workspace-sidebar" className="workspace-sidebar">
           <TrackPanels />
+          <ListDivider />
           <Inspector />
           <div id="workspace-keyframe-actions" className="workspace-keyframe-actions" hidden>
             <small id="anchor-context"></small>

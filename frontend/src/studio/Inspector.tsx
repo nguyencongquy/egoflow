@@ -1,4 +1,5 @@
 import {
+  AimOutlined,
   BorderOutlined,
   BranchesOutlined,
   DeleteOutlined,
@@ -39,6 +40,15 @@ function ObjectHeading() {
           <span id="support"></span>
           <span className="point-unit"> LiDAR</span>
         </span>
+        <button
+          type="button"
+          className="focus-track"
+          title="Cận cảnh vật thể"
+          aria-label="Cận cảnh vật thể đang chọn"
+          onClick={() => document.getElementById("btn-focus-box")?.click()}
+        >
+          <AimOutlined />
+        </button>
         <button
           id="btn-delete-box"
           type="button"

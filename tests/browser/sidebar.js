@@ -21,12 +21,21 @@ async (page) => {
   const statuses = [];
   try {
     await page.setViewportSize({ width: 1280, height: 720 });
+    const divider = page.locator(".list-divider");
+    const height = async () => (await page.locator(".workspace-tracks").boundingBox()).height;
+    const before = await height();
+    await divider.press("ArrowDown");
+    check((await height()) > before, "Increase list height");
+    await divider.press("Home");
+    check(Math.abs((await height()) - before) < 2, "Reset list height");
+    await page.locator("#tracks-in-frame").check();
     await search.fill("Car #4");
     check((await rows.count()) === 1, "Name search");
     await filter.selectOption({ index: 1 });
     check((await rows.count()) === 0, "Combined filters");
     await click(".track-empty button");
     check((await rows.count()) === 5, "Reset results");
+    check(!(await page.locator("#tracks-in-frame").isChecked()), "Reset frame scope");
     await rows.last().click();
     check((await page.locator("#insp-track-id").innerText()).includes("#5"), "Selection");
     await rows.nth(1).click();

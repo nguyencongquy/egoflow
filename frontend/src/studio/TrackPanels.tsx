@@ -105,8 +105,10 @@ function TrackList() {
           <option value="all">Tất cả lớp</option>
         </select>
       </div>
-      <div className="track-columns" aria-hidden="true">
-        <span>Vật thể</span>
+      <div className="track-columns">
+        <label title="Chỉ liệt kê vật thể có hộp trong khung hiện tại">
+          <input id="tracks-in-frame" type="checkbox" /> Chỉ khung này
+        </label>
         <span>Khung</span>
         <span>Mốc</span>
       </div>
@@ -138,7 +140,7 @@ function TrackList() {
             <li key={track.track_id}>
               <button
                 type="button"
-                title={[track.track_id, notes, "Nhấp đúp để xem cận cảnh"].filter(Boolean).join("\n")}
+                title={[name, track.track_id, notes, "Nhấp đúp để xem cận cảnh"].filter(Boolean).join("\n")}
                 aria-label={`${name}, F${track.first_frame} đến F${track.last_frame}, ${track.keyframe_count} mốc. ${notes}`}
                 aria-pressed={active}
                 className={active ? "track-item is-selected" : "track-item"}
@@ -160,7 +162,7 @@ function TrackList() {
                   F{track.first_frame}–F{track.last_frame}
                 </span>
                 <span className="track-anchors" data-empty={!track.keyframe_count}>
-                  {track.keyframe_count}
+                  {track.keyframe_count || "–"}
                 </span>
               </button>
             </li>
@@ -184,16 +186,16 @@ function Segments() {
   return (
     <section id="panel-segments" className="rail-panel" hidden>
       <div className="panel-controls batch-controls">
-        <div className="section-label">Scoped Batch Approval</div>
+        <div className="section-label">Duyệt theo nhóm</div>
         <div className="field-grid-2">
           <label className="field-stack">
-            <span>Class scope</span>
+            <span>Lớp vật thể</span>
             <select id="batch-filter-class" className="select-compact">
-              <option value="all">All classes</option>
+              <option value="all">Tất cả lớp</option>
             </select>
           </label>
           <label className="field-stack">
-            <span>Max risk</span>
+            <span>Rủi ro tối đa</span>
             <input
               id="batch-filter-max-risk"
               type="number"
@@ -207,10 +209,10 @@ function Segments() {
         </div>
         <div className="batch-btn-row">
           <button id="btn-batch-preview" type="button" className="btn btn-xs">
-            Preview Batch
+            Xem trước
           </button>
           <button id="btn-batch-apply" type="button" className="btn btn-xs btn-primary">
-            Apply Batch Approval
+            Duyệt nhóm
           </button>
         </div>
         <BatchPreview />
@@ -225,10 +227,10 @@ function QualityChecks() {
     <section id="panel-qa" className="rail-panel" hidden>
       <div className="panel-controls qa-toolbar">
         <button id="btn-run-qc-points" type="button" className="btn btn-xs">
-          Check LiDAR points
+          Kiểm tra điểm LiDAR
         </button>
         <button id="btn-new-issue" type="button" className="btn btn-xs btn-primary">
-          + Log Issue
+          + Báo lỗi
         </button>
       </div>
       <QualityLists />

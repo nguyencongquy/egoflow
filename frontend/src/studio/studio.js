@@ -106,6 +106,8 @@ export class StudioController {
       this._renderTrackList();
     });
 
+    document.getElementById("tracks-in-frame").addEventListener("change", () => this._renderTrackList());
+
     document.querySelectorAll("[data-tool]").forEach((btn) => {
       btn.addEventListener("click", () => this.setTool(btn.dataset.tool));
     });
@@ -529,6 +531,7 @@ export class StudioController {
     this.selectedTrackId = null;
     this.classFilter = "all";
     document.getElementById("track-filter-input").value = "";
+    document.getElementById("tracks-in-frame").checked = false;
     this._switchLeftTab("tracks");
     this._populateClassSelect();
     this.initViewer();
@@ -806,7 +809,10 @@ export class StudioController {
   _filteredSceneTracks() {
     const tracks = this.sceneData?.tracks || [];
     const textFilter = (document.getElementById("track-filter-input")?.value || "").trim().toLowerCase();
+    const inFrame = document.getElementById("tracks-in-frame").checked
+      ? new Set(this._frameBoxes().map(box => box.track_id)) : null;
     return tracks.filter((t) => {
+      if (inFrame && !inFrame.has(t.track_id)) return false;
       if (this.classFilter !== "all") {
         if ((t.nuscenes_category || t.class_name) !== this.classFilter) {
           return false;
@@ -1069,12 +1075,14 @@ export class StudioController {
     const total = this.sceneData.tracks.length;
     const tracks = this._filteredSceneTracks();
     const search = document.getElementById("track-filter-input");
-    const filtered = this.classFilter !== "all" || Boolean(search.value.trim());
+    const scope = document.getElementById("tracks-in-frame");
+    const filtered = scope.checked || this.classFilter !== "all" || Boolean(search.value.trim());
     document.getElementById("tracks-count").textContent = filtered ? `${tracks.length}/${total}` : String(total);
     this._renderCounters();
     trackRows.publish({
       tracks, filtered,
       clearFilters: () => {
+        scope.checked = false;
         search.value = "";
         const select = document.getElementById("class-filter-select");
         select.value = "all";
