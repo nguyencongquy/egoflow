@@ -39,12 +39,12 @@ export function WorkflowActions() {
         <button
           type="button"
           className="btn btn-sm btn-danger"
-          onClick={() => askReason("request_rework", "Request Rework", "Reason for rework")}
+          onClick={() => askReason("request_rework", "Yêu cầu sửa", "Lý do yêu cầu sửa")}
         >
-          Request Rework
+          Yêu cầu sửa
         </button>
         <button type="button" className={primary} onClick={() => execute("approve")}>
-          Approve Scene
+          Duyệt cảnh
         </button>
       </>
     );
@@ -53,9 +53,9 @@ export function WorkflowActions() {
       <button
         type="button"
         className="btn btn-sm"
-        onClick={() => askReason("reopen", "Reopen Scene", "Reason for reopening")}
+        onClick={() => askReason("reopen", "Mở lại cảnh", "Lý do mở lại")}
       >
-        Reopen
+        Mở lại
       </button>
     );
   return null;

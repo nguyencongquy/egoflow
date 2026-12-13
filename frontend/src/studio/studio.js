@@ -183,7 +183,6 @@ export class StudioController {
       if (this.frameData) renderSections(this, this._selectedFrameBox());
     }, { signal });
     addEventListener("egoflow-keyframe", (event) => this._jumpKeyframe(event.detail), { signal });
-    document.getElementById("view-studio").addEventListener("egoflow-jump", (event) => { document.activeElement?.blur(); this.loadFrame(event.detail); });
     addEventListener("beforeunload", (event) => {
       if (this.draftDirty || this.savingBox) {
         event.preventDefault();
@@ -781,10 +780,14 @@ export class StudioController {
     this.viewer3d?.setTool(tool, () => getClassDefaultSize(category.value),
       geometry => this._createDrawnBox(geometry, category.value),
       (x,y) => { this.setTool("select"); this._openIssueModalWithPin(x,y); });
-    document.getElementById("draw-hint").hidden = tool !== "draw";
+    const hint = document.getElementById("draw-hint");
+    hint.hidden = tool === "select";
+    hint.textContent = tool === "pin"
+      ? "Nhấp để ghim lỗi · Esc để hủy"
+      : "Kéo từ đuôi đến đầu · Esc để hủy";
     this.tool = tool;
     document.querySelectorAll("[data-tool]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.tool === tool);
+      b.setAttribute("aria-pressed", String(b.dataset.tool === tool));
     });
   }
 
@@ -1023,7 +1026,8 @@ export class StudioController {
 
   _renderSceneChrome() {
     const sc = this.sceneData.scene;
-    document.getElementById("studio-scene-name").textContent = sc.name;
+    const name = document.getElementById("studio-scene-name");
+    name.textContent = name.title = sc.name;
     const stCell = document.getElementById("studio-status-cell");
     stCell.textContent = formatStatus(sc.status);
     stCell.dataset.status = sc.status;
@@ -1031,6 +1035,7 @@ export class StudioController {
 
     const editable = this._isEditable();
     for (const id of ["toggle-auto-interp","select-curve-mode"]) document.getElementById(id).disabled = !editable;
+    document.getElementById("btn-tool-draw").disabled = !editable;
     const lockedBanner = document.getElementById("locked-banner");
     lockedBanner.hidden = editable;
     if (!editable) {
@@ -1081,6 +1086,7 @@ export class StudioController {
     this._renderCounters();
     trackRows.publish({
       tracks, filtered,
+      anchors: this.sceneData.tracks.find(t => t.track_id === this.selectedTrackId)?.keyframe_frames || [],
       clearFilters: () => {
         scope.checked = false;
         search.value = "";
@@ -1413,9 +1419,10 @@ export class StudioController {
     const box = this._selectedFrameBox();
     const isPreview = box?.source === "preview";
     const hold = isPreview && box.method_used === "hold";
-    status.textContent = this.savingBox ? "Đang lưu…" : this.draftDirty ? "Chỉnh thử · chưa lưu" :
-      hold ? `Giữ vị trí từ F${box.source_anchors[0]} · chưa lưu` : isPreview ? "Nháp · chưa lưu" : "Đã đồng bộ";
-    status.dataset.dirty = String(this.draftDirty);
+    status.textContent = this.savingBox ? "Đang lưu…" : this.draftDirty || isPreview ? "Chưa lưu" : "Đã đồng bộ";
+    status.title = hold ? `Giữ vị trí từ F${box.source_anchors[0]} · chưa lưu` : status.textContent;
+    status.dataset.dirty = String(this.draftDirty || isPreview);
+    status.dataset.saving = String(this.savingBox);
     document.getElementById("btn-cancel-draft").hidden = (!this.draftDirty && !isPreview) || this.savingBox;
     document.getElementById("btn-undo").disabled=!this._isEditable() || !(this.draftDirty || this.sceneData?.undo_available);
     const anchors = this.frameData?.trajectories?.[this.selectedTrackId]?.filter(p=>p.source==="keyframe") || [];

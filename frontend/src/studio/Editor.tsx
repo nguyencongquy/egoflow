@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { PaneGrid, Toolbar, WorkspaceControls } from "./workspace";
+import { PaneGrid, WorkspaceControls } from "./workspace";
+import { Toolbar } from "./StudioControls";
 import { Inspector } from "./Inspector";
 import { TrackPanels } from "./TrackPanels";
 import { Timeline } from "./Timeline";
@@ -90,11 +91,7 @@ export function Editor({ active }: { active: boolean }) {
       </div>
 
       <div className="studio-workspace">
-        <div id="workspace-toolbar" className="workspace-toolbar" aria-label="Công cụ gán nhãn">
-          <WorkspaceControls>
-            <Toolbar />
-          </WorkspaceControls>
-        </div>
+        <Toolbar />
         <section className="studio-center" aria-label="LiDAR viewport">
           <ViewportControls />
           <div id="workspace-grid">

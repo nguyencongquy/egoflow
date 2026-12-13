@@ -1,7 +1,6 @@
 /* Compact EgoFlow shell. Existing canvases own their rendering and input. */
 #root {display:contents}
 body[data-route="studio"] {height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
-body[data-route="studio"] #top-bar {height:50px;min-height:50px;flex-wrap:nowrap;padding:0 11px;flex:none;gap:8px}
 body[data-route="studio"] #top-bar :is(.top-bar-left,.top-bar-right) {flex-wrap:nowrap;gap:6px}
 #top-bar .brand {flex:none;height:34px;overflow:hidden}
 #top-bar .egoflow-logo {display:block;flex:none;width:132px;height:auto}
@@ -12,27 +11,15 @@ body[data-theme="dark"] #top-bar .brand {background:#fff;border-radius:5px}
   body[data-route="studio"] #top-bar .brand {width:40px}
   body[data-route="studio"] #top-bar .egoflow-logo {width:108px}
 }
-#workspace-frame-nav .ant-app,#workspace-header-actions .ant-app {display:flex;align-items:center;gap:2px}
-#workspace-frame-nav .ant-input-number {width:50px}
-.nav-total {min-width:26px;color:var(--text-muted)}
-#workspace-save-state {white-space:nowrap;font-size:11px;color:var(--text-muted)}
-#workspace-save-state[data-dirty="true"] {color:#965105;font-weight:700}
-#workspace-settings {inset:56px 12px auto auto;margin:0;gap:8px;background:var(--surface);color:var(--text);border:1px solid var(--border);padding:12px;border-radius:6px;box-shadow:0 6px 22px #17304120}
-#workspace-settings:popover-open {display:flex;flex-wrap:wrap}
-#workspace-settings .operator-controls {display:flex}
 body[data-route="queue"] #workspace-header-actions button:not(:last-child) {display:none}
 body[data-route="studio"] .view-studio {flex:1 1 0;height:auto;min-height:0;overflow:hidden}
-body[data-route="studio"] .studio-workspace {grid-template-columns:50px minmax(0,1fr) 5px var(--right,320px);gap:0;min-height:0}
-body[data-route="studio"] .studio-workspace.sidebar-collapsed {grid-template-columns:50px minmax(0,1fr)}
+body[data-route="studio"] .studio-workspace {grid-template-columns:var(--tool-width) minmax(0,1fr) 5px var(--right,336px);gap:0;min-height:0}
+body[data-route="studio"] .studio-workspace.sidebar-collapsed {grid-template-columns:var(--tool-width) minmax(0,1fr)}
 .sidebar-collapsed :is(#workspace-sidebar,.grip) {display:none}
-.workspace-toolbar {background:var(--surface);border-right:1px solid var(--border);padding-top:8px}
-.workspace-toolbar .ant-app {display:grid;justify-items:center;gap:5px}
-.workspace-toolbar .ant-btn {width:34px;height:34px;font-size:17px}
 .workspace-sidebar {min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--surface);overflow:hidden}
 .studio-center {position:relative;display:flex;min-width:0;min-height:0;padding:6px;background:var(--bg);gap:5px}
 .studio-center .viewport-bar {padding:0 0 2px;border:0;gap:4px;background:none}
 .studio-center .viewport-bar-group {gap:4px;flex-wrap:wrap}
-#draw-hint {position:absolute;top:36px;left:15px;z-index:5;border-radius:5px;padding:5px 8px;pointer-events:none}
 #frame-message {position:absolute;top:42px;left:12px;z-index:6;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:7px 10px}
 #workspace-grid {flex:1;min-height:0;min-width:0;overflow:auto;position:relative}
 #workspace-grid>.ant-app {min-height:100%;position:relative}
@@ -58,8 +45,6 @@ body[data-route="studio"] .studio-workspace.sidebar-collapsed {grid-template-col
 #workspace-grid:has(#camera-strip.zoom) .workspace-pane:has(#camera-strip.zoom) {visibility:visible;z-index:10}
 .workspace-pane:has(#camera-strip.zoom) >.react-resizable-handle,.workspace-pane.pane-maximized >.react-resizable-handle {display:none}
 .react-resizable-handle {z-index:3;filter:contrast(1.4);touch-action:none}
-.egoflow-react-grid .fallback-setting {display:none}
-.egoflow-react-grid :is([data-tool],#btn-undo,#btn-focus-box,#btn-open-export) {display:none}
 #camera-strip {flex:auto;display:flex;flex-direction:column;padding:4px 6px;min-height:0;min-width:0;overflow:auto}
 #camera-strip .rgb-tools {display:flex;justify-content:flex-start;margin:0 0 3px;font-size:11px;gap:9px;flex:none}
 #rgb-grid {flex:1;min-height:120px;grid-template-rows:repeat(2,minmax(56px,1fr));gap:4px}
@@ -72,14 +57,13 @@ body[data-route="studio"] .studio-workspace.sidebar-collapsed {grid-template-col
 #camera-strip.zoom #rgb-grid>div {width:auto;height:100%;aspect-ratio:16/9;max-width:100%}
 body[data-route="studio"] :focus-visible {outline:2px solid #218d86;outline-offset:2px}
 @media(max-width:1340px) {
-  body[data-route="studio"] .studio-workspace {grid-template-columns:50px minmax(0,1fr) 5px var(--right,306px)}
+  body[data-route="studio"] .studio-workspace {grid-template-columns:var(--tool-width) minmax(0,1fr) 5px var(--right,306px)}
   #studio-rev-label {display:none}
 }
 @media(max-width:1023px) {
-  body[data-route="studio"] .studio-workspace {position:relative;grid-template-columns:48px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  body[data-route="studio"] .studio-workspace {position:relative;grid-template-columns:var(--tool-width) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
   .studio-workspace>.grip {display:none}
   .workspace-sidebar {position:absolute;right:0;top:0;bottom:0;width:min(320px,55vw);z-index:12;box-shadow:-2px 0 12px #18243840}
-  #studio-crumb .status-pill,#workspace-save-state {display:none}
 }
 .pane-source[id^="pane-"] {position:relative}
 .pane-source[id^="pane-"] canvas {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:100%;width:auto;max-width:100%}
@@ -125,7 +109,6 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 .zoom-step:hover {background:#08766e20}
 .draw-class {display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
 #draw-class {width:185px}
-#draw-hint {position:static;font-size:12px;padding:4px 8px}
 .pane-source[id^="pane-"] canvas {width:100%;height:100%;object-fit:fill}
 .workspace-sidebar summary {cursor:pointer;padding:5px 0;font-size:12px}
 #rgb-grid {min-height:0;grid-template-rows:repeat(2,minmax(0,1fr))}

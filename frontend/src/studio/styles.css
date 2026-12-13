@@ -1093,8 +1093,6 @@ summary {cursor:pointer;color:var(--accent);padding:10px 0;white-space:normal}
 #sections canvas {width:100%;background:#08111b;cursor:move;touch-action:none}
 #sections div {grid-column:1/-1;color:var(--text-muted);font-size:12px}
 #support {color:var(--accent)}
-#btn-tool-draw {color:var(--accent)}
-#btn-tool-draw.is-active {color:var(--text)}
 @media(max-width:900px){
   .vf-hero,.studio-workspace {grid-template-columns:1fr}
   .studio-left {max-height:200px}

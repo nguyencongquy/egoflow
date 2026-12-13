@@ -1,9 +1,9 @@
-import { HomeOutlined } from "@ant-design/icons";
+import { HomeOutlined, ArrowLeftOutlined } from "@ant-design/icons";
 import { WorkflowActions } from "./WorkflowActions";
 import { useState } from "react";
 import { Logo } from "../Logo";
 import { appState, updatePrefs } from "./state.js";
-import { Navigation, HeaderActions, WorkspaceControls } from "./workspace";
+import { Navigation, HeaderActions } from "./StudioControls";
 
 interface HeaderProps {
   active: boolean;
@@ -24,11 +24,10 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
         <a id="nav-queue-link" className="brand" href="/">
           <Logo />
         </a>
-        <nav id="studio-crumb" className="studio-crumb" aria-label="Active scene" hidden>
-          <a id="btn-back-queue" className="btn btn-ghost btn-sm" href="#/">
-            Chọn cảnh
+        <nav id="studio-crumb" className="studio-crumb" aria-label="Cảnh hiện tại" hidden>
+          <a id="btn-back-queue" aria-label="Chọn cảnh" title="Chọn cảnh" className="btn btn-ghost btn-sm" href="#/">
+            <ArrowLeftOutlined /> <span>Chọn cảnh</span>
           </a>
-          <span className="divider-v" aria-hidden="true"></span>
           <strong id="studio-scene-name" className="scene-title-inline"></strong>
           <span id="studio-status-cell" className="status-pill"></span>
           <span id="studio-rev-label" className="muted-text tabular"></span>
@@ -36,9 +35,7 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
       </div>
 
       <div id="workspace-frame-nav" hidden={!active}>
-        <WorkspaceControls>
-          <Navigation />
-        </WorkspaceControls>
+        <Navigation />
       </div>
       <div className="top-bar-right">
         {!active && (
@@ -52,18 +49,12 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
         <span id="workspace-save-state" role="status" hidden={!active}>
           Đã đồng bộ
         </span>
-        <div id="workspace-header-actions">
-          <WorkspaceControls>
-            <HeaderActions />
-          </WorkspaceControls>
-        </div>
-        <button className="btn btn-sm fallback-setting" type="button" popoverTarget="workspace-settings">
-          Cài đặt
-        </button>
+        <HeaderActions />
         <div id="workspace-settings" popover="auto">
+          <strong>Cài đặt Studio</strong>
           <div className="operator-controls">
             <label htmlFor="input-actor" className="visually-hidden">
-              Operator name
+              Tên người dùng
             </label>
             <input
               defaultValue={appState.actor}
@@ -71,23 +62,23 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
               id="input-actor"
               type="text"
               className="input-compact"
-              placeholder="Operator"
+              placeholder="Tên người dùng"
               maxLength={40}
-              aria-label="Operator name"
+              aria-label="Tên người dùng"
             />
             <label htmlFor="select-role" className="visually-hidden">
-              Operator role
+              Vai trò
             </label>
             <select
               defaultValue={appState.role}
               onChange={(e) => onRole(e.currentTarget.value)}
               id="select-role"
               className="select-compact"
-              aria-label="Operator role"
+              aria-label="Vai trò"
             >
-              <option value="labeler">Labeler</option>
-              <option value="reviewer">Reviewer</option>
-              <option value="admin">Admin</option>
+              <option value="labeler">Gán nhãn</option>
+              <option value="reviewer">Kiểm tra</option>
+              <option value="admin">Quản trị</option>
             </select>
           </div>
           <button
@@ -95,7 +86,7 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
             id="btn-shortcuts"
             type="button"
             className="btn btn-sm"
-            title="Keyboard shortcuts"
+            title="Phím tắt"
           >
             Phím tắt
           </button>
@@ -105,9 +96,9 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
             className="btn btn-sm"
             onClick={toggleTheme}
             aria-pressed={theme === "light"}
-            title="Toggle light or dark theme"
+            title="Đổi giao diện"
           >
-            {theme === "light" ? "Dark" : "Light"}
+            {theme === "light" ? "Chế độ tối" : "Chế độ sáng"}
           </button>
         </div>
       </div>

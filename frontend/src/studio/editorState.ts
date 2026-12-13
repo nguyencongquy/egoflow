@@ -36,6 +36,7 @@ export interface Track {
 
 export const trackRows = createPanel<{
   tracks: Track[];
+  anchors: number[];
   selected: string | null;
   emptyMessage: string;
   filtered: boolean;

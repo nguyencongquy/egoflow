@@ -414,29 +414,35 @@ function ShortcutsDialog() {
     >
       <div className="modal-body">
         <div className="modal-head">
-          <h2>Keyboard Shortcuts</h2>
+          <h2>Phím tắt</h2>
           <button
             type="button"
             className="btn btn-xs btn-ghost"
             onClick={(event) => event.currentTarget.closest("dialog")?.close()}
             data-close-dialog
           >
-            Close
+            Đóng
           </button>
         </div>
         <table className="shortcuts-table">
           <tbody>
             <tr>
               <td>
-                <code>A</code> / <code>D</code> or <code>&larr;</code> / <code>&rarr;</code>
+                <code>A</code> / <code>D</code> hoặc <code>&larr;</code> / <code>&rarr;</code>
               </td>
-              <td>Previous / Next frame</td>
+              <td>Khung trước / sau</td>
             </tr>
             <tr>
               <td>
                 <code>[</code> / <code>]</code>
               </td>
-              <td>Mốc trước / sau của track</td>
+              <td>Mốc trước / sau của vật thể</td>
+            </tr>
+            <tr>
+              <td>
+                <code>K</code>
+              </td>
+              <td>Đặt mốc ở khung hiện tại</td>
             </tr>
             <tr>
               <td>
@@ -448,7 +454,7 @@ function ShortcutsDialog() {
               <td>
                 <code>Space</code>
               </td>
-              <td>Play / Pause timeline</td>
+              <td>Phát / Tạm dừng</td>
             </tr>
             <tr>
               <td>
@@ -460,7 +466,7 @@ function ShortcutsDialog() {
               <td>
                 <code>W</code> / <code>S</code>
               </td>
-              <td>Propagate forward / backward</td>
+              <td>Ngoại suy tiến / lùi</td>
             </tr>
             <tr>
               <td>
@@ -472,13 +478,13 @@ function ShortcutsDialog() {
               <td>
                 <code>Ctrl/Cmd + Z</code>
               </td>
-              <td>Undo last mutation</td>
+              <td>Hoàn tác thay đổi gần nhất</td>
             </tr>
             <tr>
               <td>
                 <code>Xóa</code> / <code>Backspace</code>
               </td>
-              <td>Delete box at current frame</td>
+              <td>Xóa hộp ở khung hiện tại</td>
             </tr>
           </tbody>
         </table>

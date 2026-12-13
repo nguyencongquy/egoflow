@@ -1,23 +1,11 @@
-import { timeline } from "./editorState";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { CameraPane, CameraPaneTitle, LidarPane, SectionPane } from "./Panes";
-import { App, Button, ConfigProvider, InputNumber, Tooltip } from "antd";
+import { App, Button, ConfigProvider, Tooltip } from "antd";
 import {
-  AimOutlined,
-  AppstoreOutlined,
-  BorderOutlined,
   CompressOutlined,
   DragOutlined,
   ExpandOutlined,
-  ExportOutlined,
-  FlagOutlined,
-  LeftOutlined,
-  MenuFoldOutlined,
-  RightOutlined,
-  RollbackOutlined,
-  SelectOutlined,
-  SettingOutlined,
 } from "@ant-design/icons";
 const tokens = {
   colorPrimary: "#08766e",
@@ -40,21 +28,18 @@ function Control({
   title,
   icon,
   onClick,
-  active,
 }: {
   title: string;
   icon: ReactNode;
   onClick: () => void;
-  active?: boolean;
 }) {
   return (
     <Tooltip title={title} placement="bottom">
       <Button
-        type={active ? "primary" : "text"}
+        type="text"
         icon={icon}
         onClick={onClick}
         aria-label={title}
-        aria-pressed={active}
       />
     </Tooltip>
   );
@@ -76,7 +61,6 @@ export function PaneGrid() {
     const strip = byId("camera-strip")!;
     const observer = new MutationObserver(() => setRgb(strip.classList.contains("zoom")));
     observer.observe(strip, { attributes: true, attributeFilter: ["class"] });
-    document.body.classList.add("egoflow-react-grid");
     const layout = byId("pane-layout") as HTMLSelectElement;
     function changeLayout() {
       setWide(layout.value !== "classic");
@@ -87,7 +71,9 @@ export function PaneGrid() {
     layout.addEventListener("change", changeLayout);
     changeLayout();
     function reset() {
-      setWideSplit(layout.value === "lidar" ? [73, 70, 33, 66] : [56, 61, 33, 66]);
+      layout.value = "wide";
+      setWide(true);
+      setWideSplit([56, 61, 33, 66]);
       if (strip.classList.contains("zoom")) click("zoom-out");
       setMaximized(undefined);
       setOrder(panes.map((p) => p.key));
@@ -103,7 +89,6 @@ export function PaneGrid() {
       observer.disconnect();
       removeEventListener("egoflow-reset-layout", reset);
       removeEventListener("egoflow-show-lidar", showLidar);
-      document.body.classList.remove("egoflow-react-grid");
     };
   }, []);
 
@@ -194,7 +179,10 @@ export function PaneGrid() {
                 <DragOutlined /> {pane.key === "rgb" ? <CameraPaneTitle /> : title}
               </span>
               {pane.key === "main" && (
-                <span className="navigation-hint">Trái xoay · Phải dịch · Cuộn zoom</span>
+                <>
+                  <span className="navigation-hint">Trái xoay · Phải dịch · Cuộn zoom</span>
+                  <span id="draw-hint" role="status" hidden />
+                </>
               )}
               <span className="pane-actions">
                 {pane.key === "front" && (
@@ -260,111 +248,6 @@ export function PaneGrid() {
         );
       })}
     </div>
-  );
-}
-
-export function Toolbar() {
-  const [active, setActive] = useState("select");
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setActive(document.querySelector<HTMLElement>("[data-tool].is-active")?.dataset.tool || "select");
-    });
-    for (const button of document.querySelectorAll("[data-tool]"))
-      observer.observe(button, {
-        attributes: true,
-        attributeFilter: ["class"],
-      });
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <>
-      <Control
-        title="Chọn vật thể (V)"
-        active={active === "select"}
-        icon={<SelectOutlined />}
-        onClick={() => click("btn-tool-select")}
-      />
-      <Control
-        title="Vẽ hộp mới (N)"
-        active={active === "draw"}
-        icon={<BorderOutlined />}
-        onClick={() => click("btn-tool-draw")}
-      />
-      <Control
-        title="Ghim lỗi QC (I)"
-        active={active === "pin"}
-        icon={<FlagOutlined />}
-        onClick={() => click("btn-tool-pin")}
-      />
-      <Control title="Cận cảnh vật thể" icon={<AimOutlined />} onClick={() => click("btn-focus-box")} />
-      <Control title="Hoàn tác (Ctrl/Cmd+Z)" icon={<RollbackOutlined />} onClick={() => click("btn-undo")} />
-      <Control
-        title="Bố cục mặc định"
-        icon={<AppstoreOutlined />}
-        onClick={() => {
-          byId("workspace-sidebar")?.parentElement?.style.removeProperty("--right");
-          dispatchEvent(new Event("egoflow-reset-layout"));
-        }}
-      />
-    </>
-  );
-}
-
-export function HeaderActions() {
-  const [collapsed, setCollapsed] = useState(false);
-  return (
-    <>
-      <Control
-        title={collapsed ? "Hiện thanh bên" : "Thu gọn thanh bên"}
-        icon={<MenuFoldOutlined />}
-        onClick={() => {
-          byId("workspace-sidebar")?.parentElement?.classList.toggle("sidebar-collapsed", !collapsed);
-          setCollapsed(!collapsed);
-        }}
-      />
-      <Control title="Xuất nhãn" icon={<ExportOutlined />} onClick={() => click("btn-open-export")} />
-      <Control
-        title="Cài đặt và phím tắt"
-        icon={<SettingOutlined />}
-        onClick={() => byId("workspace-settings")?.togglePopover()}
-      />
-    </>
-  );
-}
-
-export function Navigation() {
-  const { frame, max } = timeline.useSnapshot() ?? { frame: 0, max: 0 };
-  const [entry, setEntry] = useState<number | null>(null);
-  function jump(value: number) {
-    byId("view-studio")?.dispatchEvent(new CustomEvent("egoflow-jump", { detail: value }));
-    setEntry(null);
-  }
-  return (
-    <>
-      <Control
-        title="Mốc trước ([)"
-        icon={<LeftOutlined />}
-        onClick={() => dispatchEvent(new CustomEvent("egoflow-keyframe", { detail: -1 }))}
-      />
-      <Control title="Khung trước (←)" icon={<LeftOutlined />} onClick={() => click("btn-prev-frame")} />
-      <InputNumber
-        aria-label="Đến khung"
-        controls={false}
-        min={0}
-        max={max}
-        value={entry ?? frame}
-        onChange={setEntry}
-        onPressEnter={() => jump(entry ?? frame)}
-        onBlur={() => setEntry(null)}
-      />
-      <span className="nav-total">/ {max}</span>
-      <Control title="Khung sau (→)" icon={<RightOutlined />} onClick={() => click("btn-next-frame")} />
-      <Control
-        title="Mốc sau (])"
-        icon={<RightOutlined />}
-        onClick={() => dispatchEvent(new CustomEvent("egoflow-keyframe", { detail: 1 }))}
-      />
-    </>
   );
 }
 
