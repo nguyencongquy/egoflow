@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {fitLidarBox} from '../n1_02b/web/js/lidar-fit.js';
-import {getClassColor} from '../n1_02b/web/js/state.js';
+import {fitLidarBox} from '../../frontend/src/studio/lidar-fit.js';
+import {getClassColor} from '../../frontend/src/studio/state.js';
 
 const box={center_lidar_xyz:[10,0,1.15],size_wlh:[2,4,2],yaw_lidar_deg:0,nuscenes_category:'vehicle.car'};
 const road=[];

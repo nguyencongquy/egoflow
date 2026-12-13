@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { Vector3 } from "../n1_02b/web/vendor/three/three.module.js";
-import { cameraModel } from "../n1_02b/web/js/camera-projection.js";
-import { LidarColors } from "../n1_02b/web/js/lidar-colors.js";
+import { Vector3 } from "../../frontend/src/vendor/three/three.module.js";
+import { cameraModel } from "../../frontend/src/studio/camera-projection.js";
+import { LidarColors } from "../../frontend/src/studio/lidar-colors.js";
 
 const transform = (translation, rotation = [1, 0, 0, 0]) => ({ translation, rotation });
 const image = (r, g, b) => ({
