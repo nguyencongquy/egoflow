@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import datetime, timezone
 import gzip
 import hashlib
 import json
@@ -13,7 +12,6 @@ from statistics import median
 from typing import Any, Mapping, Sequence
 import uuid
 
-from n1_02b.guided_review import endpoint_provenance, suggest_check_frame
 from n1_02b.config import AppConfig
 from n1_02b.contract import (
     QuatWXYZ,
@@ -22,9 +20,9 @@ from n1_02b.contract import (
     box_lidar_to_global,
     quat_from_yaw,
     quat_normalize,
-    wrap_angle_rad,
     yaw_from_quat,
 )
+from n1_02b.guided_review import endpoint_provenance, suggest_check_frame
 from n1_02b.io_formats import (
     build_export_payload,
     ingest_nuscenes_into_store,
@@ -47,28 +45,43 @@ from n1_02b.production_contract import (
     elapsed_seconds_from_start,
 )
 from n1_02b.propagate import (
-    BOUNDED_EXTRAPOLATION_METHOD,
-    PropagatedBoxSpec,
     SUPPORTED_CURVE_MODES,
-    bounded_extrapolation_window,
-    compute_bounded_extrapolation,
-    compute_track_interpolation,
     compute_track_propagation,
 )
 from n1_02b.quality import run_auto_qc
 from n1_02b.sample_data import generate_sample_dataset
-from n1_02b.sample_preview import MatchLost, follow_sample
 from n1_02b.store import (
-    AbsenceIntervalRecord,
-    AuditEventRecord,
     BoxRecord,
-    QaIssueRecord,
     SceneRecord,
     StoredFrame,
     StudioStore,
     utc_now_iso,
 )
-from n1_02b import taxonomy as _taxonomy
+from n1_02b.studio.boxes import (
+    box_to_canonical,
+    categories_compatible,
+    safe_class_spec,
+    serialize_box_for_frame,
+)
+from n1_02b.studio.errors import (
+    ApiError as ApiError,
+    BadRequestError,
+    ConflictError,
+    ForbiddenError,
+    NotFoundError,
+)
+# Existing research launchers import the clustering fallback from this module.
+from n1_02b.studio.fallbacks import (
+    fallback_cluster_lidar_proposals as _fallback_cluster_lidar_proposals,
+    fallback_estimate_segment_uncertainty,
+)
+from n1_02b.studio.predictions import frame_previews, frame_tail_status, plan_track_predictions
+from n1_02b.studio.scene_metrics import (
+    class_counts_unique_tracks,
+    compute_review_summary,
+    compute_scene_metrics,
+    visible_counts_for_boxes,
+)
 from n1_02b.taxonomy import (
     ISSUE_SEVERITIES,
     ISSUE_STATUSES,
@@ -100,61 +113,8 @@ _OCCLUSION_TO_VISIBILITY = {
 }
 
 
-class ApiError(Exception):
-    """Structured HTTP-mapped business error."""
-
-    def __init__(
-        self,
-        status_code: int,
-        code: str,
-        message: str,
-        *,
-        extra: dict[str, Any] | None = None,
-    ) -> None:
-        self.status_code = status_code
-        self.code = code
-        self.message = message
-        self.extra = dict(extra or {})
-        super().__init__(f"{code}: {message}")
-
-    def to_payload(self) -> dict[str, Any]:
-        payload: dict[str, Any] = {"error": self.code, "message": self.message}
-        payload.update(self.extra)
-        return payload
-
-
-class BadRequestError(ApiError):
-    def __init__(self, code: str, message: str, *, extra: dict[str, Any] | None = None) -> None:
-        super().__init__(400, code, message, extra=extra)
-
-
-class ForbiddenError(ApiError):
-    def __init__(self, code: str, message: str, *, extra: dict[str, Any] | None = None) -> None:
-        super().__init__(403, code, message, extra=extra)
-
-
-class NotFoundError(ApiError):
-    def __init__(self, code: str, message: str, *, extra: dict[str, Any] | None = None) -> None:
-        super().__init__(404, code, message, extra=extra)
-
-
-class ConflictError(ApiError):
-    def __init__(self, code: str, message: str, *, extra: dict[str, Any] | None = None) -> None:
-        super().__init__(409, code, message, extra=extra)
-
-
 def _is_finite(val: object) -> bool:
     return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
-
-
-def _parse_utc(ts: str) -> datetime:
-    text = ts.strip()
-    if text.endswith("Z"):
-        text = text[:-1] + "+00:00"
-    dt = datetime.fromisoformat(text)
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
 
 
 def _validate_actor_role(actor: object, role: object, *, default_role: str = "labeler") -> tuple[str, str]:
@@ -163,440 +123,6 @@ def _validate_actor_role(actor: object, role: object, *, default_role: str = "la
     if r not in ROLES:
         raise BadRequestError("invalid_role", f"Unsupported role: {r!r}")
     return a, r
-
-
-def _safe_class_spec(category_or_class: str) -> Any:
-    getter = getattr(_taxonomy, "get_native_class_spec", None)
-    if callable(getter):
-        return getter(category_or_class)
-    try:
-        return _taxonomy.get_class_spec(category_or_class)
-    except Exception:
-        return _taxonomy.ClassSpec(
-            name=str(category_or_class or "custom"),
-            label=str(category_or_class or "Custom"),
-            nuscenes_category=str(category_or_class or "custom"),
-            default_size_wlh=(1.2, 1.8, 1.5),
-            rigid=False,
-            max_speed_mps=20.0,
-            color="#cbd5e1",
-        )
-
-
-def _categories_compatible(cat_a: str, cat_b: str) -> bool:
-    fn = getattr(_taxonomy, "are_categories_compatible", None)
-    if callable(fn):
-        try:
-            return bool(fn(cat_a, cat_b))
-        except Exception:
-            pass
-    ra = resolve_category_lossless(cat_a)
-    rb = resolve_category_lossless(cat_b)
-    if ra.granularity == "class_agnostic" or rb.granularity == "class_agnostic":
-        return True
-    if ra.native_category == rb.native_category or ra.project_class == rb.project_class:
-        return True
-    return False
-
-
-def _compute_review_summary(boxes: Sequence[BoxRecord]) -> dict[str, int]:
-    counts: dict[str, int] = {
-        "confirmed": 0,
-        "reviewed_accepted": 0,
-        "unreviewed_draft": 0,
-        "needs_categorization": 0,
-        "rejected": 0,
-        "absent": 0,
-        "reviewed_total": 0,
-        "draft_total": 0,
-    }
-    for b in boxes:
-        rs = b.review_state
-        if rs in counts:
-            counts[rs] += 1
-        if rs in ("confirmed", "reviewed_accepted"):
-            counts["reviewed_total"] += 1
-        elif rs in ("unreviewed_draft", "needs_categorization"):
-            counts["draft_total"] += 1
-    return counts
-
-
-def _class_counts_unique_tracks(boxes: Sequence[BoxRecord]) -> dict[str, int]:
-    """Count unique track IDs per native category across the scene."""
-    by_cat: dict[str, set[str]] = {}
-    for b in boxes:
-        by_cat.setdefault(b.nuscenes_category, set()).add(b.track_id)
-    return {cat: len(tids) for cat, tids in sorted(by_cat.items())}
-
-
-def _visible_counts_for_boxes(boxes: Sequence[BoxRecord]) -> dict[str, int]:
-    """Count visible boxes per native category on a single frame."""
-    counts: dict[str, int] = {}
-    for b in boxes:
-        if b.visibility == "absent":
-            continue
-        counts[b.nuscenes_category] = counts.get(b.nuscenes_category, 0) + 1
-    return dict(sorted(counts.items()))
-
-
-def _box_to_canonical(box: BoxRecord) -> CanonicalBoxState:
-    cat = CategoryRecord(
-        native_category=box.nuscenes_category,
-        project_class=box.class_name,
-        granularity=box.granularity,
-        needs_categorization=box.needs_categorization,
-        parent_coarse_label=box.attributes.get("parent_coarse_label"),
-    )
-    prov_d = box.provenance
-    prov = ProvenanceRecord(
-        source_kind=str(prov_d.get("source_kind") or "confirmed_anchor"),
-        review_state=box.review_state,
-        detector_track_id=box.detector_track_id,
-        model_id=prov_d.get("model_id"),
-        checkpoint_sha256=prov_d.get("checkpoint_sha256"),
-        input_sha256=prov_d.get("input_sha256"),
-        taxonomy_version=str(prov_d.get("taxonomy_version") or TAXONOMY_VERSION),
-        method_requested=str(prov_d.get("method_requested") or box.method_used),
-        method_used=str(prov_d.get("method_used") or box.method_used),
-        fallback_reason=prov_d.get("fallback_reason"),
-        anchor_frame_indices=tuple(int(i) for i in prov_d.get("anchor_frame_indices", box.source_anchors)),
-        anchor_timestamps_us=tuple(int(t) for t in prov_d.get("anchor_timestamps_us", ())),
-        prediction_version_id=prov_d.get("prediction_version_id"),
-    )
-    unc_d = box.uncertainty
-    unc = UncertaintyRecord.from_dict(unc_d) if unc_d else UncertaintyRecord()
-    return CanonicalBoxState(
-        scene_token=box.scene_token,
-        sample_token=box.sample_token,
-        frame_index=box.frame_index,
-        timestamp_us=box.timestamp_us,
-        track_id=box.track_id,
-        category=cat,
-        center_xyz=box.center_xyz,
-        size_wlh=box.size_wlh,
-        rotation_wxyz=quat_normalize(box.rotation_wxyz),
-        confirmed_anchor=(box.source == "keyframe"),
-        score=box.score,
-        visibility=box.visibility,
-        provenance=prov,
-        uncertainty=unc,
-        attributes=dict(box.attributes),
-    )
-
-
-def _fallback_estimate_segment_uncertainty(
-    left_box: BoxRecord,
-    right_box: BoxRecord,
-    seg_boxes: Sequence[BoxRecord],
-    *,
-    has_sensor_coverage: bool,
-) -> UncertaintyRecord:
-    """Observable label-free fallback uncertainty estimate used if gap_calibration is not yet loaded."""
-    span_s = max(0.0, (right_box.timestamp_us - left_box.timestamp_us) / _US_TO_S)
-    spec = _safe_class_spec(left_box.nuscenes_category or left_box.class_name)
-    family = getattr(spec, "family", "other")
-    if family == "stationary":
-        rec_gap = 10.0
-    elif family == "road_vehicle":
-        rec_gap = 4.0
-    elif family == "vru":
-        rec_gap = 2.0
-    else:
-        rec_gap = 2.0
-
-    dyaw_deg = abs(
-        math.degrees(
-            wrap_angle_rad(
-                yaw_from_quat(right_box.rotation_wxyz) - yaw_from_quat(left_box.rotation_wxyz)
-            )
-        )
-    )
-    disp_m = math.hypot(
-        right_box.center_xyz[0] - left_box.center_xyz[0],
-        right_box.center_xyz[1] - left_box.center_xyz[1],
-    )
-    speed = disp_m / span_s if span_s > 1e-3 else 0.0
-
-    risk = 0.08
-    reasons: list[str] = []
-    if not has_sensor_coverage:
-        risk = max(risk, 0.78)
-        reasons.append("coverage_gap_no_sensor")
-    if span_s > rec_gap:
-        risk = max(risk, min(0.92, 0.35 + 0.08 * (span_s - rec_gap)))
-        reasons.append(f"span_exceeds_recommended_gap_{rec_gap:.1f}s")
-    if dyaw_deg > 18.0:
-        risk = max(risk, min(0.88, 0.30 + dyaw_deg / 120.0))
-        reasons.append(f"heading_change_{dyaw_deg:.0f}deg")
-    if speed > 0.75 * float(spec.max_speed_mps):
-        risk = max(risk, 0.65)
-        reasons.append("high_speed")
-
-    anchors = [b for b in seg_boxes if b.source == "keyframe"]
-    if not anchors:
-        risk = max(risk, 0.62)
-        reasons.append("no_confirmed_anchors")
-
-    if any(b.needs_categorization for b in seg_boxes):
-        risk = max(risk, 0.88)
-        reasons.append("needs_categorization")
-    if any(b.visibility == "unknown" for b in seg_boxes):
-        risk = max(risk, 0.72)
-        reasons.append("unknown_visibility")
-    if any(b.granularity == "detector_coarse" and b.review_state != "confirmed" for b in seg_boxes):
-        risk = max(risk, 0.52)
-        reasons.append("unconfirmed_coarse_class")
-
-    drafts = [b for b in seg_boxes if b.source != "keyframe"]
-    if not drafts:
-        risk = min(risk, 0.15) if has_sensor_coverage and not any(b.visibility == "unknown" for b in seg_boxes) else risk
-
-    est_prob: float | None = max(0.05, min(0.99, 1.0 - 0.85 * risk)) if has_sensor_coverage else None
-    if not has_sensor_coverage:
-        cal_support = "no_sensor_support"
-    elif family == "other" or left_box.granularity in ("class_agnostic", "custom_unknown"):
-        cal_support = "insufficient_evidence"
-    elif risk >= 0.55:
-        cal_support = "high_risk"
-    else:
-        cal_support = "calibrated"
-
-    # Pick highest-value suggested review frame inside segment
-    suggested: int | None = None
-    unk = [b.frame_index for b in seg_boxes if b.visibility == "unknown"]
-    nc = [b.frame_index for b in seg_boxes if b.needs_categorization]
-    unrev = [b.frame_index for b in seg_boxes if b.review_state in ("unreviewed_draft", "needs_categorization")]
-    if nc:
-        suggested = nc[len(nc) // 2]
-    elif unk:
-        suggested = unk[0]
-    elif unrev:
-        suggested = unrev[len(unrev) // 2]
-    elif seg_boxes:
-        suggested = seg_boxes[len(seg_boxes) // 2].frame_index
-
-    return UncertaintyRecord(
-        est_pass_prob_095=round(est_prob, 4) if est_prob is not None else None,
-        calibration_support=cal_support,
-        risk_score=round(max(0.0, min(1.0, risk)), 4),
-        risk_reasons=tuple(dict.fromkeys(reasons)),
-        recommended_max_gap_s=rec_gap,
-        suggested_review_frame=suggested,
-    )
-
-
-def _fallback_cluster_lidar_proposals(
-    frame: StoredFrame,
-    pcd_path: Path,
-    existing_boxes: Sequence[BoxRecord],
-    *,
-    ground_z_offset: float = -1.55,
-    voxel_m: float = 0.55,
-    min_points: int = 8,
-    max_proposals: int = 40,
-) -> dict[str, Any]:
-    """Pure-stdlib 3D grid connected-component foreground clusterer fallback."""
-    pts = read_pcd_bin_xyz(pcd_path, stride=1)
-    fg_pts: list[Vec3] = []
-    cells: dict[tuple[int, int], list[Vec3]] = {}
-    for x, y, z in pts:
-        if z < ground_z_offset or z > 2.8:
-            continue
-        r = math.hypot(x, y)
-        if r < 2.2 or r > 65.0:
-            continue
-        fg_pts.append((x, y, z))
-        key = (int(math.floor(x / voxel_m)), int(math.floor(y / voxel_m)))
-        cells.setdefault(key, []).append((x, y, z))
-
-    visited: set[tuple[int, int]] = set()
-    clusters: list[list[Vec3]] = []
-    for cell in cells:
-        if cell in visited:
-            continue
-        stack = [cell]
-        visited.add(cell)
-        comp: list[Vec3] = []
-        while stack:
-            cx, cy = stack.pop()
-            comp.extend(cells[(cx, cy)])
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    if dx == 0 and dy == 0:
-                        continue
-                    nb = (cx + dx, cy + dy)
-                    if nb in cells and nb not in visited:
-                        visited.add(nb)
-                        stack.append(nb)
-        clusters.append(comp)
-
-    existing_lidar: list[tuple[Vec3, Vec3, QuatWXYZ]] = []
-    for eb in existing_boxes:
-        c_l, q_l = box_global_to_lidar(eb.center_xyz, eb.rotation_wxyz, frame.lidar_calib, frame.lidar_ego_pose)
-        existing_lidar.append((c_l, eb.size_wlh, q_l))
-
-    proposals: list[CanonicalBoxState] = []
-    sparse_count = 0
-    dup_suppressed = 0
-    merged_candidates = 0
-
-    for idx_c, comp in enumerate(sorted(clusters, key=len, reverse=True)):
-        if len(comp) < min_points:
-            sparse_count += 1
-            continue
-        xs = [p[0] for p in comp]
-        ys = [p[1] for p in comp]
-        zs = [p[2] for p in comp]
-        min_x, max_x = min(xs), max(xs)
-        min_y, max_y = min(ys), max(ys)
-        min_z, max_z = min(zs), max(zs)
-        lx = max(0.45, max_x - min_x)
-        ly = max(0.45, max_y - min_y)
-        lz = max(0.45, max_z - min_z)
-        if lx > 16.0 or ly > 16.0 or lz > 5.0:
-            merged_candidates += 1
-            continue
-        c_l: Vec3 = (0.5 * (min_x + max_x), 0.5 * (min_y + max_y), 0.5 * (min_z + max_z))
-        # Align length along larger horizontal axis
-        if lx >= ly:
-            size_wlh: Vec3 = (ly, lx, lz)
-            yaw_l = 0.0
-        else:
-            size_wlh = (lx, ly, lz)
-            yaw_l = 0.5 * math.pi
-        q_l = quat_from_yaw(yaw_l)
-
-        overlaps_existing = False
-        for ec, es, eq in existing_lidar:
-            dist = math.hypot(c_l[0] - ec[0], c_l[1] - ec[1])
-            if dist <= 1.2 or oriented_bev_iou(c_l, size_wlh, q_l, ec, es, eq) >= 0.15:
-                overlaps_existing = True
-                break
-        if overlaps_existing:
-            dup_suppressed += 1
-            continue
-
-        prop = CanonicalBoxState.from_lidar_pose(
-            scene_token=frame.scene_token,
-            sample_token=frame.sample_token,
-            frame_index=frame.frame_index,
-            timestamp_us=frame.timestamp_us,
-            track_id=f"prop-f{frame.frame_index:03d}-{idx_c:02d}",
-            category=CategoryRecord(
-                native_category="proposal.class_agnostic",
-                project_class="unknown_object",
-                granularity="class_agnostic",
-                needs_categorization=True,
-                parent_coarse_label=None,
-            ),
-            center_lidar_xyz=c_l,
-            size_wlh=size_wlh,
-            rotation_lidar_wxyz=q_l,
-            calibrated_sensor=frame.lidar_calib,
-            ego_pose=frame.lidar_ego_pose,
-            confirmed_anchor=False,
-            score=min(0.95, 0.35 + 0.01 * len(comp)),
-            visibility="full",
-            provenance=ProvenanceRecord(
-                source_kind="lidar_proposal",
-                review_state="needs_categorization",
-                method_requested="class_agnostic_grid_cluster",
-                method_used="class_agnostic_grid_cluster",
-            ),
-            uncertainty=UncertaintyRecord(
-                est_pass_prob_095=None,
-                calibration_support="insufficient_evidence",
-                risk_score=0.88,
-                risk_reasons=("needs_categorization", "class_agnostic_lidar_proposal"),
-                suggested_review_frame=frame.frame_index,
-                lidar_point_count=len(comp),
-            ),
-            attributes={
-                "granularity": "class_agnostic",
-                "needs_categorization": True,
-                "review_state": "needs_categorization",
-                "lidar_point_count": len(comp),
-            },
-        )
-        proposals.append(prop)
-        if len(proposals) >= max_proposals:
-            break
-
-    return {
-        "proposals": proposals,
-        "diagnostics": {
-            "points_processed": len(pts),
-            "foreground_points": len(fg_pts),
-            "point_sparsity_count": sparse_count,
-            "merged_cluster_candidates": merged_candidates,
-            "duplicate_suppressed_count": dup_suppressed,
-            "proposal_count": len(proposals),
-        },
-    }
-
-
-def compute_scene_metrics(
-    events: Sequence[AuditEventRecord],
-    boxes: Sequence[BoxRecord],
-    issues: Sequence[QaIssueRecord],
-    *,
-    idle_gap_s: float = 60.0,
-) -> dict[str, Any]:
-    """Compute box source breakdown, review counts, open issues, and role-split active working time."""
-    tracks: set[str] = set()
-    by_source = {"keyframe": 0, "interpolated": 0, "propagated": 0, "prelabel": 0}
-    for b in boxes:
-        tracks.add(b.track_id)
-        if b.source in by_source:
-            by_source[b.source] += 1
-
-    total = len(boxes)
-    open_issues = sum(1 for i in issues if i.status == "open")
-    open_blockers = sum(1 for i in issues if i.status == "open" and i.severity == "blocker")
-    rev_summary = _compute_review_summary(boxes)
-
-    work_events = [e for e in events if e.role in ("labeler", "reviewer")]
-    ordered = sorted(work_events, key=lambda e: (_parse_utc(e.timestamp_utc), e.event_id))
-
-    elapsed_s = 0.0
-    active_s = 0.0
-    labeler_active_s = 0.0
-    reviewer_active_s = 0.0
-    labeler_events = sum(1 for e in ordered if e.role == "labeler")
-    reviewer_events = sum(1 for e in ordered if e.role == "reviewer")
-
-    if len(ordered) >= 2:
-        stamps = [_parse_utc(e.timestamp_utc) for e in ordered]
-        elapsed_s = max(0.0, (stamps[-1] - stamps[0]).total_seconds())
-        for idx in range(1, len(ordered)):
-            gap = max(0.0, (stamps[idx] - stamps[idx - 1]).total_seconds())
-            if gap <= idle_gap_s:
-                active_s += gap
-                if ordered[idx].role == "labeler":
-                    labeler_active_s += gap
-                elif ordered[idx].role == "reviewer":
-                    reviewer_active_s += gap
-
-    return {
-        "total_boxes": total,
-        "track_count": len(tracks),
-        "keyframe_count": by_source["keyframe"],
-        "interpolated_count": by_source["interpolated"],
-        "propagated_count": by_source["propagated"],
-        "prelabel_count": by_source["prelabel"],
-        "reviewed_accepted_count": rev_summary["reviewed_accepted"],
-        "unreviewed_draft_count": rev_summary["unreviewed_draft"],
-        "needs_categorization_count": rev_summary["needs_categorization"],
-        "keyframe_ratio": round(by_source["keyframe"] / total, 4) if total > 0 else 0.0,
-        "open_issues": open_issues,
-        "open_blockers": open_blockers,
-        "elapsed_s": round(elapsed_s, 3),
-        "active_s": round(active_s, 3),
-        "labeler_active_s": round(labeler_active_s, 3),
-        "reviewer_active_s": round(reviewer_active_s, 3),
-        "labeler_events": labeler_events,
-        "reviewer_events": reviewer_events,
-    }
 
 
 class StudioService:
@@ -650,189 +176,6 @@ class StudioService:
             return False
         return (Path(scene.dataroot) / frame.lidar_filename).is_file()
 
-    def _serialize_box_for_frame(self, box: BoxRecord, frame: StoredFrame) -> dict[str, Any]:
-        c_lidar, q_lidar = box_global_to_lidar(
-            box.center_xyz,
-            box.rotation_wxyz,
-            frame.lidar_calib,
-            frame.lidar_ego_pose,
-        )
-        rs = box.review_state
-        return {
-            "box_id": box.box_id,
-            "scene_token": box.scene_token,
-            "sample_token": box.sample_token,
-            "frame_index": box.frame_index,
-            "timestamp_us": box.timestamp_us,
-            "track_id": box.track_id,
-            "class_name": box.class_name,
-            "nuscenes_category": box.nuscenes_category,
-            "granularity": box.granularity,
-            "needs_categorization": box.needs_categorization,
-            "source": box.source,
-            "review_state": rs,
-            "is_reviewed": rs in ("confirmed", "reviewed_accepted"),
-            "visibility": box.visibility,
-            "detector_track_id": box.detector_track_id,
-            "method_used": box.method_used,
-            "center_xyz": [float(v) for v in box.center_xyz],
-            "size_wlh": [float(v) for v in box.size_wlh],
-            "rotation_wxyz": [float(v) for v in box.rotation_wxyz],
-            "center_lidar_xyz": [float(v) for v in c_lidar],
-            "rotation_lidar_wxyz": [float(v) for v in q_lidar],
-            "yaw_lidar_deg": round(math.degrees(yaw_from_quat(q_lidar)), 4),
-            "score": box.score,
-            "provenance": box.provenance,
-            "uncertainty": box.uncertainty,
-            "attributes": dict(box.attributes),
-            "source_anchors": list(box.source_anchors),
-            "updated_by": box.updated_by,
-            "updated_at_utc": box.updated_at_utc,
-        }
-
-    def _frame_previews(
-        self,
-        frame: StoredFrame,
-        all_boxes: Sequence[BoxRecord],
-        stored_tracks: set[str],
-        absences: Sequence[AbsenceIntervalRecord],
-        frames: list[StoredFrame],
-        sample_root: Path | None,
-    ) -> list[dict[str, Any]]:
-        anchors: dict[str, BoxRecord] = {}
-        confirmed_counts: dict[str, int] = {}
-        for box in all_boxes:
-            if box.source == "keyframe" and box.review_state == "confirmed":
-                confirmed_counts[box.track_id] = confirmed_counts.get(box.track_id, 0) + 1
-            if (
-                box.track_id in stored_tracks
-                or box.frame_index >= frame.frame_index
-                or box.source != "keyframe"
-                or box.review_state != "confirmed"
-            ):
-                continue
-            previous = anchors.get(box.track_id)
-            if previous is None or previous.frame_index < box.frame_index:
-                anchors[box.track_id] = box
-
-        previews = []
-        for track_id, anchor in sorted(anchors.items()):
-            if sample_root is None and confirmed_counts[track_id] != 1:
-                continue
-            if any(
-                ab.track_id == track_id
-                and ab.start_frame <= frame.frame_index
-                and (ab.contains(frame.frame_index) if ab.reason == "deleted_box" else ab.end_frame >= anchor.frame_index)
-                for ab in absences
-            ):
-                continue
-            # Keep the existing world-frame hold for real data. Only the
-            # synthetic cruise scans have repeatable surface correspondences.
-            pose = None
-            if sample_root is not None:
-                window = frames[anchor.frame_index:frame.frame_index + 1]
-                if window and window[-1].frame_index == frame.frame_index:
-                    try:
-                        pose = follow_sample(anchor, window, sample_root)
-                    except MatchLost:
-                        continue
-            candidate = replace(anchor, center_xyz=pose[0], rotation_wxyz=pose[1]) if pose else anchor
-            preview = self._serialize_box_for_frame(candidate, frame)
-            preview.update(
-                box_id=None,
-                sample_token=frame.sample_token,
-                frame_index=frame.frame_index,
-                timestamp_us=frame.timestamp_us,
-                source="preview",
-                review_state="unreviewed_draft",
-                is_reviewed=False,
-                method_used="sample_scan_match" if pose else "hold",
-                score=None,
-                provenance={"source_kind": "sample_scan_preview" if pose else "ego_pose_preview"},
-                uncertainty={},
-                attributes={},
-                source_anchors=[anchor.frame_index],
-                updated_by=None,
-                updated_at_utc=None,
-            )
-            previews.append(preview)
-        return previews
-
-    @staticmethod
-    def _frame_tail_status(
-        frames: Sequence[StoredFrame],
-        boxes: Sequence[BoxRecord],
-        absences: Sequence[AbsenceIntervalRecord],
-    ) -> dict[str, dict[str, Any]]:
-        anchors: dict[str, list[BoxRecord]] = {}
-        tails: dict[str, list[BoxRecord]] = {}
-        for box in boxes:
-            if box.source == "keyframe" and box.review_state == "confirmed":
-                anchors.setdefault(box.track_id, []).append(box)
-            elif box.source == "propagated" and box.method_used == BOUNDED_EXTRAPOLATION_METHOD:
-                tails.setdefault(box.track_id, []).append(box)
-
-        status = {}
-        for track_id, keyframes in anchors.items():
-            if len(keyframes) < 2:
-                status[track_id] = {"frames": [], "reason": "needs_anchors"}
-                continue
-            previous, last = sorted(keyframes, key=lambda box: box.frame_index)[-2:]
-            source_anchors = (previous.frame_index, last.frame_index)
-            eligible, reason = bounded_extrapolation_window(frames, previous, last, absences)
-            matching_tail = [box for box in tails.get(track_id, []) if tuple(box.source_anchors) == source_anchors]
-            persisted = sorted(box.frame_index for box in matching_tail if box.review_state != "reviewed_accepted")
-            reviewed = sorted(box.frame_index for box in matching_tail if box.review_state == "reviewed_accepted")
-            status[track_id] = {
-                "anchors": source_anchors,
-                "frames": persisted,
-                "reviewed_frames": reviewed,
-                "reason": "obstructed" if eligible and not persisted else reason,
-            }
-        return status
-
-    @staticmethod
-    def _plan_track_predictions(
-        scene: SceneRecord,
-        frames: Sequence[StoredFrame],
-        tboxes: Sequence[BoxRecord],
-        absences: Sequence[AbsenceIntervalRecord],
-        *,
-        edited_frame_index: int | None = None,
-        extrapolation_end: int | None = None,
-        force_interpolation: bool = False,
-    ) -> tuple[list[PropagatedBoxSpec], list[int], list[int]]:
-        to_upsert, to_delete = [], []
-        if scene.auto_interpolate or force_interpolation:
-            to_upsert, to_delete = compute_track_interpolation(
-                frames,
-                tboxes,
-                curve_mode=scene.curve_mode,
-                sample_root=Path(scene.dataroot) if scene.scene_token == "sample-scene-0002" and scene.dataroot else None,
-                overwrite_prelabels=True,
-                absence_intervals=absences,
-                edited_frame_index=edited_frame_index,
-            )
-        extrapolated = compute_bounded_extrapolation(frames, tboxes, absences, end_frame=extrapolation_end)
-        predicted = {spec.frame_index for spec in extrapolated}
-        previous = {
-            b.frame_index: b for b in tboxes
-            if b.source == "propagated" and b.method_used == BOUNDED_EXTRAPOLATION_METHOD
-            and b.review_state != "reviewed_accepted"
-        }
-        stale = sorted(previous.keys() - predicted)
-        for spec in extrapolated:
-            old = previous.get(spec.frame_index)
-            if old is None or (
-                old.center_xyz, old.size_wlh, old.rotation_wxyz, old.source_anchors,
-                old.class_name, old.nuscenes_category, old.visibility,
-            ) != (
-                spec.center_xyz, spec.size_wlh, spec.rotation_wxyz, spec.source_anchors,
-                spec.class_name, spec.nuscenes_category, spec.attributes["visibility"],
-            ):
-                to_upsert.append(spec)
-        return to_upsert, to_delete, stale
-
     def _sync_track_predictions(
         self,
         scene: SceneRecord,
@@ -846,7 +189,7 @@ class StudioService:
     ) -> list[int]:
         tboxes = self.store.list_track_boxes(scene.scene_token, track_id)
         absences = self.store.list_absence_intervals(scene.scene_token, track_id=track_id)
-        to_upsert, to_delete, stale = self._plan_track_predictions(
+        to_upsert, to_delete, stale = plan_track_predictions(
             scene, frames, tboxes, absences, edited_frame_index=edited_frame_index,
             extrapolation_end=extrapolation_end, force_interpolation=force_interpolation,
         )
@@ -1001,7 +344,7 @@ class StudioService:
         events = self.store.list_events(scene.scene_token)
         absences = self.store.list_absence_intervals(scene.scene_token)
         metrics = compute_scene_metrics(events, boxes, issues)
-        review_summary = _compute_review_summary(boxes)
+        review_summary = compute_review_summary(boxes)
 
         scene_start_ts = frames[0].timestamp_us if frames else 0
         scene_end_ts = frames[-1].timestamp_us if frames else 0
@@ -1105,7 +448,7 @@ class StudioService:
             fs["elapsed_s"] = round(elapsed_seconds_from_start(fr.timestamp_us, scene_start_ts), 4)
             fs["sensor_available"] = sensor_avail
             fs["box_count"] = len(fboxes)
-            fs["visible_counts_frame"] = _visible_counts_for_boxes(fboxes)
+            fs["visible_counts_frame"] = visible_counts_for_boxes(fboxes)
             fs["open_issues"] = issues_per_frame.get(fr.frame_index, 0)
             frame_summaries.append(fs)
 
@@ -1116,7 +459,7 @@ class StudioService:
             "tracks": sorted(tracks_map.values(), key=lambda item: (item["first_frame"], item["track_id"])),
             "issues": [iss.to_dict() for iss in issues],
             "metrics": metrics,
-            "class_counts_scene": _class_counts_unique_tracks(boxes),
+            "class_counts_scene": class_counts_unique_tracks(boxes),
             "absence_intervals": [ab.to_dict() for ab in absences],
             "missing_sensor_frames": missing_sensor_frames,
             "review_summary": review_summary,
@@ -1394,22 +737,22 @@ class StudioService:
             "elapsed_s": elapsed_s,
             "sensor_available": sensor_avail,
             "frame": frame_dict,
-            "boxes": [self._serialize_box_for_frame(b, frame) for b in frame_boxes],
-            "previews": self._frame_previews(
+            "boxes": [serialize_box_for_frame(b, frame) for b in frame_boxes],
+            "previews": frame_previews(
                 frame, all_boxes, {b.track_id for b in frame_boxes}, absences, all_frames,
                 Path(scene.dataroot) if scene.scene_token == "sample-scene-0002" and scene.dataroot else None,
             ),
             "trajectories": trajectories,
-            "tail_status": self._frame_tail_status(all_frames, all_boxes, absences),
+            "tail_status": frame_tail_status(all_frames, all_boxes, absences),
             "issues": frame_issues,
             "absence_intervals": [ab.to_dict() for ab in absences],
             "frame_absences": frame_absences,
-            "class_counts_scene": _class_counts_unique_tracks(all_boxes),
-            "visible_counts_frame": _visible_counts_for_boxes(frame_boxes),
+            "class_counts_scene": class_counts_unique_tracks(all_boxes),
+            "visible_counts_frame": visible_counts_for_boxes(frame_boxes),
             "visible_box_count": len(frame_boxes),
             "unique_scene_track_count": len({b.track_id for b in all_boxes}),
-            "review_summary": _compute_review_summary(all_boxes),
-            "frame_review_summary": _compute_review_summary(frame_boxes),
+            "review_summary": compute_review_summary(all_boxes),
+            "frame_review_summary": compute_review_summary(frame_boxes),
             "points_xyz": points_xyz,
         }
 
@@ -1477,9 +820,9 @@ class StudioService:
 
             est_fn = getattr(gap_calibration, "estimate_segment_uncertainty", None)
             if callable(est_fn):
-                left_c = _box_to_canonical(left_box)
-                right_c = _box_to_canonical(right_box)
-                drafts_c = [_box_to_canonical(b) for b in seg_boxes if b.source != "keyframe"]
+                left_c = box_to_canonical(left_box)
+                right_c = box_to_canonical(right_box)
+                drafts_c = [box_to_canonical(b) for b in seg_boxes if b.source != "keyframe"]
                 unc = est_fn(
                     left_c,
                     right_c,
@@ -1527,7 +870,7 @@ class StudioService:
         except Exception:
             pass
 
-        return _fallback_estimate_segment_uncertainty(
+        return fallback_estimate_segment_uncertainty(
             left_box,
             right_box,
             seg_boxes,
@@ -1581,7 +924,7 @@ class StudioService:
                 pair_key = (min(tid_a, tid_b), max(tid_a, tid_b))
                 if pair_key in resolved_separate:
                     continue
-                if not _categories_compatible(last_a.nuscenes_category, first_b.nuscenes_category):
+                if not categories_compatible(last_a.nuscenes_category, first_b.nuscenes_category):
                     continue
                 pred_x = last_a.center_xyz[0] + vx_a * gap_s
                 pred_y = last_a.center_xyz[1] + vy_a * gap_s
@@ -1622,7 +965,7 @@ class StudioService:
                     pair_key = (min(a.track_id, b.track_id), max(a.track_id, b.track_id))
                     if pair_key in resolved_separate:
                         continue
-                    if not _categories_compatible(a.nuscenes_category, b.nuscenes_category):
+                    if not categories_compatible(a.nuscenes_category, b.nuscenes_category):
                         continue
                     dist_m = math.hypot(a.center_xyz[0] - b.center_xyz[0], a.center_xyz[1] - b.center_xyz[1])
                     if dist_m <= 6.5:
@@ -1776,9 +1119,9 @@ class StudioService:
                         from n1_02b.gap_calibration import recommend_deployable_interval
 
                         dep_rec = recommend_deployable_interval(
-                            _box_to_canonical(left_b),
-                            _box_to_canonical(right_b),
-                            [_box_to_canonical(b) for b in seg_boxes if b.source != "keyframe"],
+                            box_to_canonical(left_b),
+                            box_to_canonical(right_b),
+                            [box_to_canonical(b) for b in seg_boxes if b.source != "keyframe"],
                             category_name=left_b.nuscenes_category or left_b.class_name,
                             has_sensor_coverage=has_sensor,
                             require_sensor_coverage=True,
@@ -2202,7 +1545,7 @@ class StudioService:
         if not track_id_raw:
             existing_track_boxes = []
 
-        spec = _safe_class_spec(nuscenes_cat or class_name)
+        spec = safe_class_spec(nuscenes_cat or class_name)
         existing_here = next((b for b in existing_track_boxes if b.frame_index == frame.frame_index), None)
         default_size = (
             existing_here.size_wlh
@@ -2354,7 +1697,7 @@ class StudioService:
         return {
             "revision": new_rev,
             "status": updated_scene.status,
-            "box": self._serialize_box_for_frame(saved, frame),
+            "box": serialize_box_for_frame(saved, frame),
             "changed_frames": changed_frames,
             "undo_available": self.store.count_undo(scene.scene_token) > 0,
         }
@@ -2560,7 +1903,7 @@ class StudioService:
                     continue
                 existing_here = boxes_by_frame.get(fr.frame_index, [])
                 if callable(gen_fn):
-                    existing_canon = [_box_to_canonical(b) for b in existing_here]
+                    existing_canon = [box_to_canonical(b) for b in existing_here]
                     res = gen_fn(
                         fr,
                         pcd_path,
@@ -2598,7 +1941,7 @@ class StudioService:
                     assoc_fn = None
 
                 if callable(assoc_fn):
-                    existing_canon_all = [_box_to_canonical(b) for b in all_boxes]
+                    existing_canon_all = [box_to_canonical(b) for b in all_boxes]
                     sensor_map = {f.frame_index: self._frame_sensor_available(scene, f) for f in frames}
                     anchor_frames_set = sorted({b.frame_index for b in all_boxes if b.source == "keyframe"})
                     assoc_res = assoc_fn(
@@ -2816,7 +2159,7 @@ class StudioService:
                         method_used="manual", score=None, attributes=attrs, source_anchors=(fidx,),
                     )
                     resulting_boxes = [proposed if box.frame_index == fidx else box for box in tboxes]
-                    writes, removed, stale = self._plan_track_predictions(
+                    writes, removed, stale = plan_track_predictions(
                         scene, frames, resulting_boxes, track_absences, edited_frame_index=fidx,
                     )
                     old_by_frame = {box.frame_index: box for box in tboxes}
@@ -2866,7 +2209,7 @@ class StudioService:
                 changed_frames.extend(
                     self._sync_track_predictions(scene, frames, track_id, actor, edited_frame_index=fidx)
                 )
-                extra_response["box"] = self._serialize_box_for_frame(saved, frames_by_idx[fidx])
+                extra_response["box"] = serialize_box_for_frame(saved, frames_by_idx[fidx])
                 summary = f"Confirmed keyframe {track_id} ({nus_cat}) at F{fidx}"
 
             elif op == "propagate":
@@ -3696,7 +3039,7 @@ class StudioService:
 
             dup_existing = False
             for eb in protected_by_frame.get(cb.frame_index, ()):
-                if not _categories_compatible(eb.nuscenes_category, cb.category.native_category):
+                if not categories_compatible(eb.nuscenes_category, cb.category.native_category):
                     continue
                 if (
                     oriented_bev_iou(
@@ -3713,7 +3056,7 @@ class StudioService:
                     break
             if not dup_existing:
                 for eb in kept_det_prelabels_by_frame.get(cb.frame_index, ()):
-                    if not _categories_compatible(eb.nuscenes_category, cb.category.native_category):
+                    if not categories_compatible(eb.nuscenes_category, cb.category.native_category):
                         continue
                     if (
                         oriented_bev_iou(
@@ -3750,7 +3093,7 @@ class StudioService:
 
             # Seed tracker with protected boxes (human keyframes, reviewed boxes, interpolated tracks)
             # AND reserve any preserved non-detector track IDs so new IDs never collide.
-            seed_canonical: list[CanonicalBoxState] = [_box_to_canonical(b) for b in protected_boxes]
+            seed_canonical: list[CanonicalBoxState] = [box_to_canonical(b) for b in protected_boxes]
             assoc_res = associate_proposals_across_frames(
                 frames,
                 props_by_frame,

@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from n1_02b.config import AppConfig, load_config
+from n1_02b.paths import DEFAULT_WEB_DIR
 from n1_02b.service import (
     ApiError,
     BadRequestError,
@@ -21,7 +22,6 @@ from n1_02b.service import (
 from n1_02b.store import StudioStore
 
 MAX_JSON_BODY_BYTES = 16 * 1024 * 1024
-DEFAULT_WEB_DIR = Path(__file__).resolve().parent / "web"
 
 _MIME_TYPES = {
     ".html": "text/html; charset=utf-8",
@@ -136,12 +136,12 @@ class StudioHttpServer(ThreadingHTTPServer):
         self,
         server_address: tuple[str, int],
         service: StudioService,
-        web_dir: Path,
+        web_dir: Path | None,
         *,
         quiet: bool = False,
     ) -> None:
         self.service = service
-        self.web_dir = Path(web_dir)
+        self.web_dir = web_dir
         self.quiet = quiet
         super().__init__(server_address, StudioRequestHandler)
 
@@ -254,6 +254,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             if raw_path == "/api" or raw_path.startswith("/api/"):
                 self._dispatch_api_get(server.service, raw_path, parsed.query)
                 return
+            if server.web_dir is None:
+                raise NotFoundError("not_found", "API-only server")
             target = _resolve_static_file(server.web_dir, raw_path)
             if target is None:
                 raise NotFoundError("not_found", f"Asset not found: {raw_path}")
@@ -521,13 +523,18 @@ def create_server(
     config: AppConfig | None = None,
     *,
     web_dir: str | Path | None = None,
+    api_only: bool = False,
     quiet: bool = False,
 ) -> StudioHttpServer:
     """Create a configured StudioHttpServer backed by SQLite WAL."""
+    if api_only and web_dir is not None:
+        raise ValueError("Cannot specify web_dir in API-only mode")
     cfg = config or load_config()
     store = StudioStore(cfg.db_path)
     service = StudioService(store, cfg)
     resolved_web = Path(web_dir) if web_dir is not None else DEFAULT_WEB_DIR
+    if api_only:
+        resolved_web = None
     try:
         return StudioHttpServer((cfg.host, cfg.port), service=service, web_dir=resolved_web, quiet=quiet)
     except BaseException:

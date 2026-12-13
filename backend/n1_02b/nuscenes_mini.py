@@ -17,9 +17,10 @@ from n1_02b.contract import (
     TargetQuery,
     Vec3,
 )
+from n1_02b.paths import PROJECT_ROOT
 from n1_02b.taxonomy import normalize_class_name, try_normalize_class_name
 
-REPO_LOCAL_DATAROOT = Path(__file__).resolve().parent.parent / "data" / "nuscenes-mini"
+REPO_LOCAL_DATAROOT = PROJECT_ROOT / "data" / "nuscenes-mini"
 DATAROOT_ENV_VARS: tuple[str, ...] = ("NUSCENES_DATAROOT", "NUSCENES_MINI_DATAROOT")
 
 MINI_TRAIN_SCENES: tuple[str, ...] = (

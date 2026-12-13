@@ -12,7 +12,7 @@ from typing import Any, Sequence
 from n1_02b.config import load_config
 from n1_02b.io_formats import evaluate_export_against_nuscenes, ingest_nuscenes_into_store
 from n1_02b.sample_data import generate_sample_dataset
-from n1_02b.server import DEFAULT_WEB_DIR, create_server
+from n1_02b.server import create_server
 from n1_02b.service import StudioService, compute_scene_metrics
 from n1_02b.store import StudioStore
 
@@ -24,7 +24,7 @@ def _cmd_serve(args: argparse.Namespace) -> int:
         db_path=args.db,
         data_root=args.dataroot,
     )
-    server = create_server(cfg, web_dir=args.web_dir, quiet=args.quiet)
+    server = create_server(cfg, web_dir=args.web_dir, api_only=args.api_only, quiet=args.quiet)
     try:
         if args.sample:
             res = server.service.ingest_sample(force=False)
@@ -40,6 +40,8 @@ def _cmd_serve(args: argparse.Namespace) -> int:
                 flush=True,
             )
 
+        if not args.api_only and (server.web_dir is None or not (server.web_dir / "studio.html").is_file()):
+            print("Studio assets missing. Run npm run build in frontend/ or specify --web-dir.", file=sys.stderr)
         bound_host, bound_port = server.server_address[:2]
         print(
             f"N1-02B Studio listening on http://{bound_host}:{bound_port} (db={cfg.db_path})",
@@ -285,7 +287,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_serve.add_argument("--db", default=None, help="SQLite DB path (default data/studio.sqlite3)")
     p_serve.add_argument("--dataroot", default=None, help="Optional nuScenes dataroot to auto-ingest")
     p_serve.add_argument("--version", default="v1.0-mini", help="nuScenes version dir (default v1.0-mini)")
-    p_serve.add_argument("--web-dir", default=str(DEFAULT_WEB_DIR), help="Static web assets directory")
+    frontend = p_serve.add_mutually_exclusive_group()
+    frontend.add_argument("--web-dir", help="Static web assets directory")
+    frontend.add_argument("--api-only", action="store_true", help="Serve the API without web assets")
     p_serve.add_argument("--sample", action="store_true", help="Generate & ingest built-in sample batch")
     p_serve.add_argument("--quiet", action="store_true", help="Suppress HTTP access logs")
     p_serve.set_defaults(func=_cmd_serve)

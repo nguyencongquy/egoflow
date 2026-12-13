@@ -14,22 +14,8 @@ dependencies = []
 n1-02b = "n1_02b.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["n1_02b*"]
+include = ["n1_02b", "n1_02b.*"]
+namespaces = false
 
 [tool.setuptools.package-data]
-n1_02b = [
-  "data/models/*.json",
-  "web/*.html",
-  "web/*.png",
-  "web/*.css",
-  "web/js/*.js",
-  "web/home/*.css",
-  "web/home/*.txt",
-  "web/home/*.json",
-  "web/home/js/*.js",
-  "web/home/assets/street/*",
-  "web/home/assets/vf9/*",
-  "web/workspace/*",
-  "web/assets/fonts/*",
-  "web/vendor/three/*",
-]
+n1_02b = ["data/models/*.json"]
