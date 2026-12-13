@@ -1,5 +1,14 @@
 **
-!n1_02b/
-!n1_02b/**
-!pyproject.toml
+!backend/
+!backend/n1_02b/
+!backend/n1_02b/**
+!frontend/
+!frontend/*.html
+!frontend/package*.json
+!frontend/vite.config.ts
+!frontend/tsconfig.json
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
 **/__pycache__/
