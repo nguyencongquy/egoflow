@@ -1,9 +1,12 @@
 {
-  "name": "egoflow-workspace",
+  "name": "egoflow-frontend",
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "vite",
     "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test ../tests/web.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src"
   },
