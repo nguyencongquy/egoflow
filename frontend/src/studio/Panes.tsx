@@ -1,3 +1,4 @@
+import { LidarSettings, SettingsHeading } from "./Settings";
 import {
   AimOutlined, AppstoreOutlined, BorderOutlined, CloudOutlined, FullscreenOutlined,
   ReloadOutlined, RotateLeftOutlined, RotateRightOutlined, SlidersOutlined,
@@ -48,7 +49,8 @@ export function LidarPane() {
             </button>
           </div>
         </div>
-        <div id="lidar-views" popover="auto">
+        <div id="lidar-views" popover="auto" className="studio-settings" aria-label="Góc nhìn LiDAR">
+          <SettingsHeading title="Góc nhìn LiDAR" />
           <label htmlFor="lidar-preset">Góc nhìn</label>
           <select id="lidar-preset" aria-label="Góc nhìn LiDAR 3D">
             <option value="perspective">Phối cảnh</option>
@@ -64,31 +66,7 @@ export function LidarPane() {
             <RotateRightOutlined /> Phải 15°
           </button>
         </div>
-        <div id="lidar-settings" popover="auto">
-          <strong>Hiển thị LiDAR 3D</strong>
-          <label>
-            Màu điểm{" "}
-            <select id="lidar-color">
-              <option value="rgb">RGB camera</option>
-              <option value="height">Theo độ cao</option>
-              <option value="mono">Đơn sắc</option>
-            </select>
-          </label>
-          <label>
-            Kích thước điểm{" "}
-            <input id="lidar-size" type="range" defaultValue="1.5" min="1" max="4" step="0.25" />
-          </label>
-          <label>
-            Độ sáng{" "}
-            <input id="lidar-brightness" type="range" defaultValue="1" min="0.6" max="1.6" step="0.05" />
-          </label>
-          <label>
-            <input id="lidar-dim" type="checkbox" /> Làm tối điểm ngoài hộp khi gán nhãn
-          </label>
-          <label>
-            <input id="lidar-free-orbit" type="checkbox" defaultChecked /> Xoay tự do theo chiều dọc
-          </label>
-        </div>
+        <LidarSettings />
         <div className="lidar-footer">
           <output id="lidar-rgb-status" className="lidar-status" aria-live="off"></output>
           <label className="ego-toggle" title="Mô hình minh họa · Mũi tên chỉ hướng đầu xe">

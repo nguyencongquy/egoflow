@@ -58,12 +58,7 @@ body[data-route="studio"] .toast-region .toast {pointer-events:none;overflow-wra
 /* Three.js LiDAR pane. Keep camera controls outside the pointer surface. */
 #three-wrap .three-mount > canvas {display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 #three-wrap .three-mount > canvas:active {cursor:grabbing}
-#lidar-settings {inset:95px 14px auto auto;margin:0;max-width:calc(100vw - 28px);width:280px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);box-shadow:0 8px 30px #10151c35}
-#lidar-settings:popover-open {display:grid;gap:10px}
-#lidar-settings label {display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
-#lidar-settings label:has(input[type="checkbox"]) {justify-content:flex-start}
-#lidar-settings select,#lidar-settings button {background:var(--bg);color:var(--text);border:1px solid var(--border);padding:4px 6px;border-radius:4px}
-#lidar-settings input[type="range"] {width:94px}
+#lidar-settings { inset: 95px 14px auto auto; }
 .lidar-labels {position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lidar-labels span {position:absolute;left:0;top:0;padding:1px 4px;border-radius:3px;background:#15181ddc;color:#e3e9ef;line-height:15px;font-size:10px;white-space:nowrap}
 .lidar-labels [data-selected="true"] {background:#272019;color:#ffdc95;font-weight:700;z-index:1}

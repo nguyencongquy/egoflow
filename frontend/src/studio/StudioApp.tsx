@@ -63,10 +63,12 @@ export function StudioApp() {
   }, []);
 
   function changeRole(next: string) {
+    const studio = controller.current;
+    if (editing && studio && !studio.allowNavigation()) return false;
     updatePrefs({ role: next });
     setRole(next);
-    const studio = controller.current;
-    if (editing && studio?.allowNavigation()) void studio.reloadAll();
+    if (editing && studio) void studio.reloadAll();
+    return true;
   }
 
   return (

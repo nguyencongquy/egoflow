@@ -166,34 +166,7 @@
 }
 #lidar-settings-button { anchor-name: --lidar-settings; }
 #lidar-views-button { anchor-name: --lidar-views; }
-#lidar-views {
-  margin: 0;
-  inset: 120px auto auto 10vw;
-  width: 242px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 8px 30px #10151c35;
-}
-#lidar-views:popover-open {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  font-size: 12px;
-  gap: 8px;
-}
-#lidar-views :is(button,select) {
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font: inherit;
-  min-height: 30px;
-  cursor: pointer;
-}
-#lidar-views button:hover { color: var(--control-ink); background: var(--control-bg); }
+#lidar-views { inset: 120px auto auto 10vw; }
 @supports (position-anchor: --lidar-settings) {
   #lidar-settings { position-anchor: --lidar-settings; }
   #lidar-views { position-anchor: --lidar-views; }

@@ -130,23 +130,7 @@ body[data-route="studio"] #workspace-header-actions {
   border-radius: 5px;
 }
 .frame-navigator input:focus { outline: 2px solid var(--control-ink); outline-offset: -1px; }
-#workspace-settings {
-  inset: 58px 12px auto auto;
-  width: min(300px, 94vw);
-  margin: 0;
-  gap: 10px;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 14px;
-  border-radius: 10px;
-  box-shadow: 0 6px 22px #17304120;
-}
-#workspace-settings:popover-open { display: grid; grid-template-columns: 1fr 1fr; }
-#workspace-settings > :is(strong, .operator-controls) { grid-column: 1/-1; }
-#workspace-settings .operator-controls { display: grid; grid-template-columns: 1fr 1fr; }
-#workspace-settings :is(input, select) { min-width: 0; width: 100%; }
-
+#workspace-settings { inset: 58px 12px auto auto; }
 #workspace-toolbar {
   display: flex;
   flex-direction: column;

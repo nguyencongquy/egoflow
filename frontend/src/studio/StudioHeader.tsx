@@ -1,4 +1,5 @@
-import { HomeOutlined, ArrowLeftOutlined } from "@ant-design/icons";
+import { SettingsHeading } from "./Settings";
+import { HomeOutlined, ArrowLeftOutlined, MoonOutlined, SunOutlined, QuestionCircleOutlined } from "@ant-design/icons";
 import { WorkflowActions } from "./WorkflowActions";
 import { useState } from "react";
 import { Logo } from "../Logo";
@@ -7,7 +8,7 @@ import { Navigation, HeaderActions } from "./StudioControls";
 
 interface HeaderProps {
   active: boolean;
-  onRole: (role: string) => void;
+  onRole: (role: string) => boolean;
 }
 
 export function StudioHeader({ active, onRole }: HeaderProps) {
@@ -50,55 +51,35 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
           Đã đồng bộ
         </span>
         <HeaderActions />
-        <div id="workspace-settings" popover="auto">
-          <strong>Cài đặt Studio</strong>
+        <div id="workspace-settings" className="studio-settings" popover="auto" aria-label="Cài đặt Studio">
+          <SettingsHeading title="Cài đặt Studio" />
           <div className="operator-controls">
-            <label htmlFor="input-actor" className="visually-hidden">
-              Tên người dùng
+            <label className="field-stack">Tên người dùng
+              <input defaultValue={appState.actor} id="input-actor" type="text" maxLength={40}
+                onChange={e => updatePrefs({ actor: e.currentTarget.value.trim() || "operator" })}
+                onBlur={e => { e.currentTarget.value = appState.actor; }} />
             </label>
-            <input
-              defaultValue={appState.actor}
-              onChange={(e) => updatePrefs({ actor: e.currentTarget.value.trim() || "operator" })}
-              id="input-actor"
-              type="text"
-              className="input-compact"
-              placeholder="Tên người dùng"
-              maxLength={40}
-              aria-label="Tên người dùng"
-            />
-            <label htmlFor="select-role" className="visually-hidden">
-              Vai trò
+            <label className="field-stack">Vai trò
+              <select defaultValue={appState.role} id="select-role"
+                onChange={e => { if (!onRole(e.currentTarget.value)) e.currentTarget.value = appState.role; }}>
+                <option value="labeler">Gán nhãn</option>
+                <option value="reviewer">Kiểm tra</option>
+                <option value="admin">Quản trị</option>
+              </select>
             </label>
-            <select
-              defaultValue={appState.role}
-              onChange={(e) => onRole(e.currentTarget.value)}
-              id="select-role"
-              className="select-compact"
-              aria-label="Vai trò"
-            >
-              <option value="labeler">Gán nhãn</option>
-              <option value="reviewer">Kiểm tra</option>
-              <option value="admin">Quản trị</option>
-            </select>
           </div>
-          <button
-            onClick={() => document.querySelector<HTMLDialogElement>("#dialog-shortcuts")?.showModal()}
-            id="btn-shortcuts"
-            type="button"
-            className="btn btn-sm"
-            title="Phím tắt"
-          >
-            Phím tắt
+          <button id="btn-theme-toggle" type="button" className="btn" onClick={toggleTheme}
+            role="switch" aria-checked={theme === "dark"}>
+            {theme === "dark" ? <MoonOutlined /> : <SunOutlined />} Giao diện tối
+            <span className="theme-switch" />
           </button>
-          <button
-            id="btn-theme-toggle"
-            type="button"
-            className="btn btn-sm"
-            onClick={toggleTheme}
-            aria-pressed={theme === "light"}
-            title="Đổi giao diện"
-          >
-            {theme === "light" ? "Chế độ tối" : "Chế độ sáng"}
+          <button id="btn-shortcuts" type="button" className="btn"
+            onClick={e => {
+              e.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover();
+              document.querySelector<HTMLButtonElement>('[popovertarget="workspace-settings"]')?.focus();
+              document.querySelector<HTMLDialogElement>("#dialog-shortcuts")?.showModal();
+            }}>
+            <QuestionCircleOutlined /> Phím tắt
           </button>
         </div>
       </div>

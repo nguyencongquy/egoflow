@@ -1,3 +1,4 @@
+import { SettingsHeading } from "./Settings";
 import { HistoryOutlined, LayoutOutlined, ScanOutlined, SlidersOutlined } from "@ant-design/icons";
 
 export function ViewportControls() {
@@ -21,8 +22,8 @@ export function ViewportControls() {
         <button type="button" id="section-options" className="btn btn-xs" popoverTarget="section-settings">
           <SlidersOutlined /> Mặt chiếu
         </button>
-        <div id="section-settings" className="section-settings" popover="auto">
-          <strong>Chỉnh hộp trên ba mặt chiếu</strong>
+        <div id="section-settings" className="section-settings studio-settings" popover="auto" aria-label="Mặt chiếu">
+          <SettingsHeading title="Cài đặt mặt chiếu" />
           <div className="section-options">
             <label>
               Lát cắt{" "}
@@ -55,7 +56,7 @@ export function ViewportControls() {
           <strong>Perspective · LiDAR</strong>
           <p>Kéo chuột trái để xoay, chuột phải để dịch. Alt + nhấp đúp điểm LiDAR để chọn vùng.</p>
         </div>
-        <button id="btn-reset-cam" type="button" className="btn btn-xs" title="Reset camera (R)">
+        <button id="btn-reset-cam" type="button" className="btn btn-xs" title="Về toàn cảnh (R)">
           <ScanOutlined /> Toàn cảnh
         </button>
         <button id="btn-open-audit" type="button" className="btn btn-xs">
