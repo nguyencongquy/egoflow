@@ -29,7 +29,7 @@ class TestResearchIntegration(unittest.TestCase):
             frames=[
                 {"frame_index":i,"sample_token":f"sample-{i}","timestamp_us":t,
                  "lidar_calib":identity,"lidar_ego_pose":identity,"lidar_filename":f"{i}.bin"}
-                for i,t in enumerate([1_000_000,1_510_000,1_960_000,2_280_000,3_020_000,3_440_000])
+                for i,t in enumerate([1_000_000,1_510_000,1_960_000,2_280_000,3_020_000,3_440_000,3_990_000])
             ],
         )
 
@@ -76,6 +76,32 @@ class TestResearchIntegration(unittest.TestCase):
         self.assertEqual(actual["frame_index"],4)
         self.assertAlmostEqual(actual["elapsed_s"],1.06)
 
+    def test_multi_anchor_comparison_isolates_both_sides_of_outside(self):
+        anchors = [self.anchor(i, i) for i in (0, 2, 4, 6)]
+        case = dict(id="05", scene_token="s", range=[0, 6], track_id="car-a",
+                    anchors=[0], benchmark_anchors=[0, 2, 4, 6], outside=[[3, 3]],
+                    category="vehicle.car", methods=["dynamic", "c07_ma", "c09_ma"])
+        (self.root/"anchors").mkdir()
+        (self.root/"references").mkdir()
+        (self.root/"catalog.json").write_text(json.dumps({"cases": [case]}))
+        bundle = [dict(b.to_snapshot_dict(), scene_token="s") for b in anchors]
+        (self.root/"anchors/05.json").write_text(json.dumps({"anchors": bundle}))
+        (self.root/"references/05.json").write_text("[]")
+        bench = ResearchBench(self.root)
+        for source in ("seeded", "workspace"):
+            if source == "workspace":
+                bench.cases["05"]["outside"] = []
+                self.service.apply_track_op("s", dict(
+                    actor="alice", role="labeler", base_revision=self.store.get_scene("s").revision,
+                    track_id="car-a", op="mark_absence", start_frame=3, end_frame=3, reason="outside",
+                ))
+            for method in case["methods"]:
+                with self.subTest(source=source, method=method):
+                    result = bench.compare("05", method, self.store, input_kind=source)
+                    self.assertEqual([r["frame"] for r in result["rows"] if r["prediction"]], [1, 5])
+                    self.assertEqual([d["neighbor_coupled"] for d in result["case_diagnostics"]],
+                                     [False, False])
+
     def test_workspace_comparison_does_not_use_later_forward_keyframe(self):
         first=self.anchor(0,0)
         last=self.anchor(2,2)
@@ -83,7 +109,7 @@ class TestResearchIntegration(unittest.TestCase):
         (self.root/"anchors").mkdir()
         (self.root/"references").mkdir()
         case={"id":"07","scene_token":"s","range":[2,5],"cutoff":2,"track_id":"car-a",
-              "anchors":[0,2],"category":"vehicle.car","outer_anchors":[]}
+              "anchors":[0,2],"category":"vehicle.car","outer_anchors":[],"methods":["cv"]}
         (self.root/"catalog.json").write_text(json.dumps({"cases":[case]}))
         bundle=[dict(b.to_snapshot_dict(),scene_token="s") for b in [first,last]]
         (self.root/"anchors/07.json").write_text(json.dumps({"anchors":bundle}))

@@ -182,6 +182,16 @@ class ResearchBench:
             anchors = [seeded_by_frame[i] for i in frames_for_input]
             excluded = 0
         current = sorted(anchors, key=lambda box: box.frame_index)
+        outside = list(case.get("outside", []))
+        if cutoff is None and input_kind == "workspace":
+            outside.extend(
+                (gap.start_frame, gap.end_frame)
+                for gap in store.list_absence_intervals(scene_token, track_id=case["track_id"])
+            )
+
+        def connected(a, b):
+            return not any(a.frame_index <= hi and b.frame_index >= lo for lo, hi in outside)
+
         if cutoff is not None:
             if not current or current[-1].frame_index != cutoff:
                 raise ValueError(f"Cần mốc ở F{cutoff} để khóa thời điểm.")
@@ -192,7 +202,7 @@ class ResearchBench:
                 raise ValueError(f"Cần đủ mốc F{start} và F{end}.")
             wanted = [
                 i for a, b in zip(inside, inside[1:])
-                if not any(a.frame_index <= hi and b.frame_index >= lo for lo, hi in case.get("outside", []))
+                if connected(a, b)
                 for i in range(a.frame_index + 1, b.frame_index)
             ]
         queries = {
@@ -236,9 +246,11 @@ class ResearchBench:
                 ts = [q for i,q in queries.items() if left.frame_index < i < right.frame_index]
                 if not ts:
                     continue
+                previous = inside[k-1] if k else (left_outer[-1] if left_outer else None)
+                following = inside[k+2] if k+2 < len(inside) else (right_outer[0] if right_outer else None)
                 neighbors = (
-                    inside[k-1] if k else (left_outer[-1] if left_outer else None),
-                    inside[k+2] if k+2 < len(inside) else (right_outer[0] if right_outer else None),
+                    previous if previous and connected(previous, left) else None,
+                    following if following and connected(right, following) else None,
                 )
                 sensor_root = scene.dataroot
                 refinement_anchors = [left, right]
