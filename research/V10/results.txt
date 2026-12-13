@@ -1,0 +1,51 @@
+all emitted 709 valid 706
+all 706 possible 471.0 before 275.0
+ok_new 330.0 changes 613 rescues 77 lost 22
+guard_ok 278.0 changes 8 rescues 3 lost 0
+queue_ok 285.0 changes 25 rescues 10 lost 0
+188 188 possible 107.0 before 46.0
+ok_new 55.0 changes 181 rescues 18 lost 9
+guard_ok 46.0 changes 1 rescues 0 lost 0
+queue_ok 46.0 changes 5 rescues 0 lost 0
+89 89 possible 15.0 before 0.0
+ok_new 5.0 changes 86 rescues 5 lost 0
+guard_ok 0.0 changes 0 rescues 0 lost 0
+queue_ok 0.0 changes 4 rescues 0 lost 0
+V9 protected 87 possible 83.0 before 46.0
+ok_new 46.0 changes 84 rescues 9 lost 9
+guard_ok 46.0 changes 1 rescues 0 lost 0
+queue_ok 46.0 changes 1 rescues 0 lost 0
+non-target 518 possible 364.0 before 229.0
+ok_new 275.0 changes 432 rescues 59 lost 13
+guard_ok 232.0 changes 7 rescues 3 lost 0
+queue_ok 239.0 changes 20 rescues 10 lost 0
+diag
+missing           27
+extra             14
+center            13
+heading            8
+mostly_missing     8
+mostly_other       6
+mixed              5
+gap                4
+extent             4
+Name: count, dtype: int64
+case  i    diag  score  ok_new  guard  queue
+ X10  2 heading  0.161     0.0      0      0
+ X10  5 heading  0.206     0.0      0      0
+ X10 13     gap  0.500     1.0      0      0
+ Z21 11  center  0.546     0.0      0      0
+ Z35  4 missing  0.209     0.0      0      0
+ Z35  8 missing  0.048     0.0      0      0
+ Z35 14 missing  0.202     1.0      0      0
+ Z43  4 missing  0.081     1.0      0      0
+ Z43  8  center  0.283     0.0      0      0
+ Z43  9  center  0.328     1.0      0      0
+ Z46  1     gap  0.164     0.0      0      0
+ Z46 13 missing  0.172     0.0      0      0
+ Z46 14 missing  0.160     0.0      0      0
+ Z52  5  extent  0.358     0.0      0      0
+ Z99  7 heading  0.421     1.0      0      0
+invalid guard    0
+queue    0
+dtype: int64

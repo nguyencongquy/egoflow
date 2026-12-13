@@ -1,0 +1,67 @@
+{
+  "qc_reference_assisted": {
+    "valid": 1035,
+    "tracks": 71,
+    "stages": {
+      "v7": {
+        "passed": 357,
+        "whole": 1
+      },
+      "V8_quality": {
+        "passed": 369,
+        "whole": 1
+      },
+      "V9_cluster": {
+        "passed": 398,
+        "whole": 1
+      },
+      "V10": {
+        "passed": 417,
+        "whole": 1
+      },
+      "V11": {
+        "passed": 426,
+        "whole": 1
+      }
+    }
+  },
+  "automatic_vehicle_top1": {
+    "V10": {
+      "n": 706,
+      "before": 275,
+      "after": 330,
+      "rescued": 77,
+      "broken": 22
+    },
+    "V11": {
+      "n": 706,
+      "before": 275,
+      "after": 341,
+      "rescued": 86,
+      "broken": 20
+    }
+  },
+  "automatic_moving_existing": {
+    "V8_greedy": {
+      "n": 188,
+      "before": 46,
+      "after": 44,
+      "rescued": 12,
+      "broken": 14
+    },
+    "V9_greedy": {
+      "n": 188,
+      "before": 46,
+      "after": 53,
+      "rescued": 20,
+      "broken": 13
+    }
+  },
+  "motion_fill_only": {
+    "n": 1035,
+    "before": 357,
+    "after": 364,
+    "rescued": 7,
+    "broken": 0
+  }
+}

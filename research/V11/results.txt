@@ -1,0 +1,32 @@
+plan count 59 audited changes 25
+overall 1065 706 QC 417 442 blind raw orig, top, possible 275.0 341.0 446.0 top harms 20
+proposed 59 dry harm 2 pass to pass 5
+old max end error median 0.0223 both<=.30 521
+new max end error median 0.0297 both<=.30 534
+188 188 188 QC 89 90 blind raw orig, top, possible 46.0 60.0 96.0 top harms 5
+proposed 14 dry harm 1 pass to pass 0
+old max end error median 0.051 both<=.30 120
+new max end error median 0.2046 both<=.30 103
+89 89 89 QC 2 2 blind raw orig, top, possible 0.0 2.0 10.0 top harms 0
+proposed 12 dry harm 0 pass to pass 0
+old max end error median 1.0161 both<=.30 30
+new max end error median 0.5691 both<=.30 37
+74 74 74 QC 0 0 blind raw orig, top, possible 0.0 1.0 6.0 top harms 0
+proposed 12 dry harm 0 pass to pass 0
+old max end error median 1.1479 both<=.30 20
+new max end error median 0.8838 both<=.30 27
+whole before    1
+after     1
+dtype: int64
+case  i  before  top  proposal  after  old_iou  new_iou
+ Z21 11       0  0.0     False      0    0.210    0.210
+ Z21 12       0  0.0     False      0    0.881    0.881
+ Z35  5       0  1.0     False      0    0.143    0.953
+ Z35 14       0  1.0     False      0    0.272    0.903
+ Z43  5       0  0.0      True      0    0.116    0.292
+ Z43  7       0  0.0     False      0    0.226    0.272
+ Z43  8       0  0.0     False      0    0.243    0.204
+ Z43  9       0  0.0     False      0    0.338    0.338
+ Z43 15       0  0.0      True      0    0.260    0.524
+ Z91 21       0  0.0     False      0    0.510    0.541
+protected 417
