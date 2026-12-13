@@ -1,16 +1,14 @@
+import { confirmAction } from "./dialogActions";
 import { workflow } from "./editorState";
 
 export function WorkflowActions() {
   const view = workflow.useSnapshot();
   if (!view) return null;
   const { status, reviewer, execute, askReason } = view;
-  function submit() {
-    if (
-      confirm(
-        "Đã kiểm tra các hộp và đoạn dự đoán? Gửi cảnh cho người duyệt sẽ khóa chỉnh sửa đến khi có yêu cầu sửa.",
-      )
-    )
-      execute("submit_qa");
+  async function submit() {
+    if (await confirmAction("Gửi cảnh để kiểm tra?",
+      "Hãy kiểm tra các hộp và đoạn dự đoán. Sau khi gửi, cảnh sẽ bị khóa cho đến khi có yêu cầu sửa.",
+      status === "rework" ? "Gửi lại" : "Gửi kiểm tra")) execute("submit_qa");
   }
   const primary = "btn btn-sm btn-primary";
   if (status === "todo" || status === "pre_labeled")

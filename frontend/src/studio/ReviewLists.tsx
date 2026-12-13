@@ -169,13 +169,13 @@ export function QualityLists() {
     <>
       <div className="qa-section">
         <div className="qa-section-head">
-          <strong>QA Issues</strong>
+          <strong>Lỗi đã báo</strong>
           <span id="qa-issues-count" className="muted-text tabular">
-            {view.issues.filter((i) => i.status === "open").length} open
+            {view.issues.filter((i) => i.status === "open").length} đang mở
           </span>
         </div>
         <ul id="qa-issue-list" className="qa-list">
-          {!view.issues.length && <li className="qa-item muted-text">No QA issues logged.</li>}
+          {!view.issues.length && <li className="qa-item muted-text">Chưa có báo lỗi.</li>}
           {view.issues.map((issue) => (
             <li
               key={issue.issue_id}
@@ -196,7 +196,7 @@ export function QualityLists() {
                   className="btn btn-xs"
                   onClick={() => view.update(issue.issue_id, issue.status === "open" ? "resolved" : "open")}
                 >
-                  {issue.status === "open" ? "Resolve" : "Reopen"}
+                  {issue.status === "open" ? "Đã xử lý" : "Mở lại"}
                 </button>
                 {issue.status === "open" ? (
                   <button
@@ -204,7 +204,7 @@ export function QualityLists() {
                     className="btn btn-xs"
                     onClick={() => view.update(issue.issue_id, "wontfix")}
                   >
-                    Wontfix
+                    Bỏ qua
                   </button>
                 ) : (
                   <span className="muted-text">{issue.status}</span>
@@ -216,7 +216,7 @@ export function QualityLists() {
       </div>
       <div className="qa-section">
         <div className="qa-section-head">
-          <strong>Auto-QC Checks</strong>
+          <strong>Kiểm tra tự động</strong>
           <span id="qc-warnings-count" className="muted-text tabular">
             {view.warnings.length}
           </span>
@@ -240,7 +240,7 @@ export function QualityLists() {
         </details>
         <ul id="qc-warning-list" className="qa-list">
           {!view.warnings.length && (
-            <li className="qa-item muted-text">All label-free Auto-QC checks clear.</li>
+            <li className="qa-item muted-text">Không có cảnh báo tự động.</li>
           )}
           {view.warnings.map((w, i) => (
             <li key={i} className="qa-item" onClick={() => view.jump(w.frame_index, w.track_id)}>

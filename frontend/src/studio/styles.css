@@ -951,57 +951,6 @@ dialog.modal::backdrop {
   padding-top: 6px;
 }
 
-.export-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.json-preview {
-  margin: 0;
-  padding: 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  max-height: 360px;
-  overflow: auto;
-}
-
-.audit-list {
-  max-height: 380px;
-  overflow-y: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-
-.audit-row {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--border);
-  font-size: var(--text-sm);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.audit-row:last-child {
-  border-bottom: 0;
-}
-
-.shortcuts-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm);
-}
-
-.shortcuts-table td {
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--border);
-}
-
 .toast-region {
   position: fixed;
   right: 16px;

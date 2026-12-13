@@ -4,6 +4,7 @@ import {renderCamera, renderSections} from "./projections.js";
 /* 3D Labeling Studio, Risk-Ranked Segment Review & QA/QC controller (#/scenes/<token>). */
 
 import { api } from "./api";
+import { bindDialogs, confirmAction, dialogFeedback } from "./dialogActions";
 import {
   appState,
   clearChildren,
@@ -89,6 +90,7 @@ export class StudioController {
   }
 
   _bindEvents(signal) {
+    bindDialogs(signal, () => this.stopPlay());
     document.querySelectorAll(".rail-tab[data-rail]").forEach((btn) => {
       btn.addEventListener("click", () => {
         this._switchLeftTab(btn.dataset.rail);
@@ -132,16 +134,16 @@ export class StudioController {
     });
     document.getElementById("btn-retry-frame").addEventListener("click", () => this.loadFrame(this.frameIndex));
 
-    document.getElementById("btn-discover-intermediate")?.addEventListener("click", () => {
-      if (window.confirm("Tạo gợi ý chưa phân lớp trên toàn cảnh? Cây và công trình có thể tạo nhiều hộp sai.")) {
+    document.getElementById("btn-discover-intermediate")?.addEventListener("click", async () => {
+      if (await confirmAction("Tạo gợi ý cho toàn cảnh?", "Cây và công trình có thể tạo nhiều hộp sai. Các gợi ý mới sẽ chưa được phân lớp.", "Tạo gợi ý")) {
         this._runTrackOp({ op: "discover_intermediate" });
       }
     });
-    document.getElementById("btn-accept-frame-prelabels")?.addEventListener("click", () =>
-      window.confirm("Chuyển toàn bộ gợi ý của khung này thành mốc?") && this._runTrackOp({ op: "accept_prelabels", scope: "frame", frame_index: this.frameIndex }),
+    document.getElementById("btn-accept-frame-prelabels")?.addEventListener("click", async () =>
+      await confirmAction("Duyệt gợi ý trong khung?", `Mọi gợi ý tại F${this.frameIndex} sẽ thành mốc.`, "Duyệt gợi ý") && this._runTrackOp({ op: "accept_prelabels", scope: "frame", frame_index: this.frameIndex }),
     );
-    document.getElementById("btn-accept-scene-prelabels")?.addEventListener("click", () =>
-      window.confirm("Chuyển gợi ý trên toàn cảnh thành mốc?") && this._runTrackOp({ op: "accept_prelabels", scope: "scene", keyframe_stride: 1 }),
+    document.getElementById("btn-accept-scene-prelabels")?.addEventListener("click", async () =>
+      await confirmAction("Duyệt gợi ý toàn cảnh?", "Mọi gợi ý trong tất cả khung hình sẽ thành mốc.", "Duyệt toàn cảnh") && this._runTrackOp({ op: "accept_prelabels", scope: "scene", keyframe_stride: 1 }),
     );
 
     // Scoped batch approval preview & apply
@@ -257,10 +259,11 @@ export class StudioController {
         this._runTrackOp({ op: "truncate", track_id: this.selectedTrackId, frame_index: this.frameIndex, direction: "before" });
       }
     });
-    document.getElementById("btn-op-delete-track")?.addEventListener("click", () => {
-      if (this.selectedTrackId) {
-        this._runTrackOp({ op: "delete_track", track_id: this.selectedTrackId });
-      }
+    document.getElementById("btn-op-delete-track")?.addEventListener("click", async () => {
+      const track = this.sceneData?.tracks.find(t => t.track_id === this.selectedTrackId);
+      if (track && await confirmAction("Xóa cả quỹ đạo?",
+        `Xóa tất cả hộp và mốc của ${trackName(track)} từ F${track.first_frame} đến F${track.last_frame}.`,
+        "Xóa quỹ đạo", true)) this._runTrackOp({ op: "delete_track", track_id: track.track_id });
     });
 
     document.getElementById("btn-op-split")?.addEventListener("click", () => this._openTrackModal("split"));
@@ -271,6 +274,11 @@ export class StudioController {
       if (!this.selectedTrackId) return;
       const sf = Number(document.getElementById("absence-start").value);
       const ef = Number(document.getElementById("absence-end").value);
+      if (ef < sf) {
+        dialogFeedback(document.getElementById("dialog-absence"), "Khung kết thúc phải bằng hoặc sau khung bắt đầu.", true);
+        document.getElementById("absence-end").focus();
+        return;
+      }
       const reason = document.getElementById("absence-reason").value || "occluded";
       const note = document.getElementById("absence-note").value.trim();
       document.getElementById("dialog-absence")?.close();
@@ -329,7 +337,17 @@ export class StudioController {
 
     document.getElementById("form-issue")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
-      if (!this.sceneData || !this.allowNavigation()) return;
+      const dialog = document.getElementById("dialog-issue");
+      const submit = document.getElementById("issue-submit");
+      if (submit.disabled || !this.sceneData) return;
+      const comment = document.getElementById("issue-comment");
+      if (!comment.value.trim()) {
+        dialogFeedback(dialog, "Nhập mô tả lỗi trước khi gửi.", true);
+        comment.focus();
+        return;
+      }
+      if (!this.allowNavigation()) return;
+      submit.disabled = true;
       const payload = {
         base_revision: this.sceneData.scene.revision,
         frame_index: Number(document.getElementById("issue-frame").value),
@@ -345,17 +363,27 @@ export class StudioController {
         this.pendingPin = null;
         document.getElementById("dialog-issue")?.close();
         this.setTool("select");
-        showToast("QA issue created.", "ok");
+        showToast("Đã tạo báo lỗi.", "ok");
         await this.reloadAll();
       } catch (err) {
-        this._handleApiError(err);
+        if (dialog.open && err?.code !== "revision_conflict")
+          dialogFeedback(dialog, err.message || "Không thể tạo báo lỗi. Vui lòng thử lại.", true);
+        else this._handleApiError(err);
+      } finally {
+        submit.disabled = false;
       }
     });
 
     document.getElementById("form-reason")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       if (!this._reasonAction || !this.sceneData) return;
-      const reason = document.getElementById("reason-input").value.trim();
+      const input = document.getElementById("reason-input");
+      const reason = input.value.trim();
+      if (!reason && input.required) {
+        dialogFeedback(document.getElementById("dialog-reason"), "Vui lòng nhập lý do.", true);
+        input.focus();
+        return;
+      }
       document.getElementById("dialog-reason")?.close();
       await this._executeWorkflow(this._reasonAction, reason);
     });
@@ -368,7 +396,7 @@ export class StudioController {
       btn.addEventListener("click", () => {
         this.exportFmt = btn.dataset.exportFmt;
         document.querySelectorAll("[data-export-fmt]").forEach((b) => {
-          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
         });
         this._loadExportPreview();
       });
@@ -378,9 +406,9 @@ export class StudioController {
       if (!this.lastExport) return;
       try {
         await navigator.clipboard.writeText(JSON.stringify(this.lastExport.payload, null, 2));
-        showToast("Copied export JSON.", "ok");
+        dialogFeedback(document.getElementById("dialog-export"), "Đã sao chép JSON.");
       } catch {
-        showToast("Clipboard unavailable.", "error");
+        dialogFeedback(document.getElementById("dialog-export"), "Không thể sao chép. Hãy tải tệp JSON.", true);
       }
     });
 
@@ -398,18 +426,25 @@ export class StudioController {
     });
 
     document.getElementById("btn-export-release")?.addEventListener("click", async () => {
-      if (!this.sceneData) return;
+      if (!this.sceneData || !this.lastExport) return;
+      const dialog = document.getElementById("dialog-export");
+      if (!await confirmAction("Phát hành chính thức?", `Xuất nhãn cho cảnh ${this.sceneData.scene.name} theo định dạng đang chọn.`, "Phát hành")) return;
+      const request = this.exportRequest;
+      document.getElementById("btn-export-release").disabled = true;
       try {
         const res = await api.releaseScene(this.sceneToken, {
           format: this.exportFmt,
           base_revision: this.sceneData.scene.revision,
         });
-        this.lastExport = res;
-        showToast(`Released export (${res.sha256.slice(0, 10)}).`, "ok");
         await this.reloadAll();
+        if (request !== this.exportRequest || !dialog.open) return;
+        this.lastExport = res;
         this._renderExportDialogPayload();
+        dialogFeedback(dialog, `Đã phát hành bản ${res.sha256.slice(0, 10)}.`);
       } catch (err) {
-        this._handleApiError(err);
+        if (request === this.exportRequest) this._handleApiError(err);
+      } finally {
+        document.getElementById("btn-export-release").disabled = false;
       }
     });
 
@@ -1457,7 +1492,7 @@ export class StudioController {
   allowNavigation() {
     if (this.savingBox) return false;
     if (!this.draftDirty) return true;
-    if (!window.confirm("Bỏ thay đổi thử chưa lưu?")) return false;
+    if (!window.confirm("Bỏ các chỉnh sửa chưa lưu của hộp hiện tại?")) return false;
     this.cancelDraft();
     return true;
   }
@@ -1511,7 +1546,8 @@ export class StudioController {
   async _confirmKeyframe() {
     const box = this._selectedFrameBox();
     if (!box || box.frame_index !== this.frameIndex || !this._isEditable() || this.savingBox) return;
-    if (this.supportCount === 0 && !window.confirm("Không có điểm LiDAR trong hộp. Đã đối chiếu ảnh và khung lân cận để xác nhận vị trí?")) return;
+    if (this.supportCount === 0 && !await confirmAction("Hộp không có điểm LiDAR",
+      "Hãy đối chiếu ảnh và các khung lân cận trước khi xác nhận vị trí hộp.", "Tiếp tục")) return;
     if (box.source === "preview" || this.draftDirty) {
       const payload = this._inspectorBoxPayload(box);
       if (payload) await this._commitBoxPayload({
@@ -1543,7 +1579,8 @@ export class StudioController {
             updated ? `Tính lại ${updated}. Độ dịch tâm lớn nhất ${maxShift.toFixed(2)} m.` : "",
             removed ? `Thu hồi hộp nháp ở ${removed}.` : "",
           ].filter(Boolean).join("\n");
-          if (!window.confirm(`Dùng hộp đang xem làm mốc?\n${detail || "Không có hộp khác cần cập nhật."}`)) return;
+          if (!await confirmAction(`Đặt mốc cho ${trackName(box)} tại F${this.frameIndex}?`,
+            detail || "Không có hộp khác cần cập nhật.", "Đặt mốc")) return;
         }
         await this._runTrackOp(payload);
       } catch (err) {
@@ -1711,7 +1748,11 @@ export class StudioController {
   async _deleteCurrentBox() {
     const box = this._selectedFrameBox();
     if (box?.isNew) return this.cancelDraft();
-    if (!box || box.source === "preview" || !this.sceneData || !this.allowNavigation() || !window.confirm(box.source==="keyframe" ? "Bỏ mốc ở khung này và tính lại hộp nội suy?" : "Xóa riêng hộp ở khung này?")) return;
+    if (!box || box.source === "preview" || !this.sceneData || !this.allowNavigation()) return;
+    const anchor = box.source === "keyframe";
+    if (!await confirmAction(`${anchor ? "Bỏ mốc" : "Xóa hộp"} tại F${this.frameIndex}?`,
+      anchor ? `Các hộp nội suy của ${trackName(box)} sẽ được tính lại.` : `Chỉ xóa hộp của ${trackName(box)} trong khung này.`,
+      anchor ? "Bỏ mốc" : "Xóa hộp", true)) return;
     try {
       await api.deleteBox(
         this.sceneToken,
@@ -1748,7 +1789,7 @@ export class StudioController {
       if (this.sceneToken !== sceneToken) return;
       if (opPayload.op === "discover_intermediate") {
         showToast(
-          `Discovered ${res.discovered_boxes || 0} proposal(s) in ${(res.discovered_tracks || []).length} track(s).`,
+          `Đã tìm thấy ${res.discovered_boxes || 0} gợi ý trên ${(res.discovered_tracks || []).length} quỹ đạo.`,
           "ok",
         );
       } else if (opPayload.op === "confirm_keyframe") {
@@ -1757,7 +1798,7 @@ export class StudioController {
         const frames=res.changed_frames || [];
         showToast(frames.length ? (opPayload.op==="propagate"?"Ngoại suy":"Nội suy")+" · "+frames.length+" khung" : "Không có khung mới. Kiểm tra mốc và khoảng vắng.", "ok");
       } else {
-        showToast(`Applied ${opPayload.op} (${res.changed_frames?.length || 0} frame(s)).`, "ok");
+        showToast(`Đã cập nhật ${res.changed_frames?.length || 0} khung hình.`, "ok");
       }
       await this.reloadAll();
     } catch (err) {
@@ -1863,7 +1904,7 @@ export class StudioController {
       showToast(`Track còn mốc F${conflict}. Xử lý mốc đó trước khi kết thúc.`, "error");
       return;
     }
-    if (!window.confirm(`Kết thúc ${track.track_id} tại F${this.frameIndex}? Hộp nháp phía sau sẽ bị thu hồi.`)) return;
+    if (!await confirmAction(`Kết thúc ${trackName(track)} tại F${this.frameIndex}?`, "Các hộp nháp phía sau sẽ bị thu hồi.", "Kết thúc", true)) return;
     await this._runTrackOp({
       op: "mark_absence",
       track_id: track.track_id,
@@ -1875,7 +1916,10 @@ export class StudioController {
 
   _openAbsenceModal() {
     if (!this.selectedTrackId || !this.sceneData) return;
-    document.getElementById("absence-modal-title").textContent = `Mark Absence — ${this.selectedTrackId}`;
+    document.getElementById("absence-modal-title").textContent = `Đánh dấu vắng · ${this.selectedTrackId}`;
+    for (const id of ["absence-start", "absence-end"]) {
+      document.getElementById(id).max = String(this.sceneData.scene.frame_count - 1);
+    }
     document.getElementById("absence-start").value = String(this.frameIndex);
     document.getElementById("absence-end").value = String(
       Math.min(this.sceneData.scene.frame_count - 1, this.frameIndex + 1),
@@ -1886,7 +1930,7 @@ export class StudioController {
 
   _openReidModal() {
     if (!this.selectedTrackId || !this.sceneData) return;
-    document.getElementById("reid-modal-title").textContent = `Resolve Re-ID — ${this.selectedTrackId}`;
+    document.getElementById("reid-modal-title").textContent = `Ghép lại ID · ${this.selectedTrackId}`;
     const sel = document.getElementById("reid-target-select");
     clearChildren(sel);
     const reids = (this.segmentsData?.reid_candidates || []).filter(
@@ -1907,18 +1951,20 @@ export class StudioController {
         );
       }
     }
+    if (!sel.options.length) return showToast("Cảnh này chưa có quỹ đạo khác để đối chiếu.");
     document.getElementById("dialog-reid")?.showModal();
   }
 
   _openIssueModalWithPin(x, y) {
     this.pendingPin = x !== null && y !== null ? [Number(x.toFixed(2)), Number(y.toFixed(2))] : null;
+    document.getElementById("issue-frame").max = String(this.sceneData.scene.frame_count - 1);
     document.getElementById("issue-frame").value = String(this.frameIndex);
     document.getElementById("issue-track").value = this.selectedTrackId || "";
     document.getElementById("issue-comment").value = "";
     const pinInfo = document.getElementById("issue-pin-info");
     if (this.pendingPin) {
       pinInfo.hidden = false;
-      pinInfo.textContent = `Pinned LiDAR XY: (${this.pendingPin[0]}, ${this.pendingPin[1]}) m`;
+      pinInfo.textContent = `Ghim trên LiDAR · XY (${this.pendingPin[0]}, ${this.pendingPin[1]}) m`;
     } else {
       pinInfo.hidden = true;
     }
@@ -1930,6 +1976,9 @@ export class StudioController {
     document.getElementById("reason-title").textContent = title;
     document.getElementById("reason-label").textContent = label;
     document.getElementById("reason-input").value = "";
+    document.getElementById("reason-input").required = action === "reopen" ||
+      (action === "request_rework" && !this.sceneData?.issues?.some(issue => issue.status === "open"));
+    document.getElementById("reason-submit").textContent = title;
     document.getElementById("dialog-reason")?.showModal();
   }
 
@@ -1937,7 +1986,8 @@ export class StudioController {
     if (!this.selectedTrackId || !this.sceneData) return;
     this._trackModalOp = op;
     document.getElementById("track-modal-title").textContent =
-      op === "split" ? `Split ${this.selectedTrackId} at F${this.frameIndex}` : `Merge into ${this.selectedTrackId}`;
+      op === "split" ? `Tách ${this.selectedTrackId} tại F${this.frameIndex}` : `Gộp vào ${this.selectedTrackId}`;
+    document.getElementById("track-modal-submit").textContent = op === "split" ? "Tách quỹ đạo" : "Gộp quỹ đạo";
     document.getElementById("track-modal-split-wrap").hidden = op !== "split";
     document.getElementById("track-modal-merge-wrap").hidden = op !== "merge";
     if (op === "split") {
@@ -1952,18 +2002,26 @@ export class StudioController {
           );
         }
       }
+      if (!sel.options.length) return showToast("Cảnh này chưa có quỹ đạo khác để gộp.");
     }
     document.getElementById("dialog-track-modal")?.showModal();
   }
 
   async _openAuditDialog() {
-    if (!this.sceneToken) return;
+    const scene = this.sceneToken;
+    if (!scene) return;
+    const request = this.auditRequest = Symbol();
+    const dialog = document.getElementById("dialog-audit");
+    auditRows.publish(null);
+    dialog.showModal();
+    const current = () => dialog.open && request === this.auditRequest && scene === this.sceneToken;
     try {
-      const res = await api.listEvents(this.sceneToken, 100);
-      auditRows.publish(res.events || []);
-      document.getElementById("dialog-audit")?.showModal();
+      const res = await api.listEvents(scene, 100);
+      if (current()) auditRows.publish(res.events || []);
     } catch (err) {
-      this._handleApiError(err);
+      if (!current()) return;
+      auditRows.publish([]);
+      dialogFeedback(dialog, err.message || "Không thể tải lịch sử.", true);
     }
   }
 
@@ -1974,17 +2032,35 @@ export class StudioController {
 
   async _loadExportPreview() {
     if (!this.sceneToken) return;
+    const dialog = document.getElementById("dialog-export");
+    const request = this.exportRequest = Symbol();
+    const scene = this.sceneToken;
+    const current = () => dialog.open && request === this.exportRequest && scene === this.sceneToken;
+    this.lastExport = null;
+    dialogFeedback(dialog);
+    document.getElementById("btn-export-copy").disabled = true;
+    document.getElementById("btn-export-download").disabled = true;
+    document.getElementById("btn-export-release").hidden = true;
+    document.getElementById("export-sha-label").textContent = "";
+    const preview = document.getElementById("export-json-code");
+    preview.textContent = "Đang tải bản xem trước…";
     try {
-      this.lastExport = await api.exportScene(this.sceneToken, this.exportFmt);
+      const data = await api.exportScene(scene, this.exportFmt);
+      if (!current()) return;
+      this.lastExport = data;
       this._renderExportDialogPayload();
     } catch (err) {
-      this._handleApiError(err);
+      if (!current()) return;
+      preview.textContent = "Chọn lại định dạng để thử lại.";
+      dialogFeedback(dialog, err.message || "Không thể tải bản xuất.", true);
     }
   }
 
   _renderExportDialogPayload() {
     if (!this.lastExport || !this.sceneData) return;
-    document.getElementById("export-sha-label").textContent = `sha256: ${this.lastExport.sha256.slice(0, 16)}`;
+    document.getElementById("btn-export-copy").disabled = false;
+    document.getElementById("btn-export-download").disabled = false;
+    document.getElementById("export-sha-label").textContent = `SHA-256 ${this.lastExport.sha256.slice(0, 16)}`;
     document.getElementById("export-json-code").textContent = JSON.stringify(
       this.lastExport.payload,
       null,
@@ -2020,6 +2096,8 @@ export class StudioController {
     if (err?.code === "revision_conflict") {
       document.getElementById("conflict-banner").hidden = false;
     }
-    showToast(err?.message || "Operation failed.", "error");
+    const dialog = document.querySelector(".studio-dialog[open]");
+    if (dialog) dialogFeedback(dialog, err?.message || "Thao tác thất bại.", true);
+    else showToast(err?.message || "Thao tác thất bại.", "error");
   }
 }
