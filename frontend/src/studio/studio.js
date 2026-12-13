@@ -1132,6 +1132,14 @@ export class StudioController {
       jump: (id, frame) => {
         if (!this.allowNavigation()) return;
         this.stopPlay();
+        if (id && this.classFilter !== "all") {
+          const track = this.sceneData.tracks.find(t => t.track_id === id);
+          if (track && (track.nuscenes_category || track.class_name) !== this.classFilter) {
+            this.classFilter = "all";
+            document.getElementById("class-filter-select").value = "all";
+            showToast("Đã bỏ bộ lọc lớp để hiện " + trackName(track) + ".", "info");
+          }
+        }
         this.selectedTrackId = id || null;
         this.loadFrame(frame);
       },

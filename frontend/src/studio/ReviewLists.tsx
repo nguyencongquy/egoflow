@@ -37,7 +37,7 @@ function BatchForm({ view }: { view: SegmentView }) {
         <label className="field-stack">
           Rủi ro tối đa
           <input
-            id="batch-filter-max-risk" type="number" min="0" max="1" step="any" value={risk}
+            id="batch-filter-max-risk" type="number" min="0" max="1" step="0.01" value={risk}
             disabled={pending} aria-invalid={!valid}
             onChange={(e) => { setRisk(e.target.value); setPreview(null); }}
           />
@@ -136,7 +136,7 @@ export function SegmentLists() {
 function SegmentQueue({ view }: { view: SegmentView }) {
   const [filter, setFilter] = useState("all");
   const [batch, setBatch] = useState(false);
-  const selected = trackRows.useSnapshot()?.selected;
+  const selected = trackRows.useValue(rows => rows?.selected);
   const list = view.list.filter(seg => filter === "all" ||
     (filter === "pending" ? seg.needs_review : (seg.risk_score ?? 0) >= 0.6));
   return (
@@ -144,9 +144,9 @@ function SegmentQueue({ view }: { view: SegmentView }) {
       <div className="review-toolbar">
         {batch ? <strong>Duyệt theo nhóm</strong> : (
           <select aria-label="Lọc đoạn" value={filter} onChange={e => setFilter(e.target.value)}>
-          <option value="all">Tất cả đoạn ({view.list.length})</option>
-          <option value="pending">Cần duyệt ({view.unreviewed})</option>
-          <option value="high">Rủi ro cao (≥ 0,6)</option>
+            <option value="all">Tất cả đoạn ({view.list.length})</option>
+            <option value="pending">Cần duyệt ({view.unreviewed})</option>
+            <option value="high">Rủi ro cao (≥ 0,6)</option>
           </select>
         )}
         <button type="button" className="btn" aria-expanded={batch} onClick={() => setBatch(!batch)}>

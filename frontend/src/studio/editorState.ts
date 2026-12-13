@@ -13,6 +13,9 @@ function createPanel<T>() {
   };
   return {
     useSnapshot: () => useSyncExternalStore(subscribe, getSnapshot),
+    // Keep the longer review lists stable while the frame changes on the same track.
+    useValue: <V,>(select: (snapshot: T | null) => V) =>
+      useSyncExternalStore(subscribe, () => select(current)),
     useAvailable: () => useSyncExternalStore(subscribe, () => current !== null),
     publish(value: T | null) {
       current = value;

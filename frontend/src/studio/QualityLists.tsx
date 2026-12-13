@@ -40,7 +40,7 @@ export function QualityLists() {
 }
 
 function QualityQueue({ view }: { view: QualityView }) {
-  const selected = trackRows.useSnapshot()?.selected;
+  const selected = trackRows.useValue(rows => rows?.selected);
   const [checking, setChecking] = useState(false);
   const [choice, setFilter] = useState("all");
   const filter = choice === "groups" && !view.groups.length ? "all" : choice;
@@ -118,7 +118,7 @@ function QualityQueue({ view }: { view: QualityView }) {
         {filter !== "issues" && (
           <>
             <div className="review-label">
-              <strong>{grouped ? "Theo đoạn" : "Tự động"} <span id="qc-warnings-count">{grouped ? view.groups.length : warnings.length}</span></strong>
+              <strong>{grouped ? "Theo đoạn" : "Tự động"} · <span id="qc-warnings-count">{grouped ? view.groups.length : warnings.length}</span></strong>
               <button id="btn-run-qc-points" type="button" className="btn" disabled={checking} onClick={checkPoints}>
                 <RadarChartOutlined /> {checking ? "Đang kiểm tra…" : "Kiểm tra LiDAR"}
               </button>
@@ -129,7 +129,10 @@ function QualityQueue({ view }: { view: QualityView }) {
                   <li key={i} data-current={!!unit.track_id && selected === unit.track_id}>
                     {jump(unit.track_id, unit.representative_frame_index)}
                     <div className="review-meta">
-                      <span>F{unit.start_frame_index}–F{unit.end_frame_index} · {unit.warning_count} cảnh báo</span>
+                      <span>
+                        F{unit.start_frame_index}{unit.end_frame_index !== unit.start_frame_index && "–F" + unit.end_frame_index}
+                        {" · "}{unit.warning_count} cảnh báo
+                      </span>
                       <Severity level={unit.severity} />
                     </div>
                     <span>{unit.codes.map(code => titles[code] || code).join(", ")}</span>
