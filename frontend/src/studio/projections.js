@@ -357,12 +357,15 @@ export function renderSections(studio, box) {
         c.redraw?.();
       };
       c.addEventListener("orbit-toggle", () => c.setOrbit(!c.orbit));
-      c.ondblclick = e => {
-        if (e.button !== 0) return;
-        c.zoomLevel = 1; c.pan = [0,0]; c.setOrbit(false);
+      const resetView = () => {
+        c.zoomLevel = 1;
+        c.pan = [0,0];
+        c.setOrbit(false);
         studio.sectionView = null;
         renderSections(studio,studio._selectedFrameBox());
       };
+      c.addEventListener("reset-view", resetView);
+      c.ondblclick = e => { if (e.button === 0) resetView(); };
       c.setAttribute("aria-description", "Kéo trong hộp để di chuyển. Kéo cạnh hoặc góc để chỉnh kích thước. Giữ Alt trước khi kéo để chỉnh chậm. Nhấp đúp để đặt lại góc nhìn.");
     }
     if (c.viewKey !== key || c.horizontal !== horizontal) {
@@ -426,7 +429,7 @@ export function renderSections(studio, box) {
         }
         const angle = wrap(yaw+theta);
         drawSectionLabel(ctx, {
-          width, height, u, v, dims, offset, delta, angle, horizontal, focus,
+          width, height, u, v, dims, offset, delta, angle, horizontal, focus, corners, handle,
           orbit: c.orbit, editable: studio._isEditable(),
         });
         if (document.getElementById("section-axes")?.checked) {

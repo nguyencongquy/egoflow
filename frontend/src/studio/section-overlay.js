@@ -79,30 +79,39 @@ export function drawHandles(ctx, { corners, center, depth, u, v, horizontal, dim
 
 export function drawSectionLabel(
   ctx,
-  { width, height, u, v, dims, delta, offset, angle, horizontal, focus, orbit, editable },
+  { width, height, u, v, dims, delta, offset, angle, horizontal, focus, corners, handle, orbit, editable },
 ) {
-  if (height < 135) return;
+  if (height < 135 && !focus?.dragging) return;
   ctx.save();
   ctx.translate(-width / 2, -height / 2);
-  ctx.font = "600 11px system-ui";
+  ctx.font = '500 11px "Be Vietnam Pro", system-ui';
   ctx.textBaseline = "middle";
+  // Keep the active grips visible when the image is panned or zoomed.
+  const grips = handle ? [...corners, handle] : corners;
   function label(text, y, active = false) {
     const w = Math.ceil(ctx.measureText(text).width) + 14;
-    if (w > width - 16) return;
+    if (w > width - 12) return;
+    const x = [6, width - w - 6].find(left => !grips.some(p =>
+      Math.abs(height / 2 - p.y - y - 10) < 19 &&
+      p.x + width / 2 > left - 8 && p.x + width / 2 < left + w + 8));
+    if (x === undefined) return;
     ctx.fillStyle = active ? accent : "#06111edb";
     ctx.beginPath();
-    ctx.roundRect(6, y, w, 20, 5);
+    ctx.roundRect(x, y, w, 20, 5);
     ctx.fill();
     ctx.fillStyle = active ? ink : white;
-    ctx.fillText(text, 13, y + 10);
+    ctx.fillText(text, x + 7, y + 10);
   }
   const precise = focus?.precision === 0.2 ? " · ⅕" : "";
   const shift = (axis, sign) => ((delta[axis] - offset[axis]) * sign).toFixed(2);
   let hint = orbit ? "Xoay 360°" : "Chỉ xem";
   if (focus?.kind === "move")
     hint = focus.dragging ? `Dịch  ${shift(u, horizontal)} / ${shift(v, 1)} m` : "Di chuyển hộp";
-  if (focus?.kind === "resize")
-    hint = "Chỉnh " + [focus.sx && names[u], focus.sy && names[v]].filter(Boolean).join(" + ");
+  if (focus?.kind === "resize") {
+    const dimensions = [focus.sx && dims[u].toFixed(2), focus.sy && dims[v].toFixed(2)];
+    hint = focus.dragging ? dimensions.filter(Boolean).join(" × ") + " m"
+      : "Chỉnh " + [focus.sx && names[u], focus.sy && names[v]].filter(Boolean).join(" + ");
+  }
   if (focus?.kind === "turn") hint = `Xoay ${angle.toFixed(1)}°`;
   if (focus?.kind === "pan") hint = "Dịch góc nhìn";
   if (focus || orbit || !editable) label(hint + precise, 5, Boolean(focus && focus.kind !== "pan"));
@@ -111,6 +120,7 @@ export function drawSectionLabel(
     names[u].slice(1) +
     ` ${dims[u].toFixed(2)} × ${names[v]} ${dims[v].toFixed(2)} m`;
   const yawText = v === 1 ? ` · ${angle.toFixed(1)}°` : "";
-  label(width > ctx.measureText(size + yawText).width + 36 ? size + yawText : size, height - 25);
+  if (height >= 135 && !(focus?.dragging && focus.kind === "resize"))
+    label(width > ctx.measureText(size + yawText).width + 36 ? size + yawText : size, height - 25);
   ctx.restore();
 }
