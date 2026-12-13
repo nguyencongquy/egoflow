@@ -73,34 +73,48 @@ function overlay(ctx, model, points, box, selected, supportBox=null) {
 const channels = ["FRONT_LEFT","FRONT","FRONT_RIGHT","BACK_LEFT","BACK","BACK_RIGHT"];
 const labels = ["Trước trái","Trước","Trước phải","Sau trái","Sau","Sau phải"];
 
+// Store the offset as a fraction of the image so resizing the pane keeps the same crop.
 function enablePan(canvas) {
   let zoom = 1, x = 0, y = 0;
   const apply = () => {
-    const dx = (zoom-1)*canvas.clientWidth/2;
-    const dy = (zoom-1)*canvas.clientHeight/2;
-    x = Math.max(-dx,Math.min(dx,x));
-    y = Math.max(-dy,Math.min(dy,y));
-    canvas.style.transform = 'translate('+x+'px,'+y+'px) scale('+zoom+')';
+    const limit = (zoom - 1) / 2;
+    x = Math.max(-limit, Math.min(limit, x));
+    y = Math.max(-limit, Math.min(limit, y));
+    canvas.style.transform = `translate(${100 * x}%, ${100 * y}%) scale(${zoom})`;
+    canvas.style.cursor = zoom > 1 ? "grab" : "crosshair";
   };
-  canvas.zoomBy = factor => {
-    zoom = Math.min(6,Math.max(1,zoom*factor));
+  canvas.zoomBy = (factor, px = 0, py = 0) => {
+    const next = Math.min(6, Math.max(1, zoom * factor));
+    x = px + (x - px) * next / zoom;
+    y = py + (y - py) * next / zoom;
+    zoom = next;
     apply();
   };
+  canvas.addEventListener("reset-view", () => canvas.zoomBy(1 / zoom));
   canvas.onwheel = event => {
     event.preventDefault();
-    canvas.zoomBy(Math.exp(-event.deltaY/500));
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? rect.height : 1);
+    canvas.zoomBy(Math.exp(-pixels / 500),
+      (event.clientX - rect.left) / rect.width - 0.5,
+      (event.clientY - rect.top) / rect.height - 0.5);
   };
-  canvas.onpointerdown = e => {
+  canvas.onpointerdown = event => {
+    if (event.button !== 0 || !event.isPrimary) return;
+    const startX = x, startY = y;
     canvas.moved = false;
-    canvas.setPointerCapture(e.pointerId);
+    canvas.setPointerCapture(event.pointerId);
     canvas.onpointermove = move => {
-      if (Math.hypot(move.clientX-e.clientX,move.clientY-e.clientY)>3) canvas.moved = true;
-      x += move.movementX;
-      y += move.movementY;
+      const dx = move.clientX - event.clientX, dy = move.clientY - event.clientY;
+      if (!canvas.moved && Math.hypot(dx, dy) <= 3) return;
+      canvas.moved = true;
+      x = startX + dx / canvas.clientWidth;
+      y = startY + dy / canvas.clientHeight;
       apply();
     };
     canvas.onlostpointercapture = () => { canvas.onpointermove = null; };
   };
+  apply();
 }
 
 export function renderCamera(studio, box) {
@@ -118,6 +132,7 @@ export function renderCamera(studio, box) {
     choice.value = layout.value === "classic" ? "" : "auto";
     choice.onchange = () => {
       studio.largeCamera = null;
+      choice.blur();
       renderCamera(studio,studio._selectedFrameBox());
     };
     layout.addEventListener("change", () => {
@@ -162,7 +177,7 @@ export function renderCamera(studio, box) {
   const key = `${studio.sceneToken}/${frame.frame_index}/${single || ""}`;
   strip.classList.toggle("zoom", Boolean(studio.largeCamera));
   document.getElementById("zoom-out").hidden = !studio.largeCamera;
-  status.textContent = single ? "Cuộn để thu phóng · Kéo ảnh để di chuyển" : "Chọn ảnh để phóng to";
+  status.textContent = single ? "Cuộn để thu phóng · Kéo để dịch ảnh" : "Chọn camera để phóng to";
 
   if (grid.dataset.frameKey !== key || !grid.childElementCount) {
     grid.dataset.frameKey = key;
@@ -178,19 +193,32 @@ export function renderCamera(studio, box) {
       tile.append(canvas, caption);
       grid.append(tile);
       caption.textContent = labels[index];
+      const unavailable = reason => {
+        tile.dataset.unavailable = reason;
+        tile.title = labels[index] + " · " + reason;
+        tile.removeAttribute("role");
+        tile.removeAttribute("tabindex");
+        tile.removeAttribute("aria-label");
+        tile.onclick = tile.onkeydown = null;
+        caption.textContent = labels[index];
+        canvas.hidden = true;
+      };
       if (!frame.camera_channels.includes(ch)) {
-        caption.textContent += " · Thiếu ảnh";
+        unavailable("Thiếu ảnh");
         continue;
       }
       tile.cameraModel = cameraModel(frame, ch);
       const timestamp = frame.camera_models?.[ch]?.timestamp_us;
       if (!tile.cameraModel) caption.textContent += " · Thiếu hiệu chuẩn";
       if (timestamp) caption.textContent += " · Δ " + Math.round((timestamp-frame.timestamp_us)/1000)+" ms";
+      tile.title = caption.textContent;
+      if (!single) caption.textContent = labels[index];
       const image = new Image();
       tile.cameraImage = image;
-      image.onerror = () => { caption.textContent += " · Lỗi tải ảnh"; };
+      image.onerror = () => unavailable("Lỗi tải ảnh");
       image.onload = () => {
         if (!tile.isConnected || !studio.frameData) return;
+        tile.style.setProperty("--image-ratio", String(image.naturalWidth / image.naturalHeight));
         canvas.width = image.width;
         canvas.height = image.height;
         renderCamera(studio, studio._selectedFrameBox());
