@@ -34,7 +34,19 @@ async page => {
         const issues = await page.evaluate(() => {
           const issues = [];
           const rect = s => document.querySelector(s).getBoundingClientRect();
-          if (rect("#three-mount").top < rect(".lidar-controls").bottom - 1) issues.push("toolbar overlap");
+          const wrap = rect("#three-wrap");
+          const canvas = rect("#three-mount canvas");
+          const toolbar = rect(".lidar-controls");
+          if (Math.abs(canvas.height - wrap.height) > 1 || toolbar.top < canvas.top || toolbar.bottom > canvas.bottom)
+            issues.push("LiDAR overlay");
+          const modes = rect(".lidar-tools");
+          const gap = document.elementFromPoint(modes.right + 2, modes.top + modes.height / 2);
+          if (!gap?.matches("#three-mount canvas")) issues.push("toolbar gap blocks canvas");
+          const cameras = [...document.querySelectorAll("#rgb-grid [data-camera]")];
+          if (cameras.length !== 6 || cameras.some(tile => !tile.clientHeight || !tile.clientWidth))
+            issues.push("camera grid");
+          if (cameras[0]?.offsetTop !== cameras[2]?.offsetTop || cameras[3]?.offsetTop <= cameras[0]?.offsetTop)
+            issues.push("camera rows");
           for (const el of document.querySelectorAll(".pane-header, .lidar-controls")) {
             if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
               issues.push(el.className);
@@ -75,10 +87,11 @@ async page => {
   // Simulate camera tiles only in this browser. The sample itself has no RGB frames.
   const framePath = "**/api/scenes/sample-scene-0003/frames/0?*";
   const cameraPath = "**/api/scenes/sample-scene-0003/frames/0/camera/*";
+  const cameras = ["CAM_FRONT_LEFT","CAM_FRONT","CAM_FRONT_RIGHT","CAM_BACK_LEFT","CAM_BACK"];
   const sample = async route => {
     const response = await route.fetch();
     const data = await response.json();
-    data.frame.camera_channels = ["CAM_FRONT_LEFT","CAM_FRONT","CAM_FRONT_RIGHT","CAM_BACK_LEFT","CAM_BACK"];
+    data.frame.camera_channels = cameras;
     await route.fulfill({ response, json: data });
   };
   const image = route => route.fulfill({
@@ -127,8 +140,15 @@ async page => {
     check(await choice.inputValue() === "measurements", "Changing layout preserves user choice");
     await click("#workspace-toolbar button:has-text('Đặt lại')");
     check(await choice.inputValue() === "" && await tiles.count() === 6, "Reset restores all cameras");
+    cameras.push("CAM_BACK_RIGHT");
+    await page.reload();
+    await page.waitForFunction(() => document.querySelectorAll('#rgb-grid canvas[width="800"]').length === 6,
+      null, { timeout: 6000 });
+    const channels = await tiles.evaluateAll(nodes => nodes.map(tile => tile.dataset.camera));
+    check(channels.join() === cameras.join(), "Camera order");
+    check(await grid.locator("[role=button]").count() === 6, "All six feeds are interactive");
     check(!errors.length, JSON.stringify(errors));
-    return { layouts, camera: "zoom, pan, reset, overlays, grid and missing image", errors };
+    return { layouts, camera: "zoom, pan, reset, overlays and 0/5/6 channels", errors };
   } finally {
     await page.unroute(framePath, sample);
     await page.unroute(cameraPath, image);
