@@ -309,7 +309,7 @@ body[data-theme="dark"] .workspace-sidebar {
 }
 @media (max-height: 760px) {
   .workspace-sidebar .studio-right { padding-block: 6px; }
-  .workspace-sidebar .studio-left { --list-default: min(37%, 217px); }
+  .workspace-sidebar .studio-left { --list-default: min(39%, 231px); }
   .track-search-bar { padding-block: 6px 3px; }
   .workspace-sidebar .rail-tab { min-height: 33px; }
   #track-list .track-item { min-height: 32px; }
