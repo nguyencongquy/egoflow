@@ -6,15 +6,24 @@ Studio hỗ trợ gán nhãn theo Track ID, bù chuyển động xe thu dữ li�
 
 ## Chạy Studio
 
-Cần Python 3.10 trở lên. Bản dựng giao diện đã có sẵn. Không cần Node để chạy demo mẫu.
+[Kịch bản trình bày, hướng dẫn thao tác và kiểm thử ba cảnh mẫu](docs/DEMO_VI.md)
+
+Dùng Python 3.10 trở lên, uv và Node.js 22.13 trở lên. Từ gốc dự án, cài thư viện và dựng hai trang bằng Vite. Nếu đã có môi trường Python riêng, có thể dùng `python -m pip install -e ./backend` thay `uv sync --project backend` và bỏ tiền tố `uv run --project backend` ở các lệnh bên dưới.
 
 ```bash
-git clone https://github.com/trahoangdev/n1-02b-egoflow.git
-cd n1-02b-egoflow
-python3 -B -m n1_02b serve --sample
+uv sync --project backend
+npm --prefix frontend ci
+npm --prefix frontend run build
+uv run --project backend python -B -m n1_02b serve --sample
 ```
 
+Khi chạy lại, chỉ cần lệnh cuối. Sau khi sửa giao diện, dựng lại hoặc dùng Vite dev theo hướng dẫn bên dưới. Có thể dùng `docker compose up --build` để Docker tự dựng và chạy cả hai phần.
+
 Mở [Studio trên máy](http://127.0.0.1:8080/). Chọn cảnh, nhấn **N** để vẽ rồi **K** để lưu mốc đầu. Chuyển khung, kiểm tra cùng vật thể và chỉnh hộp trước khi lưu mốc tiếp theo. Kiểm tra lại đoạn vừa nội suy. SQLite mặc định nằm ở `data/studio.sqlite3`. Đổi cổng bằng `--port` và kho dữ liệu bằng `--db`.
+
+## Chạy riêng backend và frontend
+
+Từ gốc dự án, dùng `uv run --project backend python -B -m n1_02b serve --api-only --sample --db artifacts/frontend-test.sqlite3` để mở API ở cổng 8080 với SQLite thử nghiệm. Ở cửa sổ khác, vào `frontend/` và chạy `npm ci` rồi `npm run dev`. Vite chuyển tiếp `/api` đến Python. Xem [cách chạy backend](backend/README.md) và [hướng dẫn giao diện](frontend/README.md).
 
 ## Dựng 8 cảnh nghiên cứu và 2 cảnh trống
 
@@ -22,32 +31,49 @@ Tải [nuScenes mini](https://www.nuscenes.org/download) theo điều khoản c�
 
 ```bash
 mkdir -p artifacts/demo/demo_database
-python3 -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo
-N1_RESEARCH_DATA="$PWD/artifacts/demo/scenarios" python3 -B -m n1_02b serve --db artifacts/demo/demo_database/verified.sqlite3 --port 8080
+uv run --project backend python -B -m scripts.prepare_research_demo --data data/nuscenes-mini --demo artifacts/demo
+N1_RESEARCH_DATA="$PWD/artifacts/demo/scenarios" uv run --project backend python -B -m n1_02b serve --db artifacts/demo/demo_database/verified.sqlite3 --port 8080
 ```
 
 Các cảnh nghiên cứu có mốc tham chiếu cài sẵn để đối chiếu. Dùng cảnh trống khi cần đo thao tác người thật. Không di chuyển thư mục cảm biến sau khi dựng vì đường dẫn được lưu trong SQLite. Git không mang theo trạng thái chỉnh sửa của một máy.
 
 ## Bản đồ dự án
 
+[Cấu trúc mã nguồn và cách bảo trì](docs/STRUCTURE_VI.md) · [Luồng xử lý và API](docs/PIPELINE.md)
+
 | Đường dẫn | Vai trò |
 |---|---|
-| [n1_02b](n1_02b) | Python CLI, server, SQLite, xử lý hình học, QC và xuất nhãn |
-| [n1_02b/web](n1_02b/web) | Giao diện Studio đang phục vụ, thư viện và tài nguyên |
-| [frontend/src](frontend/src) | Mã nguồn React và TypeScript của workspace |
-| [tests](tests) · [scripts](scripts) | Kiểm thử, tạo demo và benchmark |
+| [backend](backend/README.md) | Python CLI, server, SQLite, xử lý hình học, QC và xuất nhãn |
+| [backend/n1_02b/studio](backend/n1_02b/studio) | Chuyển đổi hộp, lập kế hoạch dự đoán, thống kê, lỗi và xử lý dự phòng |
+| [frontend](frontend/README.md) | Trang chủ và Studio dùng chung React, TSX và Vite. Mã ở `src/`, tài nguyên tĩnh ở `public/` |
+| [tests](tests) | Kiểm thử chia theo Studio, chuyển động, nhập liệu, đánh giá và giao diện |
+| [scripts](scripts) | Lệnh kiểm tra dự án, dựng demo và chạy benchmark |
+| [data/sample-nuscenes](data/sample-nuscenes) | Ba cảnh mô phỏng đi kèm repo |
 | [colab](colab) | Thí nghiệm pre-label ngoại tuyến |
 | [research](research) | Các phiên bản thử nghiệm và bảng kết quả tách khỏi runtime |
 | [docs](docs) | Kiến trúc, giới hạn, tài liệu kỹ thuật |
 
 ## Kiểm tra và phát triển
 
+Từ gốc dự án, dùng Python 3.10+ và Node.js 22.13+ để chạy kiểm thử. Trên Windows có thể chạy trực tiếp bằng PowerShell.
+
+```powershell
+npm --prefix frontend run build
+python -B -m scripts.verify
+```
+
+Lệnh này chạy unittest, kiểm thử JavaScript, kiểm tra số liệu kiểm toán và khởi động Studio trên cổng tạm với SQLite riêng. Hai bài tích hợp cần dữ liệu nuScenes thật, trong đó một bài còn cần đầu ra detector.
+
+Nếu có Make, dùng các lệnh sau.
+
 ```bash
 make verify
 make frontend-check
 ```
 
-Lệnh đầu chạy unittest, Node test, kiểm dữ liệu kiểm toán và mở Studio trên cổng tạm. Một số test cần nuScenes và kết quả detector cục bộ. Lệnh thứ hai cần npm, cài theo lockfile, kiểm kiểu, lint và dựng lại `n1_02b/web/workspace/`. Có thể dùng `docker compose up --build` cho demo mẫu. Chỉ dùng trên máy cục bộ hoặc môi trường đã kiểm soát truy cập.
+`make verify` gọi cùng bộ kiểm tra trên. `make frontend-check` cài theo lockfile, kiểm kiểu, lint, chạy kiểm thử JavaScript và dựng hai trang bằng Vite.
+
+Xem [hướng dẫn phát triển giao diện](frontend/README.md) để chạy Vite, kiểm tra thay đổi và dựng bản phát hành. Có thể dùng `docker compose up --build` cho demo mẫu. Chỉ dùng trên máy cục bộ hoặc môi trường đã kiểm soát truy cập.
 
 ## Phạm vi
 

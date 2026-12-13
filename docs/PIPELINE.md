@@ -131,10 +131,12 @@ Cũng hỗ trợ `{"annotations": [...]}` hoặc mảng `[...]` kèm `frame: "li
 | Key | Action |
 |---|---|
 | `A` / `D` or `Left` / `Right` | Previous / Next frame |
-| `Q` / `E` | Jump to previous / next keyframe on selected track |
+| `[` / `]` | Jump to previous / next keyframe on selected track |
+| `K` | Open a draft from an existing anchor or confirm the current box |
+| `Q` / `O` | Toggle occlusion / mark outside or reappear |
 | `Space` | Play / Pause timeline |
 | `V` / `N` / `I` | Select / Draw Box / Pin QA Issue tool |
 | `W` / `S` | Propagate selected track forward / backward |
-| `R` / `F` | Reset view / Focus selected box |
+| `R` | Reset camera views |
 | `Ctrl/Cmd + Z` | Undo last mutation |
 | `Delete` / `Backspace` | Delete box at current frame |
