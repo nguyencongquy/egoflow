@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { CheckOutlined, SearchOutlined } from "@ant-design/icons";
-import { SegmentLists, QualityLists } from "./ReviewLists";
+import { SegmentLists } from "./ReviewLists";
+import { QualityLists } from "./QualityLists";
 import { classChoices, trackRows } from "./editorState";
 import { getClassColor, trackName } from "./state.js";
 
@@ -210,14 +211,6 @@ function Segments() {
 function QualityChecks() {
   return (
     <section id="panel-qa" role="tabpanel" aria-labelledby="tab-qa" className="rail-panel" hidden>
-      <div className="panel-controls qa-toolbar">
-        <button id="btn-run-qc-points" type="button" className="btn btn-xs">
-          Kiểm tra điểm LiDAR
-        </button>
-        <button id="btn-new-issue" type="button" className="btn btn-xs btn-primary">
-          + Báo lỗi
-        </button>
-      </div>
       <QualityLists />
     </section>
   );

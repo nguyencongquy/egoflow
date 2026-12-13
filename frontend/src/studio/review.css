@@ -1,5 +1,5 @@
 /* Stable controls above one scrolling region, even after resizing the list. */
-#panel-segments { overflow: hidden; }
+#panel-segments, #panel-qa { overflow: hidden; }
 .review-toolbar {
   display: flex;
   align-items: center;
@@ -121,3 +121,29 @@ body[data-theme="dark"] .review-error { color: #ff96a9; }
   .workspace-tracks .rail-panel .btn { font-size: 11px; padding-inline: 6px; }
   .review-jump strong { font-size: 12px; }
 }
+
+.review-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg);
+  padding: 5px 10px;
+  min-height: 35px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.review-label strong { color: var(--text); }
+#qc-warnings-count { color: var(--rail-accent); }
+.review-label .btn { background: var(--surface); }
+#panel-qa .review-actions b, #panel-qa .review-meta b {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+}
+#panel-qa .review-actions b:not([class*="review-"]) { color: var(--text-muted); }
+#panel-qa .review-details summary { color: var(--text); font-size: 12px; }
+#panel-qa .review-details summary::marker { color: var(--rail-accent); }
+#panel-qa .review-details summary:hover { color: var(--rail-accent); }
+.issue-comment { white-space: pre-wrap; margin: 2px 0 4px; }

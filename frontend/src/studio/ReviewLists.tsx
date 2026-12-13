@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRightOutlined, CheckOutlined, GroupOutlined } from "@ant-design/icons";
-import { segments, quality, trackRows, type BatchPreview } from "./editorState";
+import { segments, trackRows, type BatchPreview } from "./editorState";
 import { formatElapsed } from "./state.js";
 import { StatusBadges } from "./StatusBadges";
 
@@ -202,104 +202,6 @@ function SegmentQueue({ view }: { view: SegmentView }) {
             </ul>
           </>
         )}
-      </div>
-    </>
-  );
-}
-
-export function QualityLists() {
-  const view = quality.useSnapshot();
-  if (!view) return null;
-  return (
-    <>
-      <div className="qa-section">
-        <div className="qa-section-head">
-          <strong>Lỗi đã báo</strong>
-          <span id="qa-issues-count" className="muted-text tabular">
-            {view.issues.filter((i) => i.status === "open").length} đang mở
-          </span>
-        </div>
-        <ul id="qa-issue-list" className="qa-list">
-          {!view.issues.length && <li className="qa-item muted-text">Chưa có báo lỗi.</li>}
-          {view.issues.map((issue) => (
-            <li
-              key={issue.issue_id}
-              className="qa-item"
-              onClick={() => view.jump(issue.frame_index, issue.track_id)}
-            >
-              <div className="qa-item-head">
-                <span className={`sev-${issue.severity}`}>
-                  {issue.severity} · {issue.issue_type}
-                </span>
-                <span className="tabular">F{issue.frame_index}</span>
-              </div>
-              <span>{issue.comment}</span>
-              {issue.track_id && <span className="muted-text tabular">Track: {issue.track_id}</span>}
-              <div className="prop-row" onClick={(e) => e.stopPropagation()}>
-                <button
-                  type="button"
-                  className="btn btn-xs"
-                  onClick={() => view.update(issue.issue_id, issue.status === "open" ? "resolved" : "open")}
-                >
-                  {issue.status === "open" ? "Đã xử lý" : "Mở lại"}
-                </button>
-                {issue.status === "open" ? (
-                  <button
-                    type="button"
-                    className="btn btn-xs"
-                    onClick={() => view.update(issue.issue_id, "wontfix")}
-                  >
-                    Bỏ qua
-                  </button>
-                ) : (
-                  <span className="muted-text">{issue.status}</span>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="qa-section">
-        <div className="qa-section-head">
-          <strong>Kiểm tra tự động</strong>
-          <span id="qc-warnings-count" className="muted-text tabular">
-            {view.warnings.length}
-          </span>
-        </div>
-        <details id="research-review-units" hidden={!view.groups.length}>
-          <summary>Gom cảnh báo theo đoạn</summary>
-          <ul id="research-review-list" className="qa-list">
-            {view.groups.map((unit, i) => (
-              <li key={i} className="qa-item">
-                <button
-                  type="button"
-                  className="btn btn-xs"
-                  onClick={() => view.jump(unit.representative_frame_index, unit.track_id)}
-                >
-                  F{unit.start_frame_index}–F{unit.end_frame_index} · {unit.warning_count} lỗi ·{" "}
-                  {unit.track_id || "Cảnh"}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </details>
-        <ul id="qc-warning-list" className="qa-list">
-          {!view.warnings.length && (
-            <li className="qa-item muted-text">Không có cảnh báo tự động.</li>
-          )}
-          {view.warnings.map((w, i) => (
-            <li key={i} className="qa-item" onClick={() => view.jump(w.frame_index, w.track_id)}>
-              <div className="qa-item-head">
-                <span className={`sev-${w.severity}`}>
-                  {w.severity} · {w.code}
-                </span>
-                <span className="tabular">F{w.frame_index}</span>
-              </div>
-              <span>{w.message}</span>
-              {w.track_id && <span className="muted-text">Track {w.track_id} · QC tự động</span>}
-            </li>
-          ))}
-        </ul>
       </div>
     </>
   );

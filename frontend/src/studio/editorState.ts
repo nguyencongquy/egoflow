@@ -153,17 +153,20 @@ interface Finding {
   severity: string;
 }
 
-export const quality = createPanel<{
+export const quality = createPanel<ReviewContext & {
+  checkPoints: () => Promise<void>;
+  report: () => void;
   issues: (Finding & { issue_id: string; issue_type: string; comment: string; status: string })[];
   warnings: (Finding & { code: string; message: string })[];
   groups: {
     start_frame_index: number;
     end_frame_index: number;
     warning_count: number;
+    severity: string;
+    codes: string[];
     track_id?: string;
     representative_frame_index: number;
   }[];
-  jump: (frame: number, id?: string) => void;
   update: (id: string, status: "open" | "resolved" | "wontfix") => void;
 }>();
 

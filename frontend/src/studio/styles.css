@@ -473,27 +473,10 @@ html, body {
   overflow-y: auto;
 }
 
-.panel-controls {
-  padding: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.panel-controls-stack, .batch-controls {
+.batch-controls {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.count-strip {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  padding: 4px 6px;
-  border-radius: 4px;
-  background: var(--bg);
-  border: 1px solid var(--border);
 }
 
 .batch-btn-row {
@@ -565,12 +548,6 @@ html, body {
   min-width: 0;
 }
 
-.qa-toolbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
-
 .track-list, .qa-list, .audit-list {
   list-style: none;
   margin: 0;
@@ -613,39 +590,6 @@ html, body {
   font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.qa-section {
-  border-bottom: 1px solid var(--border);
-}
-
-.qa-section-head {
-  padding: 8px 10px;
-  background: var(--surface-elev);
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--text-sm);
-}
-
-.qa-item {
-  padding: 8px 10px;
-  border-top: 1px solid var(--border);
-  font-size: var(--text-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  cursor: pointer;
-}
-
-.qa-item:hover {
-  background: var(--surface-elev);
-}
-
-.qa-item-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-  font-weight: 600;
 }
 
 .sev-blocker, .sev-error { color: var(--danger); }

@@ -328,9 +328,6 @@ export class StudioController {
     });
 
     // QA & QC
-    document.getElementById("btn-run-qc-points")?.addEventListener("click", () => this._refreshQc(true));
-    document.getElementById("btn-new-issue")?.addEventListener("click", () => this._openIssueModalWithPin(null, null));
-
     document.getElementById("form-issue")?.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const dialog = document.getElementById("dialog-issue");
@@ -1203,12 +1200,10 @@ export class StudioController {
     const openIssues = issues.filter((i) => i.status === "open");
     document.getElementById("qa-count").textContent = String(openIssues.length + warnings.length);
     quality.publish({
+      ...this._reviewContext(),
       issues, warnings, groups: this.qcData?.review_units || [],
-      jump: (frame, trackId) => {
-        if (!this.allowNavigation()) return;
-        if (trackId) this.selectedTrackId = trackId;
-        this.loadFrame(frame);
-      },
+      checkPoints: () => this._refreshQc(),
+      report: () => this._openIssueModalWithPin(null, null),
       update: (id, status) => this._updateIssueStatus(id, status),
     });
   }
@@ -1862,19 +1857,17 @@ export class StudioController {
     }
   }
 
-  async _refreshQc(checkPoints) {
-    if (!this.sceneToken) return;
+  async _refreshQc() {
+    const scene = this.sceneData;
+    if (!scene) return;
     try {
-      this.qcData = await api.runQc(this.sceneToken, checkPoints);
+      const data = await api.runQc(this.sceneToken, true);
+      if (scene !== this.sceneData) return;
+      this.qcData = data;
       this._renderQaPanel();
-      if (checkPoints) {
-        showToast(
-          `Point-support QC finished (${this.qcData.summary.total} warning(s)).`,
-          "info",
-        );
-      }
+      showToast(`Đã kiểm tra điểm LiDAR · ${data.summary.total} cảnh báo`, "info");
     } catch (err) {
-      this._handleApiError(err);
+      if (scene === this.sceneData) this._handleApiError(err);
     }
   }
 
