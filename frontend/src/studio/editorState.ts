@@ -158,6 +158,7 @@ export const quality = createPanel<{
 }>();
 
 export const classChoices = createPanel<{
+  scene: string;
   options: { value: string; label: string; count: number }[];
   selected: string;
   choose: (value: string) => void;

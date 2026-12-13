@@ -1,15 +1,32 @@
-import { useLayoutEffect, useRef } from "react";
-import { SearchOutlined } from "@ant-design/icons";
+import { useLayoutEffect, useRef, useState } from "react";
+import { CheckOutlined, SearchOutlined } from "@ant-design/icons";
 import { BatchPreview, SegmentLists, QualityLists } from "./ReviewLists";
 import { classChoices, trackRows } from "./editorState";
 import { getClassColor, trackName } from "./state.js";
 
 export function TrackPanels() {
   return (
-    <aside className="studio-left workspace-tracks" aria-label="Danh sách vật thể và kiểm tra">
-      <div className="rail-tabs rail-tabs-3" role="tablist" aria-label="Nội dung thanh bên">
+    <aside className="studio-left workspace-tracks" aria-label="Danh sách vật thể và kiểm tra"
+      onKeyDown={(event) => {
+        if (event.key === " ") event.stopPropagation();
+      }}
+    >
+      <div className="rail-tabs rail-tabs-3" role="tablist" aria-label="Nội dung thanh bên"
+        onKeyDown={(event) => {
+          const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+          const index = tabs.indexOf(event.target as HTMLButtonElement);
+          const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          event.stopPropagation();
+          const tab = tabs[(next + tabs.length) % tabs.length];
+          tab.focus();
+          tab.click();
+        }}
+      >
         <button
           id="tab-tracks"
+          aria-controls="panel-tracks"
           type="button"
           className="rail-tab is-active"
           role="tab"
@@ -23,6 +40,7 @@ export function TrackPanels() {
         </button>
         <button
           id="tab-classes"
+          aria-controls="panel-classes"
           type="button"
           className="rail-tab"
           role="tab"
@@ -33,6 +51,7 @@ export function TrackPanels() {
         </button>
         <button
           id="tab-segments"
+          aria-controls="panel-segments"
           title="Đoạn chưa duyệt"
           type="button"
           className="rail-tab"
@@ -47,6 +66,7 @@ export function TrackPanels() {
         </button>
         <button
           id="tab-qa"
+          aria-controls="panel-qa"
           title="Cảnh báo tự động và lỗi đang mở"
           type="button"
           className="rail-tab"
@@ -90,7 +110,7 @@ function TrackList() {
     return () => observer.disconnect();
   }, [selected, position]);
   return (
-    <section id="panel-tracks" className="rail-panel" aria-label="Danh sách vật thể">
+    <section id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" className="rail-panel" aria-label="Danh sách vật thể">
       <div className="track-search-bar">
         <label className="track-search">
           <SearchOutlined />
@@ -145,9 +165,6 @@ function TrackList() {
                 aria-pressed={active}
                 className={active ? "track-item is-selected" : "track-item"}
                 onClick={(event) => view.select(track, event.detail)}
-                onKeyDown={(event) => {
-                  if (event.key === " ") event.stopPropagation();
-                }}
               >
                 <span className="track-name">
                   <span
@@ -174,17 +191,17 @@ function TrackList() {
 }
 
 function ClassList() {
+  const choices = classChoices.useSnapshot();
   return (
-    <section id="panel-classes" className="rail-panel" hidden>
-      <small>Chọn lớp cho hộp mới · Số vật thể trong cảnh</small>
-      <ClassButtons />
+    <section id="panel-classes" role="tabpanel" aria-labelledby="tab-classes" className="rail-panel" hidden>
+      {choices && <ClassButtons key={choices.scene} choices={choices} />}
     </section>
   );
 }
 
 function Segments() {
   return (
-    <section id="panel-segments" className="rail-panel" hidden>
+    <section id="panel-segments" role="tabpanel" aria-labelledby="tab-segments" className="rail-panel" hidden>
       <div className="panel-controls batch-controls">
         <div className="section-label">Duyệt theo nhóm</div>
         <div className="field-grid-2">
@@ -224,7 +241,7 @@ function Segments() {
 
 function QualityChecks() {
   return (
-    <section id="panel-qa" className="rail-panel" hidden>
+    <section id="panel-qa" role="tabpanel" aria-labelledby="tab-qa" className="rail-panel" hidden>
       <div className="panel-controls qa-toolbar">
         <button id="btn-run-qc-points" type="button" className="btn btn-xs">
           Kiểm tra điểm LiDAR
@@ -238,23 +255,55 @@ function QualityChecks() {
   );
 }
 
-function ClassButtons() {
-  const choices = classChoices.useSnapshot();
+function ClassButtons({ choices }: { choices: NonNullable<ReturnType<typeof classChoices.useSnapshot>> }) {
+  const [query, setQuery] = useState("");
+  const search = useRef<HTMLInputElement>(null);
+  const term = query.trim().toLowerCase();
+  const options = choices.options
+    .filter(({ value, label }) => (label + " " + value).toLowerCase().includes(term))
+    .sort((a, b) => b.count - a.count);
   return (
-    <div id="class-list">
-      {choices?.options.map(({ value, label, count }) => (
-        <button
-          key={value}
-          type="button"
-          title={value}
-          aria-pressed={choices.selected === value}
-          onClick={() => choices.choose(value)}
-        >
-          <span className="track-dot" style={{ background: getClassColor(value) }} />
-          {label}
-          <small>{count}</small>
-        </button>
-      ))}
-    </div>
+    <>
+      <div className="class-heading">
+        <label className="track-search">
+          <SearchOutlined />
+          <input
+            ref={search}
+            type="search"
+            aria-label="Tìm lớp theo tên hoặc mã"
+            placeholder="Tìm tên hoặc mã lớp"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+        <div><span>Lớp cho hộp mới</span><span>Vật thể trong cảnh</span></div>
+      </div>
+      <div id="class-list" key={term}>
+        {!options.length && (
+          <div className="track-empty">
+            Không tìm thấy lớp
+            <button type="button" className="btn btn-xs" onClick={() => { setQuery(""); search.current?.focus(); }}>
+              Xóa tìm kiếm
+            </button>
+          </div>
+        )}
+        {options.map(({ value, label, count }) => (
+          <button
+            key={value}
+            type="button"
+            title={value}
+            aria-pressed={choices.selected === value}
+            onClick={() => { setQuery(""); choices.choose(value); }}
+          >
+            <span className="track-name">
+              <span className="track-dot" style={{ background: getClassColor(value) }} />
+              <span>{label}</span>
+            </span>
+            {choices.selected === value && <CheckOutlined />}
+            <span className="class-count" data-empty={!count}>{count}</span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }

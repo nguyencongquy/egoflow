@@ -540,6 +540,7 @@ export class StudioController {
       const active = b.dataset.rail === tabName;
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", String(active));
+      b.tabIndex = active ? 0 : -1;
     });
     document.getElementById("panel-tracks").hidden = tabName !== "tracks";
     document.getElementById("panel-classes").hidden = tabName !== "classes";
@@ -650,12 +651,14 @@ export class StudioController {
     const counts = this.sceneData?.class_counts_scene || {};
     const options = Array.from(draw.options, ({value, label}) => ({value, label, count: counts[value] || 0}));
     const updateChoices = () => classChoices.publish({
+      scene: this.sceneToken,
       options,
       selected: draw.value,
       choose: (value) => {
         draw.value = value;
         draw.dispatchEvent(new Event("change"));
         this._switchLeftTab("tracks");
+        document.getElementById("tab-tracks").focus();
       },
     });
     updateChoices();
