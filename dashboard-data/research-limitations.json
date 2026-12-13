@@ -1,0 +1,32 @@
+{
+  "whole_windows": {
+    "I": {
+      "n": 163,
+      "fully_scored": 153,
+      "v6": 15,
+      "v7_trial": 15
+    },
+    "L": {
+      "n": 71,
+      "fully_scored": 55,
+      "v6": 1,
+      "v7_trial": 1
+    },
+    "P": {
+      "n": 173,
+      "fully_scored": 173,
+      "v6": 3,
+      "v7_trial": 3
+    }
+  },
+  "reference_assisted_qc": {
+    "valid": 1035,
+    "V8_quality": 369,
+    "V9_cluster": 398,
+    "V10": 417,
+    "V11": 426
+  },
+  "independent_holdout": false,
+  "cvat_time_saved": null,
+  "human_edits_saved": null
+}
