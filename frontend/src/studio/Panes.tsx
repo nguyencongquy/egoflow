@@ -1,7 +1,7 @@
 import { LidarSettings, SettingsHeading } from "./Settings";
 import {
   AimOutlined, AppstoreOutlined, BorderOutlined, CloudOutlined, FullscreenOutlined,
-  ReloadOutlined, RotateLeftOutlined, RotateRightOutlined, SlidersOutlined,
+  ReloadOutlined, RotateLeftOutlined, RotateRightOutlined, SettingOutlined,
   EyeOutlined,
 } from "@ant-design/icons";
 import { boxReadout } from "./editorState";
@@ -28,26 +28,26 @@ export function LidarPane() {
               <input id="lidar-overview-boxes" defaultChecked type="checkbox" /> Hộp
             </label>
           </div>
-          <div className="lidar-actions" role="group" aria-label="Điều hướng camera LiDAR">
+          <div className="lidar-tools lidar-actions" role="group" aria-label="Điều hướng camera LiDAR">
             <button type="button" id="lidar-focus" title="Cận cảnh vật thể" aria-label="Cận cảnh LiDAR" disabled>
-              <AimOutlined />
+              <AimOutlined /><span>Cận cảnh</span>
             </button>
             <button type="button" id="lidar-views-button" popoverTarget="lidar-views"
               aria-label="Góc nhìn LiDAR" title="Chọn góc nhìn và xoay">
-              <EyeOutlined />
+              <EyeOutlined /><span>Góc nhìn</span>
             </button>
             <button type="button" id="lidar-reset" title="Đặt lại góc nhìn (R)" aria-label="Đặt lại góc nhìn LiDAR">
-              <ReloadOutlined />
-            </button>
-            <button type="button" id="lidar-settings-button" popoverTarget="lidar-settings"
-              aria-label="Cài đặt hiển thị LiDAR" title="Cài đặt hiển thị LiDAR">
-              <SlidersOutlined />
+              <ReloadOutlined /><span>Đặt lại</span>
             </button>
             <button type="button" id="lidar-fullscreen" aria-label="Toàn màn hình LiDAR"
               aria-pressed="false" title="Toàn màn hình LiDAR">
               <FullscreenOutlined />
             </button>
           </div>
+          <button type="button" id="lidar-settings-button" popoverTarget="lidar-settings"
+            aria-label="Cài đặt hiển thị LiDAR" title="Cài đặt hiển thị LiDAR">
+            <SettingOutlined />
+          </button>
         </div>
         <div id="lidar-views" popover="auto" className="studio-settings" aria-label="Góc nhìn LiDAR">
           <SettingsHeading title="Góc nhìn LiDAR" />
