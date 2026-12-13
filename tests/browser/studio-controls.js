@@ -20,16 +20,16 @@ async (page) => {
   try {
     await frame(0);
     assert(await find("#btn-focus-box").isDisabled(), "Focus requires a selection");
-    assert(await find(nav("Khung trước")).isDisabled(), "First frame");
-    await click(nav("Khung sau"));
+    assert(await find(nav("Previous frame")).isDisabled(), "First frame");
+    await click(nav("Next frame"));
     await frame(1);
-    await click(nav("Khung trước"));
+    await click(nav("Previous frame"));
     await frame(0);
     const input = find(".frame-navigator input");
     await input.fill("11");
     await input.press("Enter");
     await frame(11);
-    assert(await find(nav("Khung sau")).isDisabled(), "Last frame");
+    assert(await find(nav("Next frame")).isDisabled(), "Last frame");
     await input.fill("3");
     await input.press("Escape");
     assert((await input.inputValue()) === "11", "Discard typed frame");
@@ -68,9 +68,9 @@ async (page) => {
     await click(toggle);
     assert(await find("#workspace-sidebar").isVisible(), "Expand");
     await find("#pane-layout").selectOption("classic");
-    await click("#workspace-toolbar button:has-text('Đặt lại')");
+    await click("#workspace-toolbar button:has-text('Reset')");
     assert(await find("#pane-layout").inputValue() === "wide", "Restore layout");
-    await click("#workspace-toolbar button:has-text('Phím tắt')");
+    await click("#workspace-toolbar button:has-text('Keyboard shortcuts')");
     assert(await find("#dialog-shortcuts").isVisible(), "Open help");
     await page.keyboard.press("Escape");
     await click('[popovertarget="workspace-settings"]');

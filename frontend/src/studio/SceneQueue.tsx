@@ -7,14 +7,14 @@ import { ImportDialogs } from "./ImportDialogs";
 import { ResearchCases } from "./ResearchCases";
 
 const statuses = [
-  ["all", "Tất cả trạng thái"],
-  ["todo", "Chưa làm"],
-  ["pre_labeled", "Có nhãn gợi ý"],
-  ["in_labeling", "Đang gán nhãn"],
-  ["in_qa", "Chờ kiểm tra"],
-  ["rework", "Cần sửa"],
-  ["approved", "Đã duyệt"],
-  ["exported", "Đã xuất"],
+  ["all", "All statuses"],
+  ["todo", "Not started"],
+  ["pre_labeled", "Pre-labeled"],
+  ["in_labeling", "Annotating"],
+  ["in_qa", "Pending review"],
+  ["rework", "Changes requested"],
+  ["approved", "Approved"],
+  ["exported", "Exported"],
 ];
 
 export function SceneQueue({ active, role }: { active: boolean; role: string }) {
@@ -63,8 +63,8 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
       const count = res.ingest?.ingested?.length || 0;
       showToast(
         count
-          ? `Đã tải ${count} cảnh mẫu và ${res.prelabels?.imported || 0} nhãn gợi ý.`
-          : "Các cảnh mẫu đã có trong danh sách.",
+          ? `Loaded ${count} sample scenes and ${res.prelabels?.imported || 0} proposals.`
+          : "Sample scenes are already listed.",
         "ok",
       );
       refresh();
@@ -86,9 +86,9 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
       <main hidden={!active} id="view-queue" className="view-queue">
         <header className="queue-intro" id="tasks">
           <div>
-            <h1>Chọn cảnh thực hành</h1>
+            <h1>Choose a practice scene</h1>
             <p>
-              Mở cảnh để xem dữ liệu hoặc chọn <strong>Bắt đầu</strong> để nhận cảnh và gán nhãn.
+              Open a scene to view it or select <strong>Start</strong> to claim it and annotate.
             </p>
           </div>
           <div className="queue-actions">
@@ -100,7 +100,7 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
               aria-controls="queue-guide"
               onClick={() => setPanel(panel === "guide" ? null : "guide")}
             >
-              <BookOutlined /> Hướng dẫn
+              <BookOutlined /> Guide
             </button>
             <button
               type="button"
@@ -109,58 +109,56 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
               aria-controls="queue-add"
               onClick={() => setPanel(panel === "import" ? null : "import")}
             >
-              <PlusOutlined /> Thêm dữ liệu
+              <PlusOutlined /> Add data
             </button>
           </div>
         </header>
         <section className="queue-help demo-guide" id="queue-guide" hidden={panel !== "guide"}>
-          <h2>Thử nội suy từ mốc đầu hoặc mốc cuối</h2>
+          <h2>Interpolate from either end</h2>
           <ol>
             <li>
-              Chọn mốc đã lưu <b>●</b> hoặc mốc tham chiếu <b>◆</b>. Với nhãn gợi ý <b>▸</b>, kiểm tra rồi nhấn{" "}
-              <kbd>K</kbd> để đặt mốc. Với cảnh trống, nhấn <kbd>N</kbd>, kéo từ đuôi đến đầu xe và nhấn{" "}
+              Choose a saved anchor <b>●</b> or a reference anchor <b>◆</b>. For a proposal <b>▸</b>, inspect it and press{" "}
+              <kbd>K</kbd> to confirm. In a blank scene, press <kbd>N</kbd>, drag from rear to front, then press{" "}
               <kbd>K</kbd>.
             </li>
             <li>
-              Giữ nguyên ID. Chọn một khung trước hoặc sau mốc, cách ít nhất hai bước. Nếu chưa thấy hộp, nhấn{" "}
-              <kbd>K</kbd> để mở nháp. Căn lại theo điểm LiDAR rồi nhấn <kbd>K</kbd> để lưu.
+              Keep the same ID. Move at least two frames forward or back. If no box appears, press{" "}
+              <kbd>K</kbd> to open a draft. Align it with LiDAR and press <kbd>K</kbd> to save.
             </li>
             <li>
-              Khi bật tự nội suy, kiểm tra từng hộp <b>▪</b> giữa hai mốc. Dùng <kbd>Delete</kbd> để xóa hộp
-              đang chọn và <kbd>Ctrl</kbd> + <kbd>Z</kbd> để hoàn tác.
+              With automatic interpolation enabled, inspect every box <b>▪</b> between the anchors. Use <kbd>Delete</kbd> to delete the selected box and <kbd>Ctrl</kbd> + <kbd>Z</kbd> to undo.
             </li>
           </ol>
         </section>
         <section className="queue-help" id="queue-add" hidden={panel !== "import"}>
-          <h2>Thêm dữ liệu</h2>
+          <h2>Add data</h2>
           <div className="queue-import">
             <p>
-              <strong>nuScenes</strong> · Thư mục trên máy chạy Studio có <code>samples/</code> và{" "}
+              <strong>nuScenes</strong> · Folder on the Studio host containing <code>samples/</code> and{" "}
               <code>v1.0-mini/scene.json</code>.
             </p>
             <p>
-              <strong>JSON</strong> · Nhãn gợi ý chuẩn Studio hoặc nuScenes results, gồm frame, ID và hình học
-              hộp.
+              <strong>JSON</strong> · Studio or nuScenes predictions with frame, ID and box geometry.
             </p>
           </div>
           <div className="queue-header-actions">
             <button onClick={() => open("#dialog-ingest")} id="btn-open-ingest" className="btn btn-sm">
-              Mở thư mục nuScenes
+              Open nuScenes folder
             </button>
             <button
               onClick={() => open("#dialog-prelabels")}
               id="btn-open-prelabels-batch"
               className="btn btn-sm"
             >
-              Nhập nhãn gợi ý JSON
+              Import proposal JSON
             </button>
             <button onClick={loadSample} id="btn-load-sample" className="btn btn-sm">
-              Tạo cảnh mô phỏng
+              Create sample scenes
             </button>
           </div>
         </section>
         <ResearchCases />
-        <section className="scene-browser" aria-label="Danh sách cảnh">
+        <section className="scene-browser" aria-label="Scene list">
           <div className="queue-toolbar">
             <label className="queue-search">
               <SearchOutlined />
@@ -169,12 +167,12 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
                 onChange={(e) => setSearch(e.target.value)}
                 id="filter-search"
                 type="search"
-                aria-label="Tìm cảnh"
-                placeholder="Tìm cảnh hoặc mô tả"
+                aria-label="Find scene"
+                placeholder="Search scenes or descriptions"
               />
             </label>
             <select
-              aria-label="Lọc theo trạng thái"
+              aria-label="Filter by status"
               id="filter-status"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
@@ -186,12 +184,12 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
               ))}
             </select>
             <select
-              aria-label="Lọc theo lô"
+              aria-label="Filter by batch"
               id="filter-batch"
               value={batch}
               onChange={(e) => setBatch(e.target.value)}
             >
-              <option value="all">Tất cả các lô</option>
+              <option value="all">All batches</option>
               {batches.map((b) => (
                 <option key={b.batch_id} value={b.batch_id}>
                   {b.name} ({b.done_count}/{b.scene_count})
@@ -201,21 +199,21 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
           </div>
           {error ? (
             <div className="empty-state" role="alert">
-              <p>Không tải được danh sách cảnh.</p>
+              <p>Could not load scenes.</p>
               <button className="btn" onClick={refresh}>
-                Thử lại
+                Retry
               </button>
             </div>
           ) : !loaded ? (
             <p className="empty-state" role="status">
-              Đang tải danh sách cảnh…
+              Loading scenes…
             </p>
           ) : empty ? (
             <div id="queue-empty" className="empty-state">
-              <h2>Chưa có cảnh</h2>
-              <p>Tạo ba cảnh mô phỏng hoặc mở thư mục nuScenes trong mục Thêm dữ liệu.</p>
+              <h2>No scenes yet</h2>
+              <p>Create three sample scenes or open a nuScenes folder under Add data.</p>
               <button onClick={loadSample} id="btn-empty-sample" type="button" className="btn btn-primary">
-                Tạo cảnh mô phỏng
+                Create sample scenes
               </button>
             </div>
           ) : (
@@ -224,11 +222,11 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
           {loaded && !error && (
             <footer className="queue-count">
               <span role="status">
-                {scenes.length} cảnh{filtered ? " phù hợp" : ""}
+                {scenes.length} scenes{filtered ? " matching" : ""}
               </span>
               {filtered && (
                 <button className="reset-filters" type="button" onClick={reset}>
-                  Xóa bộ lọc
+                  Clear filters
                 </button>
               )}
             </footer>
@@ -236,24 +234,22 @@ export function SceneQueue({ active, role }: { active: boolean; role: string }) 
         </section>
         <details className="results">
           <summary>
-            <BarChartOutlined /> Kết quả thử nghiệm trên nuScenes · 5 cảnh <DownOutlined />
+            <BarChartOutlined /> nuScenes results · 5 scenes <DownOutlined />
           </summary>
-          <h3>Thêm một mốc sớm giúp đặt hộp gần xe hơn</h3>
+          <h3>An early second anchor improves center estimates</h3>
           <p>
-            G05 so vị trí tâm hộp dự đoán ở khung 4 với nhãn chuẩn trên 82 đoạn khó. Thanh ngắn hơn có nghĩa là
-            lệch ít hơn.
+            G05 compared predicted and reference centers at frame 4 across 82 challenging segments. Shorter bars indicate lower error.
           </p>
           <div>
-            Chỉ đánh khung 0 <meter min={0} max={21} value={20.56}></meter> 20,56 m
+            Frame 0 only <meter min={0} max={21} value={20.56}></meter> 20,56 m
           </div>
           <div>
-            Đánh khung 0 và 2 <meter min={0} max={21} value={1.76}></meter> 1,76 m
+            Frames 0 and 2 <meter min={0} max={21} value={1.76}></meter> 1,76 m
           </div>
           <p>
-            Sai số trung vị giảm. 79 đoạn tốt hơn, 2 kém hơn và 1 bằng nhau. Vẫn còn 35 đoạn lệch từ 2 m. Khi xe
-            rẽ hoặc phanh, hãy kiểm tra lại ảnh trước khi xác nhận.
+            Median error fell. Of 82 segments, 79 improved, two worsened and one tied. In 35 segments, error remained at least 2 m. Check turns and braking before confirmation.
           </p>
-          <small>Thử nghiệm dùng mốc chuẩn của nuScenes mini. Thời gian gán nhãn thực tế chưa được đo.</small>
+          <small>The study used nuScenes mini reference anchors. Annotation time has yet to be measured.</small>
         </details>
       </main>
       <ImportDialogs

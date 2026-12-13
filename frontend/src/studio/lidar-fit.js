@@ -63,36 +63,36 @@ export function fitLidarBox(box, samples, neighbors=[], groundOnly=false) {
   }
   const nearbyGround=(u,v)=>surface ? surface.H+surface.A*u+surface.B*v : groundZ;
   if (groundOnly) {
-    if (!surface) return reject("Thiếu điểm mặt đường ổn định quanh hộp");
+    if (!surface) return reject("Too few reliable ground points near the box");
     // A tilted sensor changes the projected height of the local vertical axis.
     const [qw,qx,qy,qz]=box.rotation_lidar_wxyz || [1,0,0,0];
     const du=-h*(qx*qz+qw*qy),dv=-h*(qy*qz-qw*qx);
     const bottom=z-h*(.5-qx*qx-qy*qy);
     const delta=nearbyGround(du*c+dv*s,-du*s+dv*c)-bottom;
     // Keep automatic corrections within the clearance envelope used by WP4 anchors.
-    if (Math.abs(delta)>.22) return reject("ΔZ "+delta.toFixed(2)+" m vượt 22 cm. Kiểm tra mặt đường và chỉnh Z thủ công.");
-    if (Math.abs(delta)<Math.max(.08,3*surface.residual)) return reject("Đáy đã gần mặt đường trong sai số đo");
+    if (Math.abs(delta)>.22) return reject("ΔZ "+delta.toFixed(2)+" m exceeds 22 cm. Inspect the road and adjust Z manually.");
+    if (Math.abs(delta)<Math.max(.08,3*surface.residual)) return reject("Base already within ground tolerance");
     // A plane can be real even when the predicted object has drifted onto an empty lane.
     const body=points.filter(([u,v,t])=>Math.abs(u)<=l/2 && Math.abs(v)<=w/2 &&
       t-nearbyGround(u,v)>.25 && t-nearbyGround(u,v)<h+.15);
     if (body.length<8 || new Set(body.map(quadrant)).size<2)
-      return reject("Chưa đủ điểm vật thể phía trên mặt đường. Kiểm tra vị trí hộp.");
+      return reject("Too few object points above the ground. Check the box position.");
     const around=points.filter(([u,v,t])=>Math.abs(u)<=l/2+.45 && Math.abs(v)<=w/2+.45 &&
       t-nearbyGround(u,v)>.25 && t-nearbyGround(u,v)<h+.15);
-    if (body.length<around.length*.7) return reject("Cụm điểm tràn ra ngoài hộp. Căn XY trước khi chỉnh Z.");
+    if (body.length<around.length*.7) return reject("The cluster extends beyond the box. Align XY before changing Z.");
     const lost=body.filter(([, ,t])=>Math.abs(t-z)<=h/2 && Math.abs(t-z-delta)>h/2+.05);
-    if (lost.length>body.length*.05) return reject("Chỉnh Z sẽ loại điểm thân xe khỏi hộp");
-    return {accepted:true,reason:"Đáy tại tâm · ΔZ "+delta.toFixed(2)+" m",center:[x,y,z+delta],yaw:box.yaw_lidar_deg};
+    if (lost.length>body.length*.05) return reject("Changing Z would exclude vehicle points");
+    return {accepted:true,reason:"Base at center · ΔZ "+delta.toFixed(2)+" m",center:[x,y,z+delta],yaw:box.yaw_lidar_deg};
   }
   if (!/vehicle\.(car|truck|bus|trailer|construction)/.test(box.nuscenes_category || ""))
-    return reject("Fit hình học hiện dành cho xe có thân cứng");
+    return reject("Only rigid vehicles support geometric fitting");
   const fg=points.filter(([u,v,t])=>t-nearbyGround(u,v)>(surface ? .28 : .48) && t<z+h/2+.2 &&
     Math.abs(u)<=l/2+.62 && Math.abs(v)<=w/2+.62);
-  if (fg.length<26) return reject("Ít điểm thân xe");
+  if (fg.length<26) return reject("Too few vehicle points");
   const supports=fg.filter(([u,v])=>Math.abs(u)<=l/2+.05&&Math.abs(v)<=w/2+.05);
-  if (supports.length<20 || supports.length<fg.length*.5) return reject("Hộp chưa bám đúng cụm xe");
+  if (supports.length<20 || supports.length<fg.length*.5) return reject("Box does not match the vehicle cluster");
   if (Math.max(...supports.map(p=>p[0]))-Math.min(...supports.map(p=>p[0]))<l*.32)
-    return reject("Không đủ chiều dài quan sát để ước lượng hướng");
+    return reject("Insufficient visible length to estimate heading");
   const egoU=-x*c-y*s, egoV=x*s-y*c;
   const faceU=Math.sign(egoU),faceV=Math.sign(egoV);
   const useU=Math.abs(egoU)/l>.30*Math.abs(egoV)/w;
@@ -120,14 +120,14 @@ export function fitLidarBox(box, samples, neighbors=[], groundOnly=false) {
   tries.sort((a,b)=>a.cost-b.cost);
   const best=tries[0];
   if (start.cost-best.cost<.014 || best.inside<start.inside || best.inside<fg.length*.75)
-    return reject("Cụm điểm chưa cho thấy cải thiện đủ rõ");
+    return reject("No clear improvement in point support");
   if (tries.some(t=>t.cost-best.cost<.009 && Math.hypot(t.dx-best.dx,t.dy-best.dy)>.35))
-    return reject("Có nhiều vị trí khớp tương đương");
+    return reject("Multiple equally plausible fits");
   const nx=x+c*best.dx-s*best.dy,ny=y+s*best.dx+c*best.dy;
   if (neighbors.some(other=>other.track_id!==box.track_id &&
     Math.hypot(nx-other.center_lidar_xyz[0],ny-other.center_lidar_xyz[1])<
       0.65*(w+other.size_wlh[0])))
-    return reject("Có hộp vật thể khác quá gần");
-  return {accepted:true,reason:"Căn mặt xe XY và hướng · giữ Z",center:[nx,ny,z],
+    return reject("Another box is too close");
+  return {accepted:true,reason:"Fit XY and heading · preserve Z",center:[nx,ny,z],
     yaw:((box.yaw_lidar_deg+best.a*180/Math.PI+540)%360)-180};
 }

@@ -3716,7 +3716,7 @@ class StudioService:
         scene = self._require_scene(token)
         frame = self._require_frame(scene.scene_token, payload.get("frame_index"))
         if not lidar_assist.enabled(scene) or not self._frame_sensor_available(scene, frame):
-            return {"accepted": False, "reason": "Không có scan LiDAR."}
+            return {"accepted": False, "reason": "LiDAR scan unavailable."}
         from egoflow_lidar.runtime import fit, track_hint
         geometry = self._parse_box_geometry({**payload, "frame": "lidar"}, frame, default_size=(1, 1, 1))
         cat = str(payload.get("nuscenes_category", ""))

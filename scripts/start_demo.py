@@ -26,7 +26,7 @@ def check_demo(demo: Path, data: Path):
     """Refuse to mix a previous single-suite database with the new catalog."""
     catalog = demo / "scenarios/catalog.json"
     db = demo / DB
-    error = f"Bộ demo tại {demo} thiếu dữ liệu hoặc khác phiên bản. Dùng --demo với thư mục mới."
+    error = f"Missing or outdated demo data at {demo}. Use --demo with a fresh directory."
     if not catalog.is_file() or not db.is_file():
         raise SystemExit(error)
     try:
@@ -50,7 +50,7 @@ def check_demo(demo: Path, data: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=58947)
+    parser.add_argument("--port", type=int, default=58962)
     parser.add_argument("--demo", type=Path, default=ROOT / "artifacts/demo-combined")
     parser.add_argument("--data", type=Path, default=ROOT / "data/nuscenes-mini")
     parser.add_argument("--sample", action="store_true", help="Use the three built-in scenes instead")
@@ -58,23 +58,23 @@ def main():
     args = parser.parse_args()
     demo, data = args.demo.resolve(), args.data.resolve()
     if args.sample and args.prepare_only:
-        parser.error("--prepare-only chỉ áp dụng cho bộ nghiên cứu.")
+        parser.error("--prepare-only requires the research dataset.")
     if not 1 <= args.port <= 65535:
-        parser.error("Cổng phải nằm trong khoảng 1–65535.")
+        parser.error("Port must be between 1 and 65535.")
     if not args.prepare_only:
         with socket.socket() as sock:
             try:
                 sock.bind((HOST, args.port))
             except OSError:
-                parser.error(f"Cổng {args.port} đang bận. Dùng --port để chọn cổng khác.")
+                parser.error(f"Port {args.port} is busy. Use --port to select another.")
     if not args.sample:
         if demo.exists():
             check_demo(demo, data)
         elif not (data / "v1.0-mini/sample_annotation.json").is_file():
-            parser.error(f"Thiếu nuScenes mini tại {data}. Dùng --data hoặc chạy --sample để mở 3 cảnh mẫu.")
+            parser.error(f"nuScenes mini is missing at {data}. Set --data or use --sample for three synthetic scenes.")
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
     if not npm or not shutil.which("uv") or not shutil.which("node"):
-        parser.error("Cần cài uv, Node.js 22.13+ và npm.")
+        parser.error("Install uv, Node.js 22.13+ and npm.")
     os.environ["PYTHONUTF8"] = "1"
     os.environ["UV_PROJECT_ENVIRONMENT"] = str(ROOT / "backend/.venv")
     extras = [] if args.sample else ["--extra", "lidar"]
@@ -100,7 +100,7 @@ def main():
                 staging.rename(demo)
         db = demo / DB
         os.environ["N1_RESEARCH_DATA"] = str(demo / "scenarios")
-        print(f"8 QC + 8 Legacy + 2 cảnh trống · {db}", flush=True)
+        print(f"8 QC + 8 Legacy + 2 blank scenes · {db}", flush=True)
     if not args.prepare_only:
         print(f"http://{HOST}:{args.port}/studio.html#/", flush=True)
         run(python, "-u", "-B", "-m", "n1_02b", "serve", "--host", HOST, "--port", str(args.port),

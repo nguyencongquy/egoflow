@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Logo } from "../Logo";
+import replay from "../../../dashboard-data/studio-replay.json";
 import overview from "../../../dashboard-data/overview.json";
 import results from "../../../dashboard-data/algorithm-comparison.json";
 import ground from "../../../dashboard-data/ground-segmentation.json";
@@ -11,12 +12,12 @@ import research from "../../../research/v8_v11_metrics.json";
 import "./dashboard.css";
 
 const tasks = {
-  I: "Nội suy chính", L: "Nội suy 16 bước", P: "Dự báo +1 đến +4", T: "Bám scan +1",
-  clean: "Mốc sạch", noise: "Mốc nhiễu", gross: "Lệch ngang 2 m", Inoise: "Nội suy từ mốc nhiễu",
+  I: "Standard interpolation", L: "16-step interpolation", P: "Forecast +1 to +4", T: "Tracking with scan +1",
+  clean: "Clean anchors", noise: "Noisy anchors", gross: "2 m lateral offset", Inoise: "Noisy-anchor interpolation",
 };
-const count = (n: number) => n.toLocaleString("vi-VN");
-const rate = (n: number) => n.toLocaleString("vi-VN", { style: "percent", maximumFractionDigits: 1 });
-const measure = (n: number | null) => n?.toLocaleString("vi-VN", { maximumFractionDigits: 3 }) ?? "—";
+const count = (n: number) => n.toLocaleString("en-US");
+const rate = (n: number) => n.toLocaleString("en-US", { style: "percent", maximumFractionDigits: 1 });
+const measure = (n: number | null) => n?.toLocaleString("en-US", { maximumFractionDigits: 3 }) ?? "—";
 
 function Comparison() {
   const [task, setTask] = useState<keyof typeof tasks>("I");
@@ -27,41 +28,37 @@ function Comparison() {
   return (
     <section aria-labelledby="comparison">
       <div className="heading">
-        <h2 id="comparison">So sánh theo khung</h2>
-        <select aria-label="Phép thử" value={task} onChange={e => setTask(e.target.value as keyof typeof tasks)}>
+        <h2 id="comparison">Frame comparison</h2>
+        <select aria-label="Test" value={task} onChange={e => setTask(e.target.value as keyof typeof tasks)}>
           {Object.entries(tasks).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
       </div>
       <div className="comparison" aria-live="polite">
         <div>
-          <p>{count(score.valid)} / {count(score.total)} vị trí có tham chiếu hợp lệ</p>
+          <p>{count(score.valid)} / {count(score.total)} positions with valid references</p>
           {[score.v6, score.v7_trial].map((value, i) => (
             <div className="bar" key={i}>
-              <b>{i ? "V7 thử nghiệm" : "V6"}</b>
-              <span>{count(value)} hộp đạt</span>
+              <b>{i ? "Experimental V7" : "V6"}</b>
+              <span>{count(value)} boxes passed</span>
               <strong>{rate(value / score.valid)}</strong>
               <div className="track"><div style={{width: rateWidth(value, score.valid)}} /></div>
             </div>
           ))}
         </div>
         <div className="change">
-          <p>Chênh lệch số hộp đạt</p>
+          <p>Net change in passing boxes</p>
           <strong className={net < 0 ? "loss" : ""}>{net > 0 ? "+" : ""}{net}</strong>
-          <div><b>{score.rescued}</b> từ trượt sang đạt</div>
-          <div><b className="loss">{score.broken}</b> từ đạt sang trượt</div>
+          <div><b>{score.rescued}</b> new passes</div>
+          <div><b className="loss">{score.broken}</b> regressions</div>
         </div>
       </div>
       {whole && <p className="note">
-        <b>Đạt toàn đoạn</b> · V6 đạt {whole.v6}/{whole.n}, V7 đạt {whole.v7_trial}/{whole.n}.
-        Có {whole.fully_scored} đoạn đủ tham chiếu ở mọi khung.
-        {task === "P" && " Chỉ xét các cửa sổ có đủ bốn bước dự báo."}
+        <b>Full segments passed</b> · V6 passed {whole.v6}/{whole.n}, V7 passed {whole.v7_trial}/{whole.n}. In total, {whole.fully_scored} segments have references at every frame.
+        {task === "P" && " Only windows with all four forecast steps are included."}
       </p>}
       {flags && <details>
-        <summary>Điểm mặt đường và vật thể lân cận</summary>
-        <p>Trong {count(flags.road_available)} cặp ước lượng được mặt đường, số hộp chứa điểm sát đường
-          thay đổi từ {flags.v6.road} ở V6 xuống {flags.v7_trial.road} ở V7.
-          Trong {count(flags.paired)} cặp có cả hai dự đoán, số hộp chứa điểm của vật thể lân cận
-          là {flags.v6.neighbor} và {flags.v7_trial.neighbor}. Đây là dấu hiệu cần kiểm tra.</p>
+        <summary>Ground and nearby objects</summary>
+        <p>Across {count(flags.road_available)} pairs with ground estimates, the number of boxes containing near-ground points changed from {flags.v6.road} in V6 to {flags.v7_trial.road} in V7. Across {count(flags.paired)} pairs with both predictions, the counts for points from nearby objects were {flags.v6.neighbor} and {flags.v7_trial.neighbor}. These flags require review.</p>
       </details>}
     </section>
   );
@@ -94,19 +91,30 @@ function CaseExplorer() {
   const match = catalog.find(c => c.reference_source === "lidar_qc" && c.scene === selected.scene &&
     c.instance_token === selected.track && c.range[0] === selected.a && c.range[1] === selected.b);
   const rows = frames.filter(row => row.case === selected.id && row.task === task);
-  const demo = overview.demo_interpolation;
+  const pair = replay[task];
+  const comparison = {
+    I: "Auto interpolation vs. LiDAR refinement at each intermediate frame",
+    P: "Constant velocity vs. one-step prediction without a new scan",
+    T: "Constant velocity vs. one-step tracking with a new scan",
+  }[task];
   return (
     <section aria-labelledby="examples">
       <div className="heading">
-        <h2 id="examples">{overview.demo_cases} ca LiDAR đã kiểm tra</h2>
-        <select aria-label="Kết quả theo tác vụ" value={task} onChange={e => setTask(e.target.value as typeof task)}>
-          <option value="I">Nội suy</option><option value="P">Dự báo</option><option value="T">Bám scan +1</option>
+        <h2 id="examples">{overview.demo_cases} reviewed LiDAR cases</h2>
+        <select aria-label="Results by task" value={task} onChange={e => setTask(e.target.value as typeof task)}>
+          <option value="I">Interpolation</option><option value="P">Forecast</option><option value="T">Tracking with scan +1</option>
         </select>
       </div>
-      <p>Với mốc sạch, V6 và V7 cùng đạt {demo.v6}/{demo.valid} khung nội suy chấm được
-        trên {demo.total} vị trí tuyển chọn.</p>
+      <div className="replay">
+        <p><strong>Studio replay</strong> · {comparison} · {pair.n} paired frames</p>
+        <div>
+          <span>Mean 3D IoU <b>{pair.before_iou.toFixed(3)} → {pair.after_iou.toFixed(3)}</b></span>
+          <span>Mean center error <b>{(pair.before_xyz * 100).toFixed(2)} → {(pair.after_xyz * 100).toFixed(2)} cm</b></span>
+        </div>
+      </div>
+      <p>Separate research comparison · V6 vs. V7{task === "I" && " · 51 of 53 frames have valid references"}</p>
       <div className="explorer">
-        <div className="case-list" role="group" aria-label="Chọn ca">
+        <div className="case-list" role="group" aria-label="Select case">
           {cases.map(c => <button key={c.id} aria-pressed={selected.id === c.id} onClick={() => setSelected(c)}>
             <span>{c.id}</span>{c.title}
           </button>)}
@@ -115,28 +123,28 @@ function CaseExplorer() {
           <div className="heading">
             <h3>{selected.title} <small>· {selected.scene} · F{selected.a}–{selected.b}</small></h3>
             {match && <a href={"/studio.html#/scenes/" + encodeURIComponent(match.scene_token) + "?mode=guide"}>
-              Mở ca trong Studio ↗
+              Open in Studio ↗
             </a>}
           </div>
-          {selected.outside_inclusive.map(([a,b]) => <p key={a}>Ngoài cảnh F{a}–{b}. Hai đoạn được chấm riêng.</p>)}
+          {selected.outside_inclusive.map(([a,b]) => <p key={a}>Outside at F{a}–{b}. The two segments are scored separately.</p>)}
           <div className="scroll">
             <table>
-              <thead><tr><th>Khung</th><th>Mốc</th><th>V6</th><th>V7 thử</th><th>Tâm (m)</th><th>Yaw (°)</th><th>IoU 3D</th></tr></thead>
+              <thead><tr><th>Frame</th><th>Anchor</th><th>V6</th><th>V7 trial</th><th>Center (m)</th><th>Yaw (°)</th><th>IoU 3D</th></tr></thead>
               <tbody>{rows.map(row => {
                 const metrics = task === "I" ? row.v7_trial : row.v6;
                 return <tr key={row.left + "-" + row.frame}>
                   <th scope="row">F{row.frame}</th><td>{row.left} → {row.right}</td>
-                  {!row.valid ? <td colSpan={5}>Thiếu tham chiếu</td> : <>
+                  {!row.valid ? <td colSpan={5}>No reference</td> : <>
                     {[row.v6, row.v7_trial].map((arm, i) =>
-                      <td key={i} className={arm.pass ? "pass" : "loss"}>{arm.pass ? "Đạt" : arm.emitted ? "Trượt" : "Thiếu hộp"}</td>)}
+                      <td key={i} className={arm.pass ? "pass" : "loss"}>{arm.pass ? "Pass" : arm.emitted ? "Fail" : "Missing box"}</td>)}
                     <td>{measure(metrics.center)}</td><td>{measure(metrics.yaw)}</td><td>{measure(metrics.iou)}</td>
                   </>}
                 </tr>;
               })}</tbody>
             </table>
           </div>
-          <p className="caption">Sai số tâm, hướng và IoU theo cấu hình pilot · {task === "I" ? "V7 nội suy" : task === "P" ? "V6 dự báo từ hai mốc lịch sử" : "V6 với scan mới"}.</p>
-          {!match && <p className="caption">Cần bộ demo QC tương ứng để mở ca này trong Studio.</p>}
+          <p className="caption">Center error, yaw error and IoU for the selected method · {task === "I" ? "V7 interpolation" : task === "P" ? "V6 forecast using two past anchors" : "V6 with a new scan"}.</p>
+          {!match && <p className="caption">Load the matching QC demo to open this case in Studio.</p>}
         </div>
       </div>
     </section>
@@ -147,21 +155,20 @@ function Research() {
   const { V10, V11 } = research.automatic_vehicle_top1;
   const qc = limits.reference_assisted_qc;
   return <section aria-labelledby="research">
-    <h2 id="research">Kết quả nghiên cứu V8–V11</h2>
+    <h2 id="research">V8–V11 research results</h2>
     <div className="research">
       <div>
-        <h3>Tự chọn ứng viên đầu tiên</h3>
-        <p>Trên {V11.n} vị trí xe, V7 đạt {V11.before} hộp, V10 đạt {V10.after} và V11 đạt {V11.after}.
-          V11 sửa đúng {V11.rescued} hộp nhưng làm sai {V11.broken} hộp đã đúng. Studio vẫn cần người duyệt.</p>
+        <h3>Automatic top-ranked selection</h3>
+        <p>Across {V11.n} vehicle positions, V7 passed {V11.before} boxes, V10 passed {V10.after} and V11 passed {V11.after}. V11 corrected {V11.rescued} boxes but introduced errors in {V11.broken} previously correct boxes. Review is still required.</p>
       </div>
       <div>
-        <h3>Sau QC có đối chiếu đáp án</h3>
-        <p>Số hộp đạt trên {count(qc.valid)} vị trí nội suy dài</p>
+        <h3>After reference-assisted review</h3>
+        <p>Boxes passing across {count(qc.valid)} long-range interpolation positions</p>
         <div className="stages">{[results.L.v7_trial, qc.V8_quality, qc.V9_cluster, qc.V10, qc.V11].map((n,i) =>
           <span key={i}>V{i+7}{i ? " QC" : ""}<b>{n}</b></span>)}</div>
       </div>
     </div>
-    <p className="note">Nhóm chưa kiểm chứng trên tập dữ liệu độc lập. Thời gian tiết kiệm so với CVAT chưa đo.</p>
+    <p className="note">Independent validation and a timed comparison with CVAT are still pending.</p>
   </section>;
 }
 
@@ -169,14 +176,13 @@ function Dashboard() {
   return <>
     <header><nav>
       <a href="/"><Logo /></a>
-      <a className="studio" href="/studio.html#/">Mở Studio ↗</a>
+      <a className="studio" href="/studio.html#/">Open Studio ↗</a>
     </nav></header>
     <main>
       <div className="intro">
-        <div className="eyebrow">nuScenes mini · Kết quả hồi cứu</div>
-        <h1>Benchmark LiDAR</h1>
-        <p>{overview.scored_tracks}/{overview.indexed_tracks} vật thể có kết quả chấm.
-          Mỗi hộp cần đạt cả tiêu chí hình học và độ sát điểm LiDAR.</p>
+        <div className="eyebrow">Nguyen Cong Quy · nuScenes mini · Retrospective evaluation</div>
+        <h1>LiDAR benchmark</h1>
+        <p>{overview.scored_tracks}/{overview.indexed_tracks} objects evaluated. Each box must pass both geometry and point-support checks.</p>
       </div>
       <Comparison />
       <CaseExplorer />

@@ -11,7 +11,7 @@ interface Benchmark {
   examples: { window: string; baseline: number; f2: number }[];
 }
 
-const { format } = new Intl.NumberFormat("vi-VN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const { format } = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function BenchmarkResults() {
   const [data, setData] = useState<Benchmark>();
@@ -33,36 +33,34 @@ export function BenchmarkResults() {
   return (
     <section className="story-chapter result-chapter" id="chapter-evidence">
       <div>
-        <p className="story-label">04 · Kết quả dự đoán tiến</p>
-        <h2>Thêm mốc F2 giúp dự đoán F4 ra sao?</h2>
+        <p className="story-label">04 · Forward prediction</p>
+        <h2>How much does a second anchor at F2 help?</h2>
         <p>
-          Trong một thử nghiệm riêng, F4 là khung cần dự đoán. Nhóm đo khoảng cách từ tâm dự đoán tới tâm tham
-          chiếu của cùng vật thể tại F4, khi chỉ có F0 và khi có thêm F2. Sai số trung vị càng thấp càng tốt.
+          We predicted the center of the same object at F4 twice, first using only F0 and then using F0 and F2. A lower median distance to the reference center indicates a better forecast.
         </p>
         <p id="benchmark-counts">
           {data
-            ? `${data.windows} cửa sổ · ${data.tracks} track · ${data.scenes} cảnh nuScenes mini`
-            : "Đang tải số liệu đối chứng…"}
+            ? `${data.windows} windows · ${data.tracks} track · ${data.scenes} nuScenes mini scenes`
+            : "Loading baseline results…"}
         </p>
-        <p id="benchmark-coverage">{data && `${data.scored} cửa sổ có đối chứng F4.`}</p>
+        <p id="benchmark-coverage">{data && `${data.scored} windows with paired F4 results.`}</p>
       </div>
       <p id="benchmark-status" role="status" hidden={!!data}>
-        {failed ? "Chưa tải được số liệu đối chứng." : "Đang tải kết quả…"}
+        {failed ? "Could not load baseline results." : "Loading results…"}
       </p>
       {data && (
         <div id="benchmark-results">
-          {["Chỉ F0", "F0 + F2"].map((label, i) => (
+          {["F0 only", "F0 + F2"].map((label, i) => (
             <div className="result-bar" key={label}>
               <span>{label}</span>
               <strong>{format(data.medians[i])} m</strong>
-              <meter min={0} max={25} value={data.medians[i]} title="Sai số tâm trung vị tại F4, mét">
+              <meter min={0} max={25} value={data.medians[i]} title="Median center error at F4 in meters">
                 {data.medians[i]}
               </meter>
             </div>
           ))}
           <p id="benchmark-outcomes">
-            {data.outcomes[0]} tốt hơn · {data.outcomes[1]} xấu hơn · {data.outcomes[2]} hòa. {data.large} ca
-            vẫn lệch ít nhất 2 m.
+            {data.outcomes[0]} improved · {data.outcomes[1]} worse · {data.outcomes[2]} tied. {data.large} cases still have at least 2 m of error.
           </p>
           <div className="story-examples">
             {["W061", "W018"].map((id) => {
@@ -71,7 +69,7 @@ export function BenchmarkResults() {
                 sample && (
                   <p key={id}>
                     <b>
-                      {id} · {id === "W061" ? "Bám tốt hơn" : "Vẫn lệch lớn"}
+                      {id} · {id === "W061" ? "Improved tracking" : "Large residual error"}
                     </b>
                     <strong data-example={id}>
                       {format(sample.baseline)} → {format(sample.f2)} m
@@ -82,7 +80,7 @@ export function BenchmarkResults() {
             })}
           </div>
           <small>
-            Nguồn số liệu · Phong, <a href="/home/paired-f4.json">tóm tắt đối chứng từng cửa sổ F4</a>.
+            Source · Phong, <a href="/home/paired-f4.json">paired results for each F4 window</a>.
           </small>
         </div>
       )}

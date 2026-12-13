@@ -14,67 +14,67 @@ export function LidarPane() {
           id="three-mount"
           className="three-mount"
           tabIndex={0}
-          aria-label="Đám mây điểm LiDAR 3D"
+          aria-label="3D LiDAR point cloud"
         ></div>
         <div className="lidar-controls">
-          <div className="lidar-tools" role="group" aria-label="Chế độ hiển thị LiDAR">
+          <div className="lidar-tools" role="group" aria-label="LiDAR display mode">
             <button type="button" data-lidar-mode="overview" aria-pressed="true">
-              Toàn cảnh
+              Overview
             </button>
             <button type="button" data-lidar-mode="annotation" aria-pressed="false">
-              Gán nhãn
+              Annotate
             </button>
-            <label id="lidar-box-toggle" title="Hiện hộp trong toàn cảnh">
-              <input id="lidar-overview-boxes" defaultChecked type="checkbox" /> Hộp
+            <label id="lidar-box-toggle" title="Show boxes in overview">
+              <input id="lidar-overview-boxes" defaultChecked type="checkbox" /> Boxes
             </label>
           </div>
-          <div className="lidar-tools lidar-actions" role="group" aria-label="Điều hướng camera LiDAR">
-            <button type="button" id="lidar-focus" title="Cận cảnh vật thể" aria-label="Cận cảnh LiDAR" disabled>
-              <AimOutlined /><span>Cận cảnh</span>
+          <div className="lidar-tools lidar-actions" role="group" aria-label="LiDAR camera controls">
+            <button type="button" id="lidar-focus" title="Focus on object" aria-label="Focus LiDAR" disabled>
+              <AimOutlined /><span>Focus</span>
             </button>
             <button type="button" id="lidar-views-button" popoverTarget="lidar-views"
-              aria-label="Góc nhìn LiDAR" title="Chọn góc nhìn và xoay">
-              <EyeOutlined /><span>Góc nhìn</span>
+              aria-label="LiDAR view" title="Choose view and rotation">
+              <EyeOutlined /><span>View</span>
             </button>
-            <button type="button" id="lidar-reset" title="Đặt lại góc nhìn (R)" aria-label="Đặt lại góc nhìn LiDAR">
-              <ReloadOutlined /><span>Đặt lại</span>
+            <button type="button" id="lidar-reset" title="Reset view (R)" aria-label="Reset LiDAR view">
+              <ReloadOutlined /><span>Reset</span>
             </button>
-            <button type="button" id="lidar-fullscreen" aria-label="Toàn màn hình LiDAR"
-              aria-pressed="false" title="Toàn màn hình LiDAR">
+            <button type="button" id="lidar-fullscreen" aria-label="Full-screen LiDAR"
+              aria-pressed="false" title="Full-screen LiDAR">
               <FullscreenOutlined />
             </button>
           </div>
           <button type="button" id="lidar-settings-button" popoverTarget="lidar-settings"
-            aria-label="Cài đặt hiển thị LiDAR" title="Cài đặt hiển thị LiDAR">
+            aria-label="LiDAR display settings" title="LiDAR display settings">
             <SettingOutlined />
           </button>
         </div>
-        <div id="lidar-views" popover="auto" className="studio-settings" aria-label="Góc nhìn LiDAR">
-          <SettingsHeading title="Góc nhìn LiDAR" />
-          <label htmlFor="lidar-preset">Góc nhìn</label>
-          <select id="lidar-preset" aria-label="Góc nhìn LiDAR 3D">
-            <option value="perspective">Phối cảnh</option>
-            <option value="top">Từ trên</option>
-            <option value="front">Từ trước</option>
-            <option value="rear">Từ sau</option>
-            <option value="side">Từ bên</option>
+        <div id="lidar-views" popover="auto" className="studio-settings" aria-label="LiDAR view">
+          <SettingsHeading title="LiDAR view" />
+          <label htmlFor="lidar-preset">View</label>
+          <select id="lidar-preset" aria-label="3D LiDAR view">
+            <option value="perspective">Perspective</option>
+            <option value="top">Top</option>
+            <option value="front">Front</option>
+            <option value="rear">Rear</option>
+            <option value="side">Side</option>
           </select>
-          <button type="button" data-lidar-rotate="-15" aria-label="Xoay trái 15 độ">
-            <RotateLeftOutlined /> Trái 15°
+          <button type="button" data-lidar-rotate="-15" aria-label="Rotate left 15 degrees">
+            <RotateLeftOutlined /> Left 15°
           </button>
-          <button type="button" data-lidar-rotate="15" aria-label="Xoay phải 15 độ">
-            <RotateRightOutlined /> Phải 15°
+          <button type="button" data-lidar-rotate="15" aria-label="Rotate right 15 degrees">
+            <RotateRightOutlined /> Right 15°
           </button>
         </div>
         <LidarSettings />
         <div className="lidar-footer">
           <output id="lidar-rgb-status" className="lidar-status" aria-live="off"></output>
-          <label className="ego-toggle" title="Mô hình minh họa · Mũi tên chỉ hướng đầu xe">
-            <input type="checkbox" id="lidar-ego" defaultChecked /> Xe<span> thu dữ liệu</span>
+          <label className="ego-toggle" title="Reference model · Arrow shows the front of the vehicle">
+            <input type="checkbox" id="lidar-ego" defaultChecked /> Sensor<span> vehicle</span>
           </label>
         </div>
         <div id="three-fallback" className="three-fallback" hidden>
-          <p>Trình duyệt không mở được WebGL.</p>
+          <p>WebGL is unavailable in this browser.</p>
         </div>
       </div>
     </div>
@@ -94,10 +94,10 @@ function LidarReadout() {
             <strong>
               <AimOutlined /> {box.name}
             </strong>
-            <span>Góc xoay {box.yaw.toFixed(1)}°</span>
+            <span>Yaw {box.yaw.toFixed(1)}°</span>
           </div>
           <dl>
-            {["Dài", "Rộng", "Cao", "Tâm X", "Tâm Y", "Tâm Z"].map((label, i) => {
+            {["Length", "Width", "Height", "Center X", "Center Y", "Center Z"].map((label, i) => {
               const value = values[i];
               return (
                 <div key={label}>
@@ -111,15 +111,15 @@ function LidarReadout() {
           </dl>
           {box.editable && (
             <p className="readout-tips">
-              <kbd>Alt</kbd> Chỉnh chậm <kbd>Shift</kbd> Xoay <kbd>K</kbd> Đặt mốc
+              <kbd>Alt</kbd> Fine adjustment <kbd>Shift</kbd> Rotate <kbd>K</kbd> Set anchor
             </p>
           )}
         </>
       ) : (
         <div className="readout-empty">
           <AimOutlined />
-          <strong>Chọn một vật thể</strong>
-          <span>Xem kích thước và vị trí hộp trên LiDAR.</span>
+          <strong>Select an object</strong>
+          <span>Inspect box size and position in LiDAR.</span>
         </div>
       )}
     </div>
@@ -130,30 +130,30 @@ export function CameraPane() {
   return (
     <section id="camera-strip" className="pane-source">
       <div className="rgb-tools">
-        <select id="camera-choice" className="select-compact" aria-label="Camera hiển thị"></select>
-        <button type="button" id="zoom-out" hidden title="Trở lại lưới camera">
-          <AppstoreOutlined /> 6 camera
+        <select id="camera-choice" className="select-compact" aria-label="Camera view"></select>
+        <button type="button" id="zoom-out" hidden title="Back to camera grid">
+          <AppstoreOutlined /> 6 cameras
         </button>
-        <label title="Hiện hộp 3D">
-          <input id="rgb-boxes" aria-label="Hộp 3D" type="checkbox" defaultChecked />
-          <BorderOutlined /> <span>Hộp 3D</span>
+        <label title="Show 3D boxes">
+          <input id="rgb-boxes" aria-label="3D boxes" type="checkbox" defaultChecked />
+          <BorderOutlined /> <span>3D boxes</span>
         </label>
-        <label title="Hiện điểm LiDAR">
-          <input id="rgb-points" aria-label="Điểm LiDAR" type="checkbox" />
+        <label title="Show LiDAR points">
+          <input id="rgb-points" aria-label="LiDAR points" type="checkbox" />
           <CloudOutlined /> <span>LiDAR</span>
         </label>
       </div>
       <LidarReadout />
       <div id="rgb-grid"></div>
-      <small id="rgb-status">Bấm ảnh để phóng to</small>
+      <small id="rgb-status">Click image to enlarge</small>
     </section>
   );
 }
 
 const sections = {
-  top: ["Trên", "trên"],
-  front: ["Sau", "sau"],
-  side: ["Bên", "bên"],
+  top: ["Top", "top"],
+  front: ["Rear", "rear"],
+  side: ["Side", "side"],
 };
 
 export function SectionPane({ view }: { view: keyof typeof sections }) {
@@ -161,7 +161,7 @@ export function SectionPane({ view }: { view: keyof typeof sections }) {
   return (
     <div className="pane-source" id={`pane-${view}`}>
       <canvas width={560} height={280} tabIndex={-1} aria-label={label} hidden />
-      <p>Chọn hộp để xem mặt {face}.</p>
+      <p>Select a box to see the {face}.</p>
     </div>
   );
 }

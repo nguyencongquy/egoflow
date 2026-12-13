@@ -139,13 +139,13 @@ def refine(x, p, cat, anchors=(), hand=False, ablation="full"):
 def fit_anchor(b, p, cat):
     x, msg = v6.fit_anchor(b, p, cat)
     if max(gaps(b, p)) <= 0.10:
-        return b, "Giữ mốc sát điểm"
+        return b, "Keep well-fitted anchor"
     if x is not b or support(b, p).sum() < 10:
         return x, msg
     y = refine(x, p, cat, hand=True)
     if y is x or delta(y, b)[0] > 0.5:
         return x, msg
-    return y, "Xem bản fit"
+    return y, "Preview fit"
 
 
 def interval(b, p, a, c, cat, S, t):

@@ -307,7 +307,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             case = bench.cases.get(segs[2])
             if case is not None and len(segs) == 4 and segs[3] == "oracle":
                 if case.get("outside"):
-                    raise BadRequestError("disconnected_interval", "Không nối qua khoảng ngoài cảnh.")
+                    raise BadRequestError("disconnected_interval", "Cannot interpolate across an Outside interval.")
                 self._send_json(HTTPStatus.OK, bench.oracle(segs[2]))
                 return
             if case is None or len(segs) != 3:

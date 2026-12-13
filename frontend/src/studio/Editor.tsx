@@ -49,12 +49,12 @@ function ListDivider() {
       role="separator"
       tabIndex={0}
       className="list-divider"
-      aria-label="Chiều cao danh sách vật thể"
+      aria-label="Object list height"
       aria-orientation="horizontal"
       aria-valuemin={Math.min(25, percent)}
       aria-valuemax={Math.max(60, percent)}
       aria-valuenow={percent}
-      title="Kéo hoặc dùng ↑ ↓ để chia vùng. Nhấp đúp để đặt lại."
+      title="Drag or press ↑ ↓ to resize. Double-click to reset."
       onDoubleClick={reset}
       onKeyDown={(event) => {
         if (event.key === "Home") reset();
@@ -102,7 +102,7 @@ export function Editor({ active }: { active: boolean }) {
           <div id="frame-message" hidden role="status">
             <span></span>{" "}
             <button id="btn-retry-frame" type="button" className="btn btn-sm" hidden>
-              Thử lại
+              Retry
             </button>
           </div>
         </section>
@@ -111,7 +111,7 @@ export function Editor({ active }: { active: boolean }) {
           className="grip"
           onPointerDown={resizeSidebar}
           data-side="right"
-          title="Kéo để đổi độ rộng thanh bên"
+          title="Drag to resize the sidebar"
         ></div>
         <div id="workspace-sidebar" className="workspace-sidebar">
           <TrackPanels />
@@ -120,18 +120,18 @@ export function Editor({ active }: { active: boolean }) {
           <div id="workspace-keyframe-actions" className="workspace-keyframe-actions" hidden>
             <small id="anchor-context"></small>
             <button id="btn-next-anchor" className="btn btn-sm btn-ok" hidden>
-              Mốc tiếp theo <kbd>K</kbd>
+              Next anchor <kbd>K</kbd>
             </button>
             <button type="button" id="btn-cancel-draft" className="btn btn-sm" hidden>
-              Hoàn nguyên
+              Revert
             </button>
             <button
               id="btn-confirm-keyframe"
               type="button"
               className="btn btn-sm btn-ok"
-              title="Lưu hộp ở khung này làm mốc (K)"
+              title="Save the current box as an anchor (K)"
             >
-              Đặt mốc <kbd>K</kbd>
+              Set anchor <kbd>K</kbd>
             </button>
           </div>
         </div>

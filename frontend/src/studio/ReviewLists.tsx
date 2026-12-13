@@ -25,17 +25,17 @@ function BatchForm({ view }: { view: SegmentView }) {
     <div className="batch-controls" aria-busy={pending}>
       <div className="field-grid-2">
         <label className="field-stack">
-          Lớp vật thể
+          Object class
           <select
             id="batch-filter-class" value={category} disabled={pending}
             onChange={(e) => { setCategory(e.target.value); setPreview(null); }}
           >
-            <option value="all">Tất cả lớp</option>
+            <option value="all">All classes</option>
             {view.categories.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
         <label className="field-stack">
-          Rủi ro tối đa
+          Maximum risk
           <input
             id="batch-filter-max-risk" type="number" min="0" max="1" step="0.01" value={risk}
             disabled={pending} aria-invalid={!valid}
@@ -44,21 +44,21 @@ function BatchForm({ view }: { view: SegmentView }) {
         </label>
       </div>
       <div id="batch-preview-box" role="status">
-        {!valid ? "Nhập mức rủi ro từ 0 đến 1." : pending ? "Đang xử lý…" : !preview
-          ? "Xem trước để kiểm tra các hộp sẽ được duyệt."
+        {!valid ? "Enter a risk between 0 and 1." : pending ? "Working…" : !preview
+          ? "Preview boxes before approval."
           : (
             <>
-              <strong>{preview.affected_box_count} hộp nháp · {preview.affected_track_ids.length} vật thể</strong>
-              <span>{preview.matched_segment_ids.length} đoạn khớp · Giữ {preview.preserved_keyframe_count} mốc</span>
+              <strong>{preview.affected_box_count} draft boxes · {preview.affected_track_ids.length} objects</strong>
+              <span>{preview.matched_segment_ids.length} matching segments · Keep {preview.preserved_keyframe_count} anchors</span>
               {!!preview.blocked_untrusted_segments.length && (
-                <span className="review-warn">{preview.blocked_untrusted_segments.length} đoạn chưa đủ điều kiện duyệt nhóm</span>
+                <span className="review-warn">{preview.blocked_untrusted_segments.length} segments ineligible for bulk approval</span>
               )}
               {!!preview.skipped_needs_categorization_count && (
-                <span>Bỏ qua {preview.skipped_needs_categorization_count} hộp chưa phân lớp</span>
+                <span>Dismiss {preview.skipped_needs_categorization_count} unclassified boxes</span>
               )}
               {!!preview.affected_track_ids.length && (
                 <details>
-                  <summary>Vật thể sẽ duyệt</summary>
+                  <summary>Objects to approve</summary>
                   {preview.affected_track_ids.map(id => view.names.get(id) || id).join(", ")}
                 </details>
               )}
@@ -67,11 +67,11 @@ function BatchForm({ view }: { view: SegmentView }) {
       </div>
       <div className="batch-btn-row">
         <button id="btn-batch-preview" type="button" className="btn" disabled={!valid || pending} onClick={() => run(false)}>
-          Xem trước
+          Preview
         </button>
         <button id="btn-batch-apply" type="button" className="btn btn-primary"
           disabled={!view.editable || pending || !preview?.affected_box_count} onClick={() => run(true)}>
-          Duyệt nhóm
+          Bulk approve
         </button>
       </div>
     </div>
@@ -84,7 +84,7 @@ function SegmentSuggestions({ view }: { view: SegmentView }) {
     <>
       {!!view.candidates.length && (
         <details id="reid-section" className="review-fold">
-          <summary>Kiểm tra trùng ID · {view.candidates.length}</summary>
+          <summary>Check duplicate IDs · {view.candidates.length}</summary>
           <ul id="reid-list" className="qa-list">
             {view.candidates.map(c => (
               <li key={c.track_id + ":" + c.target_track_id + ":" + c.frame_index}>
@@ -93,13 +93,13 @@ function SegmentSuggestions({ view }: { view: SegmentView }) {
                   <span>F{c.frame_index} <ArrowRightOutlined /></span>
                 </button>
                 <div className="review-actions">
-                  <details className="review-details"><summary>Lý do</summary><div>{c.reason}</div></details>
+                  <details className="review-details"><summary>Reason</summary><div>{c.reason}</div></details>
                   {view.editable && (
                     <>
                       {c.kind === "reentry_fragment" && (
-                        <button type="button" className="btn" onClick={() => view.resolve(c, "merge")}>Gộp</button>
+                        <button type="button" className="btn" onClick={() => view.resolve(c, "merge")}>Merge</button>
                       )}
-                      <button type="button" className="btn" onClick={() => view.resolve(c, "keep_separate")}>Giữ riêng</button>
+                      <button type="button" className="btn" onClick={() => view.resolve(c, "keep_separate")}>Keep separate</button>
                     </>
                   )}
                 </div>
@@ -110,7 +110,7 @@ function SegmentSuggestions({ view }: { view: SegmentView }) {
       )}
       {!!view.intermediate.length && (
         <details id="intermediate-section" className="review-fold">
-          <summary>Vật thể trung gian · {view.intermediate.length}</summary>
+          <summary>Intermediate objects · {view.intermediate.length}</summary>
           <ul id="intermediate-list" className="qa-list">
             {view.intermediate.map(item => (
               <li key={item.track_id}>
@@ -118,7 +118,7 @@ function SegmentSuggestions({ view }: { view: SegmentView }) {
                   <strong>{name(item.track_id)}</strong>
                   <span>F{item.first_frame}–F{item.last_frame} <ArrowRightOutlined /></span>
                 </button>
-                <span>{item.nuscenes_category} · {item.box_count} khung · {formatElapsed(item.elapsed_s)}</span>
+                <span>{item.nuscenes_category} · {item.box_count} frames · {formatElapsed(item.elapsed_s)}</span>
               </li>
             ))}
           </ul>
@@ -142,15 +142,15 @@ function SegmentQueue({ view }: { view: SegmentView }) {
   return (
     <>
       <div className="review-toolbar">
-        {batch ? <strong>Duyệt theo nhóm</strong> : (
-          <select aria-label="Lọc đoạn" value={filter} onChange={e => setFilter(e.target.value)}>
-            <option value="all">Tất cả đoạn ({view.list.length})</option>
-            <option value="pending">Cần duyệt ({view.unreviewed})</option>
-            <option value="high">Rủi ro cao (≥ 0,6)</option>
+        {batch ? <strong>Bulk review</strong> : (
+          <select aria-label="Filter segments" value={filter} onChange={e => setFilter(e.target.value)}>
+            <option value="all">All segments ({view.list.length})</option>
+            <option value="pending">Needs review ({view.unreviewed})</option>
+            <option value="high">High risk (≥ 0.6)</option>
           </select>
         )}
         <button type="button" className="btn" aria-expanded={batch} onClick={() => setBatch(!batch)}>
-          {!batch && <GroupOutlined />} {batch ? "Đóng" : "Duyệt nhóm"}
+          {!batch && <GroupOutlined />} {batch ? "Close" : "Bulk approve"}
         </button>
       </div>
       <div className="review-body" key={batch ? "batch" : filter}>
@@ -158,7 +158,7 @@ function SegmentQueue({ view }: { view: SegmentView }) {
           <>
             <SegmentSuggestions view={view} />
             <ul id="segment-list" className="qa-list">
-              {!list.length && <li className="track-empty">Không có đoạn phù hợp.</li>}
+              {!list.length && <li className="track-empty">No matching segments.</li>}
               {list.map(seg => {
                 const risk = seg.risk_score ?? 0;
                 const frame = seg.suggested_review_frame ?? seg.start_frame;
@@ -167,32 +167,32 @@ function SegmentQueue({ view }: { view: SegmentView }) {
                   <li key={seg.track_id + ":" + seg.start_frame + ":" + seg.end_frame}
                     data-current={selected === seg.track_id}>
                     <button type="button" className="review-jump" onClick={() => view.jump(seg.track_id, frame)}
-                      title={seg.track_id} aria-label={name + ", đến F" + frame}>
+                      title={seg.track_id} aria-label={name + ", go to F" + frame}>
                       <strong>{name}</strong>
-                      <span>Đến F{frame} <ArrowRightOutlined /></span>
+                      <span>Go to F{frame} <ArrowRightOutlined /></span>
                     </button>
                     <div className="review-meta">
                       <span>F{seg.start_frame}–F{seg.end_frame} · {seg.span_s.toFixed(1)} s</span>
                       <b className={risk >= 0.6 ? "review-error" : risk >= 0.35 ? "review-warn" : ""}>
-                        Rủi ro {risk.toFixed(2)}
+                        Risk {risk.toFixed(2)}
                       </b>
                     </div>
                     <div className="review-actions">
                       <details className="review-details">
-                        <summary>{seg.needs_categorization ? "Chưa phân lớp" : !seg.needs_review ? "Đã duyệt"
-                          : seg.interval_recommendation === "request_keyframe" ? "Gợi ý thêm mốc" : "Chi tiết đoạn"}</summary>
+                        <summary>{seg.needs_categorization ? "Unclassified" : !seg.needs_review ? "Approved"
+                          : seg.interval_recommendation === "request_keyframe" ? "Suggest anchor" : "Segment details"}</summary>
                         <div>
                           <div className="badge-row"><StatusBadges item={seg} /></div>
                           <span>{seg.native_category} · {seg.est_pass_prob_095 != null
                             ? "P95 " + (seg.est_pass_prob_095 * 100).toFixed(1) + "%"
-                            : seg.calibration_support || "Chưa hiệu chuẩn"}</span>
+                            : seg.calibration_support || "Uncalibrated"}</span>
                           <span>{seg.risk_reasons?.join(", ")}</span>
                         </div>
                       </details>
                       {view.editable && seg.needs_review && !seg.needs_categorization && (
                         <button type="button" className="btn accept-segment" onClick={() => view.accept(seg)}
-                          aria-label={"Duyệt " + name + " từ F" + seg.start_frame + " đến F" + seg.end_frame}>
-                          <CheckOutlined /> Duyệt
+                          aria-label={"Approve " + name + " from F" + seg.start_frame + " to F" + seg.end_frame}>
+                          <CheckOutlined /> Approve
                         </button>
                       )}
                     </div>

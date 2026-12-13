@@ -7,7 +7,7 @@
     "cat": "vehicle.truck",
     "a": 12,
     "b": 19,
-    "title": "Xe tải",
+    "title": "Truck",
     "windows": [
       {
         "task": "I",
@@ -53,7 +53,7 @@
     "cat": "vehicle.bus.rigid",
     "a": 20,
     "b": 23,
-    "title": "Bus NUS",
+    "title": "NUS bus",
     "windows": [
       {
         "task": "I",
@@ -99,7 +99,7 @@
     "cat": "vehicle.car",
     "a": 10,
     "b": 19,
-    "title": "SUV vào cua",
+    "title": "Turning SUV",
     "windows": [
       {
         "task": "I",
@@ -145,7 +145,7 @@
     "cat": "vehicle.car",
     "a": 21,
     "b": 29,
-    "title": "Xe đổi tốc",
+    "title": "Speed change",
     "windows": [
       {
         "task": "I",
@@ -191,7 +191,7 @@
     "cat": "vehicle.car",
     "a": 0,
     "b": 13,
-    "title": "Che khuất",
+    "title": "Occlusion",
     "windows": [
       {
         "task": "I",
@@ -275,7 +275,7 @@
     "cat": "human.pedestrian.adult",
     "a": 14,
     "b": 16,
-    "title": "Người đi bộ",
+    "title": "Pedestrian",
     "windows": [
       {
         "task": "I",

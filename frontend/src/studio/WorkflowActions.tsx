@@ -6,15 +6,15 @@ export function WorkflowActions() {
   if (!view) return null;
   const { status, reviewer, execute, askReason } = view;
   async function submit() {
-    if (await confirmAction("Gửi cảnh để kiểm tra?",
-      "Hãy kiểm tra các hộp và đoạn dự đoán. Sau khi gửi, cảnh sẽ bị khóa cho đến khi có yêu cầu sửa.",
-      status === "rework" ? "Gửi lại" : "Gửi kiểm tra")) execute("submit_qa");
+    if (await confirmAction("Submit scene for review?",
+      "Check the boxes and predicted segments. Submission locks the scene until changes are requested.",
+      status === "rework" ? "Resubmit" : "Submit for review")) execute("submit_qa");
   }
   const primary = "btn btn-sm btn-primary";
   if (status === "todo" || status === "pre_labeled")
     return (
       <button type="button" className={primary} onClick={() => execute("claim")}>
-        Nhận cảnh
+        Claim scene
       </button>
     );
   if (status === "in_labeling" || status === "rework")
@@ -22,11 +22,11 @@ export function WorkflowActions() {
       <>
         {status === "in_labeling" && (
           <button type="button" className="btn btn-sm" onClick={() => execute("unclaim")}>
-            Trả cảnh
+            Release scene
           </button>
         )}
         <button type="button" className={primary} onClick={submit}>
-          {status === "rework" ? "Gửi lại" : "Gửi kiểm tra"}
+          {status === "rework" ? "Resubmit" : "Submit for review"}
         </button>
       </>
     );
@@ -37,12 +37,12 @@ export function WorkflowActions() {
         <button
           type="button"
           className="btn btn-sm btn-danger"
-          onClick={() => askReason("request_rework", "Yêu cầu sửa", "Lý do yêu cầu sửa")}
+          onClick={() => askReason("request_rework", "Request changes", "Reason for requesting changes")}
         >
-          Yêu cầu sửa
+          Request changes
         </button>
         <button type="button" className={primary} onClick={() => execute("approve")}>
-          Duyệt cảnh
+          Approve scene
         </button>
       </>
     );
@@ -51,9 +51,9 @@ export function WorkflowActions() {
       <button
         type="button"
         className="btn btn-sm"
-        onClick={() => askReason("reopen", "Mở lại cảnh", "Lý do mở lại")}
+        onClick={() => askReason("reopen", "Reopen scene", "Reason for reopening")}
       >
-        Mở lại
+        Reopen
       </button>
     );
   return null;

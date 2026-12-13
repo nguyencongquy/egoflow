@@ -2,21 +2,19 @@ import { BenchmarkResults } from "./BenchmarkResults";
 
 export function ResearchStory() {
   return (
-    <article className="story-chapters" aria-label="Nghiên cứu EgoFlow">
+    <article className="story-chapters" aria-label="EgoFlow research">
       <section className="story-chapter" id="chapter-problem">
         <div>
-          <p className="story-label">01 · Giới thiệu</p>
-          <h2>Một xe, nhiều khung hình</h2>
+          <p className="story-label">01 · Introduction</p>
+          <h2>One vehicle across multiple frames</h2>
           <p>
-            Ngay cả một chiếc xe đang đỗ cũng đổi vị trí trên màn hình khi xe mang cảm biến chạy qua. Nếu vẽ lại
-            hộp 3D ở mỗi khung, người gán nhãn phải liên tục căn tâm, kích thước và hướng xe.
+            Even a parked car moves across the screen as the sensor vehicle passes. Drawing a new 3D box at each frame means adjusting its center, size and heading repeatedly.
           </p>
           <p>
-            EgoFlow cho phép đặt mốc ở một số khung rồi kiểm tra các hộp do hệ thống đề xuất. Câu hỏi của nhóm
-            là liệu hai mốc có đủ để giữ đúng vật thể trên cả đoạn đường.
+            In EgoFlow, annotators mark a few keyframes and review the proposed boxes. We tested whether two anchors could keep the box on the same object throughout a sequence.
           </p>
         </div>
-        <figure className="story-strip" aria-label="Cùng một xe ở năm khung hình liên tiếp">
+        <figure className="story-strip" aria-label="The same vehicle in five consecutive frames">
           <div>
             <b>F0</b>
             <i></i>
@@ -37,22 +35,18 @@ export function ResearchStory() {
             <b>F4</b>
             <i></i>
           </div>
-          <figcaption>Mỗi khung có vị trí quan sát khác nhau.</figcaption>
+          <figcaption>Each frame has a different viewpoint.</figcaption>
         </figure>
       </section>
       <section className="story-chapter" id="chapter-method">
         <div>
-          <p className="story-label">02 · Phương pháp</p>
-          <h2>Hai mốc cho cùng một xe</h2>
+          <p className="story-label">02 · Method</p>
+          <h2>Two anchors for one vehicle</h2>
           <p>
-            Người gán nhãn xác nhận hộp ở F0 và F4 với cùng một ID. Studio dùng vị trí và hướng của xe thu dữ
-            liệu để đưa cả hai hộp về cùng hệ tọa độ, rồi nội suy theo thời gian và chiếu kết quả về từng khung
-            LiDAR.
+            An annotator confirms boxes with the same ID at F0 and F4. EgoFlow transforms both into global coordinates using the sensor vehicle’s pose, interpolates over time and maps each box back into the local LiDAR frame.
           </p>
           <p>
-            Ở chế độ tự động, Studio có thể dùng đường cong Hermite cho xe đổi hướng và chuyển sang đường thẳng
-            khi đường cong thiếu tin cậy. Người gán nhãn xem lại ba hình chiếu và đặt thêm mốc ở nơi hộp lệch
-            khỏi cụm điểm.
+            Auto mode can use a Hermite curve for turns and fall back to linear interpolation when the heading is unreliable. Annotators check three orthographic views and add a keyframe where the box drifts.
           </p>
         </div>
         <figure className="anchor-story">
@@ -60,43 +54,40 @@ export function ResearchStory() {
             <li>
               <strong>F0</strong>
               <span>car-001</span>
-              <small>Mốc người dùng đặt</small>
+              <small>Manual anchors</small>
             </li>
             <li className="draft">
               <strong>F1–F3</strong>
               <span>car-001</span>
-              <small>Ba hộp nội suy</small>
+              <small>Three interpolated boxes</small>
             </li>
             <li>
               <strong>F4</strong>
               <span>car-001</span>
-              <small>Mốc người dùng đặt</small>
+              <small>Manual anchors</small>
             </li>
           </ol>
           <figcaption>
-            Có thể bắt đầu từ F4 rồi quay lại F0. Các hộp giữa hai mốc là nháp cần duyệt. Khi bật ngoại suy,
-            Studio còn có thể dự đoán sau mốc cuối, tối đa 4 khung trong 2 giây và không vượt khoảng cách hai
-            mốc.
+            The anchors can be drawn in either order. Intermediate boxes remain drafts. Forecasts extend at most four frames or two seconds beyond the last anchor, capped by the anchor interval.
           </figcaption>
         </figure>
       </section>
       <section className="story-chapter" id="chapter-data">
         <div>
-          <p className="story-label">03 · Kết quả nội suy</p>
-          <h2>Bao nhiêu đoạn đúng cả 15 khung?</h2>
+          <p className="story-label">03 · Interpolation results</p>
+          <h2>How often did all 15 frames pass?</h2>
           <p>
-            Nhóm kiểm tra 71 đoạn trên nuScenes mini. Mỗi đoạn có hai mốc tham chiếu cách nhau 16 bước. Cả 15
-            khung ở giữa phải đạt yêu cầu về tâm, hướng, độ giao nhau của hộp và độ khớp với điểm LiDAR.
+            We evaluated 71 intervals on nuScenes mini. Each pair of reference anchors spans 16 steps. All 15 intermediate boxes must pass center, heading, 3D overlap and LiDAR support checks.
           </p>
         </div>
         <figure className="audit-story">
           <table>
-            <caption>Kiểm toán trước V12 · 1.065 vị trí</caption>
+            <caption>Pre-V12 audit · 1,065 positions</caption>
             <thead>
               <tr>
-                <th scope="col">Phiên bản</th>
-                <th scope="col">Hộp đạt</th>
-                <th scope="col">Đoạn đạt</th>
+                <th scope="col">Version</th>
+                <th scope="col">Boxes passed</th>
+                <th scope="col">Segments passed</th>
               </tr>
             </thead>
             <tbody>
@@ -128,49 +119,42 @@ export function ResearchStory() {
             </tbody>
           </table>
           <figcaption>
-            V8–V11 có đối chiếu đáp án khi kiểm tra chất lượng. Kết quả này chỉ mô tả các bản nghiên cứu. Đoạn
-            duy nhất đạt trọn vẹn là xe đứng yên Z39.
+            V8–V11 review used reference labels. These are offline research results. The only fully passing segment was Z39, a stationary vehicle.
           </figcaption>
         </figure>
       </section>
       <BenchmarkResults />
       <section className="story-chapter" id="chapter-limitations">
         <div>
-          <p className="story-label">05 · Giới hạn</p>
-          <h2>Khi nào hai mốc chưa đủ?</h2>
+          <p className="story-label">05 · Limitations</p>
+          <h2>When do two anchors fall short?</h2>
           <p>
-            Hai vị trí đầu và cuối có thể khớp với nhiều thời điểm phanh hoặc rẽ khác nhau. Khi xe bị che, hộp
-            ôm sát phần nhìn thấy vẫn có thể lệch tâm hoặc bám sang xe bên cạnh.
+            The same endpoints can describe different braking or turning times. During occlusion, a box can fit the visible surface yet drift from the center or switch to a nearby vehicle.
           </p>
         </div>
         <div>
           <p>
-            <strong>Dữ liệu quan sát.</strong> Trong 71 đoạn, 16 đoạn thiếu tham chiếu ở ít nhất một khung. Thêm
-            16 đoạn có đủ tham chiếu nhưng thiếu hộp dự đoán. Trong các đoạn còn lại, 35 trượt hình học và 3
-            trượt tiêu chí điểm.
+            <strong>Observability.</strong> Of 71 segments, 16 lacked a reference in at least one frame. Another 16 had all references but missed a prediction. Of the rest, 35 failed geometry and three failed point support.
           </p>
           <p>
-            <strong>Phạm vi đánh giá.</strong> Mốc nghiên cứu lấy từ tham chiếu. Nhóm chưa đo đủ thời gian chỉnh
-            sửa của người dùng để kết luận EgoFlow tiết kiệm bao nhiêu công sức so với CVAT.
+            <strong>Evaluation scope.</strong> The research anchors came from reference labels. A timed user study is still needed to compare editing effort with CVAT.
           </p>
         </div>
       </section>
       <section className="story-chapter" id="chapter-conclusion">
         <div>
-          <p className="story-label">06 · Kết luận</p>
-          <h2>Chọn thêm mốc ở nơi xe đổi hướng</h2>
+          <p className="story-label">06 · Conclusion</p>
+          <h2>Add an anchor where motion changes</h2>
         </div>
         <div>
           <p>
-            Thêm mốc cải thiện sai số tâm trong phần lớn ca dự đoán F4. Với đoạn dài, người gán nhãn vẫn cần rà
-            từng khung, nhất là lúc xe phanh, vào cua hoặc xuất hiện lại sau vật cản.
+            A second anchor reduced center error for most F4 forecasts. Long intervals still require frame-by-frame review, especially when a vehicle brakes, turns or reappears.
           </p>
           <p>
-            Hãy thử đặt hai mốc, tìm khung lệch nhất rồi chỉnh hộp ở đó. Dùng ảnh camera để kiểm tra ID khi có
-            ảnh. Nếu điểm LiDAR chưa đủ để xác định hộp 3D, hãy để lại cho người duyệt.
+            Place two anchors, find the largest drift and correct that frame. Check the ID against camera images. If LiDAR cannot support a box, leave it unconfirmed.
           </p>
           <a className="home-btn home-btn-primary" href="/studio.html#/">
-            Mở Studio thực hành
+            Open Studio
           </a>
         </div>
       </section>

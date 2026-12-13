@@ -139,13 +139,13 @@ export function clearChildren(node) {
 }
 
 const STATUS_LABELS = {
-  todo: "Chưa làm",
-  pre_labeled: "Có nhãn gợi ý",
-  in_labeling: "Đang gán nhãn",
-  in_qa: "Chờ kiểm tra",
-  rework: "Cần sửa",
-  approved: "Đã duyệt",
-  exported: "Đã xuất",
+  todo: "Not started",
+  pre_labeled: "Pre-labeled",
+  in_labeling: "Annotating",
+  in_qa: "Pending review",
+  rework: "Changes requested",
+  approved: "Approved",
+  exported: "Exported",
 };
 
 export function formatStatus(status) {
@@ -177,8 +177,8 @@ export function showToast(message, kind = "info") {
 const trackNumbers = new Map();
 export function trackName(track) {
   const category = track.nuscenes_category || track.class_name;
-  const label = category === "proposal.class_agnostic" ? "Chưa phân lớp" : formatCategoryShort(category);
-  if (track.isNew) return label + " · mới";
+  const label = category === "proposal.class_agnostic" ? "Unclassified" : formatCategoryShort(category);
+  if (track.isNew) return label + " · new";
   const key = location.hash;
   if (!trackNumbers.has(key)) trackNumbers.set(key, new Map());
   const numbers = trackNumbers.get(key);

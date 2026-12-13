@@ -1,0 +1,23 @@
+{
+  "I": {
+    "n": 51,
+    "before_iou": 0.426257,
+    "after_iou": 0.956798,
+    "before_xyz": 1.394277,
+    "after_xyz": 0.021016
+  },
+  "P": {
+    "n": 9,
+    "before_iou": 0.553763,
+    "after_iou": 0.597901,
+    "before_xyz": 0.317019,
+    "after_xyz": 0.255081
+  },
+  "T": {
+    "n": 9,
+    "before_iou": 0.553763,
+    "after_iou": 0.964579,
+    "before_xyz": 0.317019,
+    "after_xyz": 0.008243
+  }
+}

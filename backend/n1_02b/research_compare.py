@@ -137,7 +137,7 @@ class ResearchBench:
 
         case = self.cases[case_id]
         if case.get("outside"):
-            raise ValueError("Không nối qua khoảng ngoài cảnh.")
+            raise ValueError("Cannot interpolate across an Outside interval.")
         rows = json.loads((self.root / "references" / f"{case_id}.json").read_text(encoding="utf-8"))
         boxes = [
             ScorerBox(r["scene_token"], r["scene_name"], r["frame_index"], r["sample_token"],
@@ -194,12 +194,12 @@ class ResearchBench:
 
         if cutoff is not None:
             if not current or current[-1].frame_index != cutoff:
-                raise ValueError(f"Cần mốc ở F{cutoff} để khóa thời điểm.")
+                raise ValueError(f"An anchor at F{cutoff} is required to lock the forecast time.")
             wanted = list(range(cutoff + 1, end + 1))
         else:
             inside = [a for a in current if start <= a.frame_index <= end]
             if not inside or (inside[0].frame_index, inside[-1].frame_index) != (start, end):
-                raise ValueError(f"Cần đủ mốc F{start} và F{end}.")
+                raise ValueError(f"Anchors required at F{start} and F{end}.")
             wanted = [
                 i for a, b in zip(inside, inside[1:])
                 if connected(a, b)
@@ -214,7 +214,7 @@ class ResearchBench:
         def assist(rows, pair, mode):
             from .lidar_assist import enabled
             if not enabled(scene) or len(pair) != 2:
-                raise ValueError("Cần bật LiDAR và có đủ hai mốc.")
+                raise ValueError("Enable LiDAR and provide both anchors.")
             from egoflow_lidar.runtime import Pair, SCAN_ERRORS, geom
             try:
                 engine = Pair(scene, frames, *pair, category)

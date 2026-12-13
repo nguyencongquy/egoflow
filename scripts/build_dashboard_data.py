@@ -10,12 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 V7 = ROOT / "research/guide_v7"
 OUT = ROOT / "dashboard-data"
 NAMES = [
-    "Xe tải",
-    "Bus NUS",
-    "SUV vào cua",
-    "Xe đổi tốc",
-    "Che khuất",
-    "Người đi bộ",
+    "Truck",
+    "NUS bus",
+    "Turning SUV",
+    "Speed change",
+    "Occlusion",
+    "Pedestrian",
     "Sedan",
     "Toyota",
 ]
@@ -90,6 +90,24 @@ def frame(r):
             data[key] = round(float(value), 6) if valid and value else None
         item[name] = data
     return item
+
+
+def studio_replay():
+    """Summarize paired Studio outputs without mixing them with the research trial."""
+    groups = group(read(ROOT / "docs/STUDIO_QC.csv"), "task")
+    result = {}
+    for key, task in [("I", "interval"), ("P", "forecast"), ("T", "preview")]:
+        rows = groups[(task,)]
+        identities = {(r["case"], r["start"], r["frame"]) for r in rows}
+        validate(rows and len(rows) == len(identities), f"Missing or duplicate {task} rows")
+        result[key] = {
+            "n": len(rows),
+            **{
+                column: round(sum(float(r[column]) for r in rows) / len(rows), 6)
+                for column in ("before_iou", "after_iou", "before_xyz", "after_xyz")
+            },
+        }
+    return result
 
 
 def build():
@@ -195,6 +213,7 @@ def build():
     )
     return {
         "overview": overview,
+        "studio-replay": studio_replay(),
         "algorithm-comparison": metrics,
         "demo-cases": cards,
         "per-frame-results": [frame(r) for r in qc if r["task"] in ("I", "P", "T")],

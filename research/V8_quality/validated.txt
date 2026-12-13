@@ -1,3 +1,0 @@
-copy count 938 diff 12 positions 1065
-frame passes {'before': 357, 'after': 369} whole {'before': 1, 'after': 1}
-protected intact 357

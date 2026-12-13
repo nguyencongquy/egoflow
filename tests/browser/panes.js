@@ -138,7 +138,7 @@ async page => {
     await choice.selectOption("measurements");
     await find("#pane-layout").selectOption("classic");
     check(await choice.inputValue() === "measurements", "Changing layout preserves user choice");
-    await click("#workspace-toolbar button:has-text('Đặt lại')");
+    await click("#workspace-toolbar button:has-text('Reset')");
     check(await choice.inputValue() === "" && await tiles.count() === 6, "Reset restores all cameras");
     cameras.push("CAM_BACK_RIGHT");
     await page.reload();

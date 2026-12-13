@@ -127,7 +127,7 @@ def fit_anchor(b, p, cat):
     from .policy import suggest as candidate
 
     x, msg = candidate(b, p, cat)
-    if msg != "Xem bản fit":
+    if msg != "Preview fit":
         return b, msg
     m, n = support(b, p), support(x, p)
     shared = (m & n).sum()
@@ -145,7 +145,7 @@ def fit_anchor(b, p, cat):
         q = local_xyz(p[n], b)
         if np.max(abs(q) - half(b)) < 0.85:
             return x, msg
-    return b, "Chọn lại cụm, giữ mốc"
+    return b, "Reselect cluster and keep anchor"
 
 
 def measured(b, p, a, c, cat, S, t, prior):

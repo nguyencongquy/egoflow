@@ -24,7 +24,7 @@ async page => {
     await page.evaluate(() => document.querySelector(".studio-workspace").style.setProperty("--right", "245px"));
     await page.evaluate(() => document.fonts.ready.then(() => true));
     const car = find(".track-item").nth(1);
-    check(await car.locator(".coarse").isVisible() && await car.locator(".absent").innerText() === "Vắng 1", "Missing status");
+    check(await car.locator(".coarse").isVisible() && await car.locator(".absent").innerText() === "Absent 1", "Missing status");
     check(await find(".track-flag.accepted").isVisible(), "Review status");
     check(await find(".track-summary").evaluateAll(rows => rows.every(row => row.scrollWidth <= row.clientWidth)), "Narrow list overflow");
     check(!await find(".section-yaw:visible").count(), "No angles without selection");
@@ -51,7 +51,7 @@ async page => {
       }
       await wait(() => [...document.querySelectorAll(".section-yaw")].every(el => el.textContent === "90.0°"));
     }
-    await find("#workspace-toolbar button[title='Xem phím tắt']").click();
+    await find("#workspace-toolbar button[title='Keyboard shortcuts']").click();
     const help = find("#dialog-shortcuts .shortcut-group").first();
     for (const key of ["A", "D", "←", "→"])
       check(await help.getByText(key, {exact: true}).isVisible(), "Shortcut " + key);
@@ -66,7 +66,7 @@ async page => {
       await page.setViewportSize({width, height: 720});
       await page.evaluate(theme => {
         document.body.dataset.theme = theme;
-        dispatchEvent(new CustomEvent("egoflow-toast", {detail: {message: "Đã cập nhật trạng thái vật thể", kind: "ok"}}));
+        dispatchEvent(new CustomEvent("egoflow-toast", {detail: {message: "Object status updated", kind: "ok"}}));
       }, theme);
       await find("#workspace-grid .toast").last().waitFor({timeout: 3000});
       check(await find(".frame-cell.is-active").evaluate(cell => {

@@ -36,15 +36,15 @@ function ObjectHeading() {
     <div className="object-heading">
       <div className="identity-line">
         <strong id="insp-track-id" className="tabular"></strong>
-        <span className="point-count" title="Số điểm LiDAR trong hộp">
+        <span className="point-count" title="LiDAR points in box">
           <span id="support"></span>
-          <span className="point-unit"> LiDAR</span>
+          <span className="point-unit"> in box</span>
         </span>
         <button
           type="button"
           className="focus-track"
-          title="Cận cảnh vật thể"
-          aria-label="Cận cảnh vật thể đang chọn"
+          title="Focus on object"
+          aria-label="Focus on selected object"
           onClick={() => document.getElementById("btn-focus-box")?.click()}
         >
           <AimOutlined />
@@ -52,8 +52,8 @@ function ObjectHeading() {
         <button
           id="btn-delete-box"
           type="button"
-          title="Xóa hộp ở khung này (Delete)"
-          aria-label="Xóa hộp ở khung này"
+          title="Delete box in this frame (Delete)"
+          aria-label="Delete current box"
         >
           <DeleteOutlined />
         </button>
@@ -92,47 +92,47 @@ function BoxActions() {
   return (
     <div id="track-quick" hidden>
       <div className="quick-actions">
-        <button type="button" id="btn-fit-points" className="btn btn-xs" title="Căn hộp theo điểm LiDAR">
-          <ScanOutlined /> Căn theo điểm
+        <button type="button" id="btn-fit-points" className="btn btn-xs" title="Fit box to LiDAR points">
+          <ScanOutlined /> Fit to points
         </button>
         <button type="button" id="btn-fit-ground" className="btn btn-xs">
-          <VerticalAlignBottomOutlined /> Chạm đất
+          <VerticalAlignBottomOutlined /> Snap to ground
         </button>
-        <button type="button" id="btn-track-occluded" className="btn btn-xs" title="Đổi trạng thái bị che (Q)">
-          <EyeInvisibleOutlined /> Bị che <kbd>Q</kbd>
+        <button type="button" id="btn-track-occluded" className="btn btn-xs" title="Toggle occlusion (Q)">
+          <EyeInvisibleOutlined /> Occluded <kbd>Q</kbd>
         </button>
         <button
           type="button"
           id="btn-track-outside"
           className="btn btn-xs"
-          title="Đổi trạng thái ngoài cảnh (O)"
+          title="Toggle outside status (O)"
         >
-          <ExportOutlined /> <span id="outside-label">Ngoài cảnh</span> <kbd>O</kbd>
+          <ExportOutlined /> <span id="outside-label">Outside</span> <kbd>O</kbd>
         </button>
         <button type="button" id="btn-restore-box" className="btn btn-xs">
-          Khôi phục hộp
+          Restore box
         </button>
         <button type="button" id="btn-compare-fit" className="btn btn-xs" hidden>
-          Xem trước khi căn
+          Preview fit
         </button>
       </div>
       <output id="fit-info" role="status"></output>
       <details onToggle={revealGroup} className="inspector-group motion-settings">
         <summary>
-          <BranchesOutlined /> Nội suy và ngoại suy <span className="auto-state"></span>
+          <BranchesOutlined /> Interpolation and prediction <span className="auto-state"></span>
         </summary>
         <label className="checkbox-row">
           <input id="toggle-auto-interp-active" type="checkbox" defaultChecked />
-          <span>Tự nội suy giữa hai mốc</span>
+          <span>Auto-interpolate between anchors</span>
         </label>
         <button id="btn-op-interp" type="button" className="btn btn-xs">
-          Nội suy lại
+          Recompute
         </button>
         <div className="scene-settings-block compact">
           <label className="field-row">
-            <span>Đường nội suy</span>
+            <span>Interpolation method</span>
             <select id="select-curve-mode-active" className="select-compact">
-              <option value="auto">Tự động</option>
+              <option value="auto">Auto</option>
               <option value="linear">Linear</option>
               <option value="dynamic">Dynamic MA</option>
               <option value="c09_2a">C09 2A</option>
@@ -142,9 +142,9 @@ function BoxActions() {
           </label>
         </div>
         <details onToggle={revealGroup} id="manual-tail">
-          <summary>Ngoại suy thủ công</summary>
+          <summary>Manual extrapolation</summary>
           <div className="prop-row">
-            <label htmlFor="prop-steps">Ngoại suy</label>
+            <label htmlFor="prop-steps">Extrapolate</label>
             <input
               id="prop-steps"
               type="number"
@@ -152,19 +152,19 @@ function BoxActions() {
               max="20"
               defaultValue="2"
               className="input-compact prop-steps-input tabular"
-              aria-label="Số khung ngoại suy"
+              aria-label="Frames to predict"
             />
             <button id="btn-prop-back" type="button" className="btn btn-xs">
-              Lùi (S)
+              Back (S)
             </button>
             <button id="btn-prop-fwd" type="button" className="btn btn-xs btn-primary">
-              Tiến (W)
+              Forward (W)
             </button>
           </div>
         </details>
         <label className="checkbox-row">
           <input id="enable-short-tail" type="checkbox" defaultChecked />
-          Ngoại suy sau mốc (tối đa 4 khung / 2 giây)
+          Predict after anchor (up to 4 frames / 2 s)
         </label>
       </details>
     </div>
@@ -173,25 +173,25 @@ function BoxActions() {
 
 export function Inspector() {
   return (
-    <aside className="studio-right" aria-label="Chi tiết vật thể">
-      <div className="empty-heading">Chi tiết vật thể</div>
+    <aside className="studio-right" aria-label="Object details">
+      <div className="empty-heading">Object details</div>
       <ObjectHeading />
       <NextAction />
       <p id="tail-status" className="muted-text" hidden></p>
       <div id="inspector-empty" className="inspector-empty">
         <details onToggle={revealGroup} className="inspector-group">
           <summary>
-            <SettingOutlined /> Cài đặt cảnh
+            <SettingOutlined /> Scene settings
           </summary>
           <div className="scene-settings-block">
             <label className="checkbox-row">
               <input id="toggle-auto-interp" type="checkbox" defaultChecked />
-              <span>Tự nội suy giữa hai mốc</span>
+              <span>Auto-interpolate between anchors</span>
             </label>
             <label className="field-row">
-              <span>Đường nội suy</span>
+              <span>Interpolation method</span>
               <select id="select-curve-mode" className="select-compact">
-                <option value="auto">Tự động</option>
+                <option value="auto">Auto</option>
                 <option value="linear">Linear + SLERP</option>
                 <option value="dynamic">Dynamic Multi-Anchor</option>
                 <option value="c09_2a">C09 GBDT 2-Anchor</option>
@@ -210,22 +210,22 @@ export function Inspector() {
         <form id="inspector-form" className="inspector-form" noValidate>
           <div className="box-attributes">
             <label className="field-stack">
-              <span>Lớp vật thể</span>
+              <span>Object class</span>
               <select id="insp-class" className="select-compact"></select>
             </label>
             <label className="field-stack">
-              <span>Mức che khuất</span>
+              <span>Visibility</span>
               <select id="insp-visibility" className="select-compact">
-                <option value="full">Nhìn rõ</option>
-                <option value="partial">Che một phần</option>
-                <option value="heavy">Che nhiều</option>
-                <option value="unknown">Chưa rõ</option>
-                <option value="absent">Vắng mặt</option>
+                <option value="full">Visible</option>
+                <option value="partial">Partly occluded</option>
+                <option value="heavy">Heavily occluded</option>
+                <option value="unknown">Unknown</option>
+                <option value="absent">Absent</option>
               </select>
             </label>
           </div>
           <label id="insp-custom-class-wrap" className="field-stack" hidden>
-            <span>Tên lớp tùy chỉnh</span>
+            <span>Custom class name</span>
             <input
               id="insp-custom-class-input"
               type="text"
@@ -235,12 +235,12 @@ export function Inspector() {
           </label>
 
           <div id="insp-visibility-warn" className="inline-warn" hidden>
-            Kiểm tra mức che khuất trước khi duyệt.
+            Check occlusion before approval.
           </div>
 
           <details onToggle={revealGroup} className="inspector-group geometry">
             <summary>
-              <BorderOutlined /> Vị trí và kích thước
+              <BorderOutlined /> Position and dimensions
             </summary>
             <div className="field-grid-3 tabular">
               <label className="field-stack">
@@ -259,22 +259,22 @@ export function Inspector() {
 
             <div className="field-grid-3 tabular">
               <label className="field-stack">
-                <span>Rộng (m)</span>
+                <span>Width (m)</span>
                 <input id="insp-w" type="number" step="0.001" min="0.05" max="40" className="input-compact" />
               </label>
               <label className="field-stack">
-                <span>Dài (m)</span>
+                <span>Length (m)</span>
                 <input id="insp-l" type="number" step="0.001" min="0.05" max="40" className="input-compact" />
               </label>
               <label className="field-stack">
-                <span>Cao (m)</span>
+                <span>Height (m)</span>
                 <input id="insp-h" type="number" step="0.001" min="0.05" max="40" className="input-compact" />
               </label>
             </div>
 
             <div className="field-grid-2 tabular">
               <label className="field-stack">
-                <span>Góc xoay (°)</span>
+                <span>Yaw (°)</span>
                 <input id="insp-yaw" type="number" step="0.1" className="input-compact" />
               </label>
             </div>
@@ -285,21 +285,21 @@ export function Inspector() {
       <ResearchControls />
       <details onToggle={revealGroup} id="track-more" className="inspector-group" hidden>
         <summary>
-          <SettingOutlined /> Thao tác nâng cao
+          <SettingOutlined /> Advanced actions
         </summary>
         <button id="btn-end-track-here" className="btn btn-xs" type="button" hidden>
-          Kết thúc sau khung này
+          End after this frame
         </button>
         <details onToggle={revealGroup} className="extra-tools">
-          <summary>Công cụ cả cảnh</summary>
+          <summary>Scene tools</summary>
           <button id="btn-discover-intermediate" className="btn btn-xs">
-            Tìm vật thể giữa các mốc
+            Find objects between anchors
           </button>
           <button id="btn-accept-frame-prelabels" className="btn btn-xs" hidden>
-            Duyệt gợi ý khung này
+            Approve frame proposals
           </button>
           <button id="btn-accept-scene-prelabels" className="btn btn-xs" hidden>
-            Duyệt gợi ý toàn cảnh
+            Approve scene proposals
           </button>
         </details>
         <div id="insp-provenance-meta" className="provenance-strip tabular">
@@ -307,48 +307,48 @@ export function Inspector() {
         </div>
 
         <div className="track-ops-section">
-          <div className="section-label">Kiểm tra nhãn</div>
+          <div className="section-label">Review labels</div>
           <div className="ops-grid">
             <button id="btn-op-accept-segment" type="button" className="btn btn-xs btn-ok">
-              Duyệt đoạn
+              Approve segment
             </button>
             <button id="btn-op-reject-box" type="button" className="btn btn-xs btn-danger">
-              Từ chối hộp
+              Reject box
             </button>
             <button id="btn-op-mark-absence" type="button" className="btn btn-xs">
-              Đánh dấu vắng
+              Mark absent
             </button>
             <button id="btn-op-clear-absence" type="button" className="btn btn-xs">
-              Bỏ dấu vắng
+              Clear absence
             </button>
             <button id="btn-op-resolve-reid" type="button" className="btn btn-xs">
-              Ghép lại ID
+              Reconcile IDs
             </button>
             <button id="btn-op-accept-track" type="button" className="btn btn-xs">
-              Duyệt nhãn gợi ý
+              Review proposals
             </button>
           </div>
 
-          <div className="section-label">Chỉnh quỹ đạo</div>
+          <div className="section-label">Edit track</div>
           <div className="ops-grid">
             <button id="btn-op-sync-size" type="button" className="btn btn-xs">
-              Đồng bộ kích thước
+              Sync dimensions
             </button>
 
             <button id="btn-op-split" type="button" className="btn btn-xs">
-              Tách tại đây
+              Split here
             </button>
             <button id="btn-op-merge" type="button" className="btn btn-xs">
-              Gộp quỹ đạo
+              Merge tracks
             </button>
             <button id="btn-op-trunc-after" type="button" className="btn btn-xs">
-              Cắt phần sau
+              Trim after
             </button>
             <button id="btn-op-trunc-before" type="button" className="btn btn-xs">
-              Cắt phần trước
+              Trim before
             </button>
             <button id="btn-op-delete-track" type="button" className="btn btn-xs btn-danger">
-              Xóa cả quỹ đạo
+              Delete track
             </button>
           </div>
         </div>

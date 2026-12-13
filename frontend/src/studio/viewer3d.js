@@ -6,7 +6,7 @@ import { pose } from "./camera-projection.js";
 import { LidarNavigation } from "./lidar-navigation.js";
 
 const SOURCE_NAMES = {
-  keyframe: "Mốc", interpolated: "Nội suy", propagated: "Ngoại suy", preview: "Preview", prelabel: "Gợi ý",
+  keyframe: "Anchor", interpolated: "Interpolation", propagated: "Extrapolate", preview: "Preview", prelabel: "Proposal",
 };
 
 const CACHE_LIMIT = 5;
@@ -83,7 +83,7 @@ export class Lidar3DViewer {
     fallback.hidden = true;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     const canvas = this.renderer.domElement;
-    canvas.setAttribute("aria-label", "Đám mây điểm LiDAR. Kéo trái để xoay, chuột phải hoặc giữa để dịch, cuộn để thu phóng.");
+    canvas.setAttribute("aria-label", "LiDAR point cloud. Left-drag to rotate, right- or middle-drag to pan, scroll to zoom.");
     mount.append(canvas, this.labels);
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.navigation = new LidarNavigation(canvas, () => this.requestRender(), event => this.pick(event));
@@ -270,15 +270,15 @@ export class Lidar3DViewer {
     if (!this.rgbStatus || !this.status) return;
     const { state, count, channels } = this.rgbStatus;
     const total = this.cloudGeometry.drawRange.count;
-    const format = new Intl.NumberFormat("vi-VN");
-    const pointLabel = `${format.format(total)} điểm`;
+    const format = new Intl.NumberFormat("en-US");
+    const pointLabel = `${format.format(total)} points`;
     let message = pointLabel;
     if (state === "idle") message = "";
-    else if (state === "empty") message = "Thiếu dữ liệu LiDAR";
+    else if (state === "empty") message = "Missing LiDAR data";
     else if (this.settings.color === "rgb") {
-      if (state === "loading") message = `${pointLabel} · Đang lấy màu RGB…`;
-      else if (state === "fallback") message = `${pointLabel} · Thiếu RGB, dùng trắng`;
-      else message = `${format.format(count)} / ${pointLabel} RGB · ${channels.length}/6 camera`;
+      if (state === "loading") message = `${pointLabel} · Loading RGB colors…`;
+      else if (state === "fallback") message = `${pointLabel} · No RGB, using white`;
+      else message = `${format.format(count)} / ${pointLabel} colored · ${channels.length}/6 cameras`;
     }
     this.status.value = message;
     this.status.title = channels.join(", ");

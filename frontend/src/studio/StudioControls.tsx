@@ -8,9 +8,9 @@ import {
 import { timeline, trackRows } from "./editorState";
 
 const tools = [
-  { key: "select", name: "Chọn", hint: "Chọn vật thể (V)", Icon: SelectOutlined },
-  { key: "draw", name: "Vẽ hộp", hint: "Vẽ hộp mới (N)", Icon: BorderOutlined },
-  { key: "pin", name: "Ghim lỗi", hint: "Ghim lỗi QC (I)", Icon: FlagOutlined },
+  { key: "select", name: "Select", hint: "Select object (V)", Icon: SelectOutlined },
+  { key: "draw", name: "Draw box", hint: "Draw box (N)", Icon: BorderOutlined },
+  { key: "pin", name: "Pin issue", hint: "Pin QC issue (I)", Icon: FlagOutlined },
 ];
 
 export function Toolbar() {
@@ -19,8 +19,8 @@ export function Toolbar() {
     dispatchEvent(new Event("egoflow-reset-layout"));
   }
   return (
-    <aside id="workspace-toolbar" aria-label="Công cụ gán nhãn">
-      <div role="group" aria-label="Chế độ con trỏ">
+    <aside id="workspace-toolbar" aria-label="Annotation tools">
+      <div role="group" aria-label="Pointer mode">
         {tools.map(({ key, name, hint, Icon }) => (
           <Tooltip key={key} title={hint} placement="right">
             <button type="button" id={"btn-tool-" + key} data-tool={key}
@@ -30,21 +30,21 @@ export function Toolbar() {
           </Tooltip>
         ))}
       </div>
-      <div role="group" aria-label="Chỉnh sửa">
-        <button type="button" id="btn-focus-box" disabled title="Cận cảnh vật thể">
-          <AimOutlined /> Cận cảnh
+      <div role="group" aria-label="Edit">
+        <button type="button" id="btn-focus-box" disabled title="Focus on object">
+          <AimOutlined /> Focus
         </button>
-        <button type="button" id="btn-undo" disabled title="Hoàn tác (Ctrl/Cmd+Z)">
-          <RollbackOutlined /> Hoàn tác
+        <button type="button" id="btn-undo" disabled title="Undo (Ctrl/Cmd+Z)">
+          <RollbackOutlined /> Undo
         </button>
       </div>
-      <div role="group" aria-label="Không gian làm việc">
-        <button type="button" onClick={resetLayout} title="Đặt lại bố cục và kích thước các vùng">
-          <AppstoreOutlined /> Đặt lại
+      <div role="group" aria-label="Workspace">
+        <button type="button" onClick={resetLayout} title="Reset layout and panel sizes">
+          <AppstoreOutlined /> Reset
         </button>
-        <button type="button" title="Xem phím tắt"
+        <button type="button" title="Keyboard shortcuts"
           onClick={() => document.querySelector<HTMLDialogElement>("#dialog-shortcuts")?.showModal()}>
-          <QuestionCircleOutlined /> Phím tắt
+          <QuestionCircleOutlined /> Keyboard shortcuts
         </button>
       </div>
     </aside>
@@ -53,7 +53,7 @@ export function Toolbar() {
 
 export function HeaderActions() {
   const [collapsed, setCollapsed] = useState(false);
-  const toggle = collapsed ? "Hiện thanh bên" : "Thu gọn thanh bên";
+  const toggle = collapsed ? "Show sidebar" : "Hide sidebar";
   return (
     <div id="workspace-header-actions">
       <button type="button" aria-controls="workspace-sidebar" aria-expanded={!collapsed}
@@ -63,10 +63,10 @@ export function HeaderActions() {
         }}>
         {collapsed ? <MenuFoldOutlined /> : <MenuUnfoldOutlined />}
       </button>
-      <button type="button" id="btn-open-export" title="Xuất nhãn" aria-label="Xuất nhãn">
+      <button type="button" id="btn-open-export" title="Export labels" aria-label="Export labels">
         <ExportOutlined />
       </button>
-      <button type="button" popoverTarget="workspace-settings" title="Cài đặt và phím tắt" aria-label="Cài đặt và phím tắt">
+      <button type="button" popoverTarget="workspace-settings" title="Settings and shortcuts" aria-label="Settings and shortcuts">
         <SettingOutlined />
       </button>
     </div>
@@ -83,18 +83,18 @@ export function Navigation() {
     dispatchEvent(new CustomEvent("egoflow-keyframe", { detail: dir }));
   }
   return (
-    <nav className="frame-navigator" aria-label="Điều hướng khung hình">
+    <nav className="frame-navigator" aria-label="Frame navigation">
       <button type="button" disabled={!anchors.some(f => f < frame)}
-        title="Mốc trước ([)" aria-label="Mốc trước" onClick={() => keyframe(-1)}>
+        title="Previous anchor ([)" aria-label="Previous anchor" onClick={() => keyframe(-1)}>
         <DoubleLeftOutlined />
       </button>
       <button type="button" disabled={frame === 0}
-        title="Khung trước (←)" aria-label="Khung trước" onClick={() => view?.jump(frame - 1)}>
+        title="Previous frame (←)" aria-label="Previous frame" onClick={() => view?.jump(frame - 1)}>
         <LeftOutlined />
       </button>
-      <label title="Nhập số khung và nhấn Enter">
+      <label title="Enter a frame number and press Enter">
         F
-        <input aria-label="Đến khung" inputMode="numeric" autoComplete="off"
+        <input aria-label="Go to frame" inputMode="numeric" autoComplete="off"
           value={entry ?? frame} maxLength={String(max).length}
           onFocus={e => e.currentTarget.select()}
           onChange={e => setEntry(e.target.value.replace(/[^0-9]/g, ""))}
@@ -110,11 +110,11 @@ export function Navigation() {
         <span>/ {max}</span>
       </label>
       <button type="button" disabled={frame >= max}
-        title="Khung sau (→)" aria-label="Khung sau" onClick={() => view?.jump(frame + 1)}>
+        title="Next frame (→)" aria-label="Next frame" onClick={() => view?.jump(frame + 1)}>
         <RightOutlined />
       </button>
       <button type="button" disabled={!anchors.some(f => f > frame)}
-        title="Mốc sau (])" aria-label="Mốc sau" onClick={() => keyframe(1)}>
+        title="Next anchor (])" aria-label="Next anchor" onClick={() => keyframe(1)}>
         <DoubleRightOutlined />
       </button>
     </nav>

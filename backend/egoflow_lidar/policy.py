@@ -34,15 +34,15 @@ def suggest(b, p, cat):
     # reach unseen faces. Rejected proposals never mutate the supplied box.
     g = gaps(b, p)
     if np.max(g) <= 0.10 or (g <= 0.065).sum() >= 5 and max(g) < 0.16:
-        return b, "Giữ mốc sát điểm"
+        return b, "Keep well-fitted anchor"
     x, why = old.suggest(b, p, cat)
-    if why != "Xem bản fit":
+    if why != "Preview fit":
         return b, why
     m = support(b, p)
     n = support(x, p)
     # Protect against a competing cluster or loss of a visible face.
     if (m & n).sum() < 0.45 * m.sum() or (m & n).sum() < 7 or max(gaps(x, p)) > 0.10:
-        return b, "Cần chọn lại cụm"
+        return b, "Reselect cluster"
     return x, why
 
 
@@ -71,7 +71,7 @@ def guide(b, cat, start, end, clock, cloud):
     p0 = cloud(start, b)
     seed = p0[support(b, p0)]
     if len(seed) < 6:
-        return start, "Vẽ lại mốc đầu", []
+        return start, "Redraw first anchor", []
     trace = []
     last = b
     oldbox = None
@@ -110,29 +110,29 @@ def guide(b, cat, start, end, clock, cloud):
         reject = ""
         stop = ""
         if not static and len(seed) < 12 and (d > 0.85 or n > len(seed) * 3):
-            reject = "Cần xác minh cụm thưa"
+            reject = "Verify sparse cluster"
         elif not static and len(seed) < 32 and d > 1.25 and shape > 0.4:
-            reject = "Cụm điểm đổi đột ngột"
+            reject = "Abrupt cluster change"
         elif n < max(6 if static else 10, 0.2 * len(seed)):
-            reject = "Thiếu điểm cùng cụm"
+            reject = "Too few points in the same cluster"
         elif (
             turn > 22
             or (not static and (err > 1.55 or shape > 0.70))
             or (oldbox is None and d > max(4, min(12 * dt, 0.5 * b[1][1])))
         ):
-            reject = "Liên kết chưa chắc"
+            reject = "Uncertain association"
         elif heading > 12 or turn > 8:
-            stop = "Đổi hướng"
+            stop = "Heading change"
         elif not static and err > 0.70:
-            stop = "Đổi vận tốc hoặc vùng thấy"
+            stop = "Speed or visibility change"
         elif not static and (n < 0.46 * len(seed) or shape > 0.33):
-            stop = "Vùng thấy thay đổi"
+            stop = "Visible surface changed"
         elif len(seed) < 24 and i - start >= 3 and (ratio < 0.65 or shape > 0.30):
-            stop = "Kiểm tra cụm thưa"
+            stop = "Check sparse cluster"
         elif drift > 8:
-            stop = "Đã dịch trên 8 m"
+            stop = "Displacement exceeds 8 m"
         elif static and i - start >= 2 and (ratio < 0.60 or shape > 0.5):
-            stop = "Bề mặt chung giảm"
+            stop = "Less shared surface"
         trace.append(
             dict(
                 i=i,
@@ -148,7 +148,7 @@ def guide(b, cat, start, end, clock, cloud):
         if stop:
             return i, stop, trace
         oldbox, last = last, x
-    return cap, "Hết khoảng quét", trace
+    return cap, "End of scan range", trace
 
 
 def between(b, p, cat, left, right):

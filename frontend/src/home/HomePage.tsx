@@ -18,12 +18,12 @@ export function HomePage() {
   return (
     <>
       <a href="#home-main" className="skip-link visually-hidden">
-        Đến nội dung chính
+        Skip to content
       </a>
       <section
         id="project-home"
         className="project-home vf9-experience"
-        lang="vi"
+        lang="en"
         data-hero-variant="v4"
         aria-labelledby="home-hero-title"
       >
@@ -33,9 +33,9 @@ export function HomePage() {
           <ResearchStory />
         </main>
         <footer className="story-footer">
-          EgoFlow · G05 <a href="/home/CREDITS.txt">Nguồn và ghi công hình ảnh</a>{" "}
-          <a href="/home/assets/vf9/ASSET_MANIFEST_V4.json">Mô hình VF 9</a>{" "}
-          <a href="/home/assets/street/STREET_ASSET_MANIFEST.json">Bề mặt đường phố</a>
+          EgoFlow · English edition by Nguyen Cong Quy · Original project by G05 <a href="/home/CREDITS.txt">Image credits</a>{" "}
+          <a href="/home/assets/vf9/ASSET_MANIFEST_V4.json">VF 9 model</a>{" "}
+          <a href="/home/assets/street/STREET_ASSET_MANIFEST.json">Street materials</a>
         </footer>
       </section>
     </>

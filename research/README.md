@@ -1,32 +1,28 @@
-# Nghiên cứu EgoFlow
+# Research evidence
 
-[Bàn giao V8–V11, sáu trang review và cách kiểm số liệu](V8_V11_VI.md)
+The English application includes the inputs used to validate the dashboard and replay reviewed labels. [Team G05’s original research tree](https://github.com/nguyencongquy/egoflow/tree/g05-baseline/research) holds the full experiments, historical interfaces and Vietnamese reports. That tag preserves the source version associated with each result.
 
-Điểm bắt đầu là [kiểm toán trước V12](Audit_before_V12/AUDIT_VI.md). Mở `Audit_before_V12/AUDIT.html` từ bản clone trên máy để xem từng frame. GitHub chỉ hiển thị mã HTML. Chạy `python3 scripts/check_snapshot.py` từ gốc dự án để kiểm tra các tổng số mà không cần nuScenes.
-
-| Thư mục | Nội dung |
+| Evidence | Purpose |
 |---|---|
-| [history](history) | Mã và tài liệu chọn lọc từ các đợt nội suy, Adaptive, Viterbi, forward prediction, phản hồi và pilot |
-| [labels](labels), [yaw_qc](yaw_qc), [frame_qc](frame_qc) | Công cụ gán nhãn, đo góc và kiểm tra khung |
-| [guide_v7](guide_v7) | Mốc đối chứng, dữ liệu từng khung, bộ chấm và kết quả X/Z |
-| [V8_motion](V8_motion), [V8_quality](V8_quality) | Chuyển động và xếp hạng cuboid |
-| [V9_cluster](V9_cluster) | Phân cụm và tạo ứng viên |
-| [V10](V10), [V11](V11) | Ước lượng quỹ đạo, bằng chứng từ nhiều khung, nhãn sau kiểm chứng |
-| [variants](variants) | Phần khác biệt của các bản Studio so với gốc repo. Mỗi thư mục chứa tệp thay thế theo đường dẫn tương đối và danh sách tệp thiếu trong removed.txt |
+| [Labels](yaw_qc/labels.json) and [roster](yaw_qc/roster.json) | Identify the eight selected objects and their reviewed boxes |
+| [Paired benchmark](guide_v7/paired.csv) | Compare two assisted configurations frame by frame |
+| [Long-interval audit](Audit_before_V12/stages.csv) | Trace all 1,065 positions through the reviewed stages |
+| [Algorithm comparisons](v8_v11_metrics.json) | Separate automatic candidate selection and reference-assisted review |
+| [Proposed architecture](https://github.com/nguyencongquy/egoflow/blob/g05-baseline/docs/ARCHITECTURE_V8_V11_VI.md) | Original design for keeping candidate review separate from inference |
 
-## Tái lập kiểm toán
+The numbered experiment folders on this branch contain verification inputs, including files covered by the original SHA-256 manifests. For the complete experiment source, use the tag above. The work originated in [G05’s N1-02B project](https://github.com/phonghoang30082004/G05-T039-N1-02B-Propagate-cuboid-3D-qua-frame-bang-ego-pose).
 
-Dùng Python 3.11–3.13 trên macOS hoặc Linux. Đặt nuScenes mini đầy đủ tại `data/nuscenes-mini` hoặc đặt biến `NUSCENES_ROOT` bằng đường dẫn tuyệt đối. Từ gốc bản clone, dùng bản sao nếu cần giữ nguyên CSV ban đầu.
+## Replay the historical audit
 
-```bash
-python3 -m venv .venv
+For offline checks with no sensor files, run `python3 -m scripts.check_v8_v11` from the repository root. To reconstruct the original research report on macOS or Linux, use a full clone with the `g05-baseline` tag, Python 3.11–3.13 and nuScenes mini.
+
+```sh
+python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r research/requirements.txt
 make audit PYTHON=python
 ```
 
-Lệnh chạy lại kiểm toán, tạo bảng và HTML từ đầu ra đã lưu, không huấn luyện lại toàn bộ các đời mô hình. Dữ liệu gốc, phiên SQLite, thư viện cài sẵn, mô hình joblib, file cảm biến gốc và checkpoint không đóng gói trong Git. Các thư mục lịch sử giữ cách gọi của từng thí nghiệm, có thể cần dữ liệu hoặc đường dẫn riêng. Không chạy hàng loạt launcher lịch sử lên Studio đang dùng. Những hướng dẫn cũ có nhắc tên ZIP, demo hoặc snapshot chỉ tồn tại trên máy nghiên cứu.
+The target extracts the tagged backend and research files into a fresh folder under `artifacts/`. It replays the original audit in that directory and prints the location. The default dataset path is `data/nuscenes-mini`. Set `NUSCENES_ROOT` to use a different absolute path. This replay uses archived outputs and does not retrain all models.
 
-## Nguồn
-
-G05 · N1-02B, từ [dự án nền](https://github.com/phonghoang30082004/G05-T039-N1-02B-Propagate-cuboid-3D-qua-frame-bang-ego-pose). Các bảng và hộp thực nghiệm được tính từ nuScenes mini. Xem [ghi nhận nguồn](../docs/attribution.md). Mã trong research không được nhập vào runtime của Studio.
+For the English application and current paired benchmark, see [the demo](../docs/DEMO.md) and [evaluation guide](../docs/BENCHMARK_METHODOLOGY.md).

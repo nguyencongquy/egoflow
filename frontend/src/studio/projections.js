@@ -71,7 +71,7 @@ function overlay(ctx, model, points, box, selected, supportBox=null) {
 }
 
 const channels = ["FRONT_LEFT","FRONT","FRONT_RIGHT","BACK_LEFT","BACK","BACK_RIGHT"];
-const labels = ["Trước trái","Trước","Trước phải","Sau trái","Sau","Sau phải"];
+const labels = ["Front left","Front","Front right","Rear left","Rear","Rear right"];
 
 // Store the offset as a fraction of the image so resizing the pane keeps the same crop.
 function enablePan(canvas) {
@@ -125,10 +125,10 @@ export function renderCamera(studio, box) {
   const status = document.getElementById("rgb-status");
   const choice = document.getElementById("camera-choice");
   if (!choice.options.length) {
-    choice.add(new Option("6 camera", ""));
-    choice.add(new Option("Theo vật thể", "auto"));
+    choice.add(new Option("6 cameras", ""));
+    choice.add(new Option("Follow object", "auto"));
     channels.forEach((ch, i) => choice.add(new Option(labels[i], "CAM_" + ch)));
-    choice.add(new Option("Thông số hộp", "measurements"));
+    choice.add(new Option("Box dimensions", "measurements"));
   }
   const hasImages = frame.camera_channels.length > 0;
   if (!hasImages) studio.largeCamera = null;
@@ -168,9 +168,9 @@ export function renderCamera(studio, box) {
   const single = studio.largeCamera || chosen;
   strip.classList.toggle("single-camera",Boolean(single));
   const key = `${studio.sceneToken}/${frame.frame_index}/${single || ""}`;
-  status.textContent = !hasImages ? "Khung này không có ảnh RGB."
-    : single && !frame.camera_channels.includes(single) ? "Camera này thiếu ảnh ở khung hiện tại."
-    : single ? "Cuộn để thu phóng · Kéo để dịch ảnh" : "Chọn camera để phóng to";
+  status.textContent = !hasImages ? "No RGB images for this frame."
+    : single && !frame.camera_channels.includes(single) ? "No image from this camera at the current frame."
+    : single ? "Scroll to zoom · Drag to pan" : "Select a camera to enlarge";
 
   if (grid.dataset.frameKey !== key || !grid.childElementCount) {
     grid.dataset.frameKey = key;
@@ -197,18 +197,18 @@ export function renderCamera(studio, box) {
         canvas.hidden = true;
       };
       if (!frame.camera_channels.includes(ch)) {
-        unavailable("Thiếu ảnh");
+        unavailable("Image missing");
         continue;
       }
       tile.cameraModel = cameraModel(frame, ch);
       const timestamp = frame.camera_models?.[ch]?.timestamp_us;
-      if (!tile.cameraModel) caption.textContent += " · Thiếu hiệu chuẩn";
+      if (!tile.cameraModel) caption.textContent += " · Calibration missing";
       if (timestamp) caption.textContent += " · Δ " + Math.round((timestamp-frame.timestamp_us)/1000)+" ms";
       tile.title = caption.textContent;
       if (!single) caption.textContent = labels[index];
       const image = new Image();
       tile.cameraImage = image;
-      image.onerror = () => unavailable("Lỗi tải ảnh");
+      image.onerror = () => unavailable("Image unavailable");
       image.onload = () => {
         if (!tile.isConnected || !studio.frameData) return;
         tile.style.setProperty("--image-ratio", String(image.naturalWidth / image.naturalHeight));
@@ -229,7 +229,7 @@ export function renderCamera(studio, box) {
       } else {
         tile.tabIndex = 0;
         tile.setAttribute("role", "button");
-        tile.setAttribute("aria-label", `Phóng to camera ${labels[index].toLowerCase()}`);
+        tile.setAttribute("aria-label", `Enlarge camera ${labels[index].toLowerCase()}`);
         tile.onclick = () => {
           studio.largeCamera = ch;
           renderCamera(studio,studio._selectedFrameBox());
@@ -268,7 +268,7 @@ export function renderCamera(studio, box) {
 }
 
 // Axis pairs in the selected object's local coordinate system.
-const views = [["pane-top","Trên",0,1],["pane-front","Trước",1,2],["pane-side","Bên",0,2]];
+const views = [["pane-top","Top",0,1],["pane-front","Front",1,2],["pane-side","Side",0,2]];
 export function renderSections(studio, box) {
   studio.cancelSectionGesture?.();
   const frame = studio.frameData;
@@ -299,7 +299,7 @@ export function renderSections(studio, box) {
     tmpSupport.fromArray(p).applyMatrix4(inverse);
     return count + Number(Math.abs(tmpSupport.x)<=l/2 && Math.abs(tmpSupport.y)<=w/2 && Math.abs(tmpSupport.z)<=h/2);
   },0) : null;
-  document.getElementById("support").textContent = box ? `${studio.supportCount} điểm` : "";
+  document.getElementById("support").textContent = box ? `${studio.supportCount} points` : "";
   if (view && !view.points) {
     const v = new Vector3();
     view.points = view.data.map(p=>v.fromArray(p).applyMatrix4(local).toArray())
@@ -323,7 +323,7 @@ export function renderSections(studio, box) {
     }
     const front = id === "pane-front";
     const horizontal = front && !studio.rearSection ? -1 : 1;
-    if (front) c.setAttribute("aria-label", studio.rearSection ? "Sau" : "Trước");
+    if (front) c.setAttribute("aria-label", studio.rearSection ? "Rear" : "Front");
     const ctx = c.getContext("2d");
     if (!c.observer) {
       c.observer = new ResizeObserver(() => c.redraw?.());
@@ -362,7 +362,7 @@ export function renderSections(studio, box) {
       };
       c.addEventListener("reset-view", resetView);
       c.ondblclick = e => { if (e.button === 0) resetView(); };
-      c.setAttribute("aria-description", "Kéo trong hộp để di chuyển. Kéo cạnh hoặc góc để chỉnh kích thước. Giữ Alt trước khi kéo để chỉnh chậm. Nhấp đúp để đặt lại góc nhìn.");
+      c.setAttribute("aria-description", "Drag inside the box to move it. Drag an edge or corner to resize. Hold Alt for fine adjustment. Double-click to reset.");
     }
     if (c.viewKey !== key || c.horizontal !== horizontal) {
       c.redraw = null;

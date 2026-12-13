@@ -34,9 +34,9 @@ def fit(scene, frame, box, cat):
     try:
         points = cloud(scene, frame, box)
         if not eligible(cat) or policy.support(box, points).sum() < 6:
-            return dict(accepted=False, reason="Không đủ căn cứ LiDAR để căn hộp.")
+            return dict(accepted=False, reason="Insufficient LiDAR returns for a fit.")
         candidate, reason = v7.fit_anchor(box, points, cat)
-        if reason != "Xem bản fit" or policy.support(candidate, points).sum() < 6:
+        if reason != "Preview fit" or policy.support(candidate, points).sum() < 6:
             return dict(accepted=False, reason=reason)
         center, size, rotation = numbers(candidate)
         xyz, q = box_global_to_lidar(
@@ -48,10 +48,10 @@ def fit(scene, frame, box, cat):
             size=size,
             rotation=q,
             yaw=math.degrees(yaw_from_quat(q)),
-            reason="Xem bản fit V7",
+            reason="Preview fit V7",
         )
     except SCAN_ERRORS:
-        return dict(accepted=False, reason="Không đọc được scan. Giữ nguyên hộp.")
+        return dict(accepted=False, reason="Scan unavailable. Box unchanged.")
 
 
 def guide(scene, frames, anchor, stop):
@@ -216,7 +216,7 @@ def track_hint(scene, frames, boxes, gaps, frame):
                 size=size,
                 rotation=q,
                 yaw=math.degrees(yaw_from_quat(q)),
-                reason="Bám theo scan V6",
+                reason="Scan tracking V6",
             )
     except SCAN_ERRORS:
         return None
@@ -238,6 +238,6 @@ def review_hint(scene, frames, boxes, gaps, left, right):
             status="inspection_only",
             frame_index=i,
             elapsed_s=(frames[i].timestamp_us - frames[b].timestamp_us) / 1e6,
-            reasons=["Kiểm lại đoạn vừa nội suy trước khi thêm mốc."],
+            reasons=["Review the interpolated segment before adding an anchor."],
             engine="v7_review",
         )

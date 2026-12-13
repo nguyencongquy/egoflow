@@ -1,10 +1,10 @@
 async page => {
   // Start on dashboard.html with the matching eight-case QC demo enabled.
   const original = page.viewportSize();
-  const method = page.getByRole("combobox", { name: "Phép thử" });
-  const task = page.getByRole("combobox", { name: "Kết quả theo tác vụ" });
-  const cases = page.getByRole("group", { name: "Chọn ca" }).getByRole("button");
-  const link = page.getByRole("link", { name: /Mở ca trong Studio/ });
+  const method = page.getByRole("combobox", { name: "Test" });
+  const task = page.getByRole("combobox", { name: "Results by task" });
+  const cases = page.getByRole("group", { name: "Select case" }).getByRole("button");
+  const link = page.getByRole("link", { name: /Open in Studio/ });
   const rows = page.locator("tbody tr");
   try {
     await link.waitFor({ timeout: 5000 });
@@ -13,7 +13,7 @@ async page => {
       if (await page.locator(".bar strong").count() !== 2) throw Error("Missing comparison " + id);
     }
     await method.selectOption("L");
-    await page.getByText(/V6 đạt 1\/71, V7 đạt 1\/71/).waitFor();
+    await page.getByText(/V6 passed 1\/71, V7 passed 1\/71/).waitFor();
     for (let i = 0; i < 8; i++) {
       await cases.nth(i).click();
       const expected = "/studio.html#/scenes/research-0" + (i + 1) + "?mode=guide";
@@ -22,7 +22,7 @@ async page => {
         await task.selectOption(key);
         if (await rows.count() === 0) throw Error("No results for " + expected + key);
       }
-      if (i === 3 && await page.getByText("Thiếu tham chiếu").count() !== 2) throw Error("Missing references");
+      if (i === 3 && await page.getByText("No reference").count() !== 2) throw Error("Missing references");
       if (i === 4 && (await rows.locator("th").allTextContents()).join() !== "F1,F9,F10,F11,F12") {
         throw Error("Outside interval crossed");
       }

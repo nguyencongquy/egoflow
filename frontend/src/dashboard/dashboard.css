@@ -88,3 +88,8 @@ td[colspan] { text-align: left; color: var(--muted); background: #fff7e7; }
   .stages { font-size: 11px; }
   .stages b { font-size: 18px; }
 }
+
+.replay { margin-block: 1rem; padding: 1rem; background: #edf7f5; border-radius: .6rem; }
+.replay p { margin: 0 0 .6rem; }
+.replay div { display: flex; gap: .5rem 2rem; flex-wrap: wrap; }
+.replay b { display: inline-block; color: #00655e; font-variant-numeric: tabular-nums; }

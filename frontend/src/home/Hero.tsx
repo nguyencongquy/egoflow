@@ -54,7 +54,7 @@ export function Hero() {
             id="vf9-poster-img"
             src="/home/assets/vf9/vf9_poster_v4.png"
             className="vf9-poster-img"
-            alt="Minh họa nghiên cứu xe SUV kiểu dáng VF 9 gắn cụm cảm biến trên nóc trên tuyến phố đô thị ban ngày"
+            alt="A VF 9–style SUV with roof sensors on a city street"
             fetchPriority="high"
             decoding="async"
           />
@@ -64,19 +64,19 @@ export function Hero() {
           id="hero-3d-stage"
           className="hero-3d-stage vf9-webgl-stage"
           role="region"
-          aria-label="Sân khấu 3D minh họa xe SUV kiểu dáng VF 9 trên phố đô thị và quét LiDAR"
+          aria-label="Interactive 3D street scene with a VF 9–style SUV and LiDAR scan"
         >
           <div id="hero-3d-fallback" className="hero-3d-fallback vf9-fallback" hidden>
             <p>
-              <strong>Chế độ minh họa tĩnh (WebGL không khả dụng):</strong> 5 phân cảnh nghiên cứu —{" "}
-              <code>01 Phố nắng &amp; VF 9</code> → <code>02 Quét LiDAR &amp; 6 Cam</code> →{" "}
-              <code>03 Mưa ướt &amp; Ca khó</code> → <code>04 Hệ tọa độ BEV</code> →{" "}
-              <code>05 Câu chuyện dự án</code>.
+              <strong>Static preview (WebGL unavailable)</strong> Five scenes{" "}
+              <code>01 City street &amp; VF 9</code> → <code>02 LiDAR &amp; six cameras</code> →{" "}
+              <code>03 Rain &amp; occlusion</code> → <code>04 Bird’s-eye view</code> →{" "}
+              <code>05 Project overview</code>.
             </p>
             <svg
               viewBox="0 0 640 88"
               role="img"
-              aria-label="Sơ đồ tóm tắt quỹ đạo hộp xe Global F0, F2, F4"
+              aria-label="Global vehicle box positions at F0, F2 and F4"
               style={{ display: "block", inlineSize: "100%", blockSize: "auto", marginTop: "0.45rem" }}
             >
               <rect
@@ -160,31 +160,31 @@ export function Hero() {
         </div>
 
         <div id="vf9-research-badge" className="vf9-research-badge">
-          Cụm cảm biến minh họa
+          Illustrative sensor rig
         </div>
 
-        <div id="vf9-beat-rail" className="vf9-beat-rail" role="navigation" aria-label="Các phân cảnh cuộn 3D">
+        <div id="vf9-beat-rail" className="vf9-beat-rail" role="navigation" aria-label="3D scene navigation">
           <button type="button" className="vf9-beat-btn is-active" data-beat-index="0" aria-current="step">
-            01 · Phố nắng &amp; VF 9
+            01 · City street &amp; VF 9
           </button>
           <button type="button" className="vf9-beat-btn" data-beat-index="1">
-            02 · Quét LiDAR &amp; 6 Cam
+            02 · LiDAR &amp; six cameras
           </button>
           <button type="button" className="vf9-beat-btn" data-beat-index="2">
-            03 · Mưa ướt &amp; Ca khó
+            03 · Rain &amp; occlusion
           </button>
           <button type="button" className="vf9-beat-btn" data-beat-index="3">
-            04 · Hệ tọa độ BEV
+            04 · Bird’s-eye view
           </button>
           <button type="button" className="vf9-beat-btn" data-beat-index="4">
-            05 · Câu chuyện dự án
+            05 · Project overview
           </button>
         </div>
 
         <div
           id="vf9-stage-telemetry"
           className="vf9-stage-telemetry"
-          aria-label="Điều khiển mốc khung hình BEV"
+          aria-label="Bird’s-eye view playback"
         >
           <button
             id="btn-hero-f0"
@@ -202,10 +202,10 @@ export function Hero() {
             F4
           </button>
           <button id="btn-hero-toggle-play" type="button" className="hero-pill hero-play-btn">
-            Phát chuyển động
+            Play motion
           </button>
           <span id="hero-stage-status" className="hero-stage-status" aria-live="polite">
-            F0 · Sẵn sàng trong hệ Global
+            F0 · Ready in global coordinates
           </span>
         </div>
 
@@ -217,36 +217,35 @@ export function Hero() {
             aria-hidden="false"
           >
             <h1 id="home-hero-title" tabIndex={-1}>
-              Gán nhãn cùng một xe qua nhiều khung hình LiDAR
+              Track one vehicle across LiDAR frames
             </h1>
-            <p className="vf9-hero-lead">Kiểm đúng vật thể, chỉnh hộp 3D và bàn giao từng cảnh cho reviewer.</p>
-            <p className="vf9-scroll-cue">Cuộn ↓</p>
+            <p className="vf9-hero-lead">Check object identity, adjust 3D boxes and submit each scene for review.</p>
+            <p className="vf9-scroll-cue">Scroll ↓</p>
           </article>
 
           <article className="vf9-beat-card" data-scroll-beat="1" data-active="false" aria-hidden="true">
-            <p className="vf9-beat-kicker">02 · Quét LiDAR &amp; 6 Cam</p>
-            <h2>Mốc đã rà soát sinh đề xuất nháp giữa các khung hình</h2>
+            <p className="vf9-beat-kicker">02 · LiDAR &amp; six cameras</p>
+            <h2>Confirmed anchors generate draft boxes between frames</h2>
             <p>
-              LiDAR quét 360° đo khoảng cách 3D và tự động bị che khuất bởi thân xe thu thập, vỉa hè, mặt tiền
-              phố; 6 camera cố định minh họa góc nhìn hiệu chuẩn <code>scene-0103 F0</code>.
+              A rotating LiDAR measures distance in 3D. The car body, curbs and buildings block some rays. Six cameras illustrate the calibrated views. <code>scene-0103 F0</code>.
             </p>
-            <div className="vf9-sensor-layer-selector" role="group" aria-label="Chọn lớp cảm biến hiển thị">
+            <div className="vf9-sensor-layer-selector" role="group" aria-label="Select sensor layers">
               <button
                 type="button"
                 className="vf9-layer-btn is-active"
                 data-sensor-layer="both"
                 aria-pressed="true"
               >
-                Cả hai
+                Both
               </button>
               <button type="button" className="vf9-layer-btn" data-sensor-layer="lidar" aria-pressed="false">
-                Chỉ LiDAR
+                LiDAR only
               </button>
               <button type="button" className="vf9-layer-btn" data-sensor-layer="camera" aria-pressed="false">
-                Chỉ Camera
+                Cameras only
               </button>
             </div>
-            <div className="vf9-cam-selector" role="group" aria-label="Chọn góc phủ camera minh họa">
+            <div className="vf9-cam-selector" role="group" aria-label="Select a camera field of view">
               <button
                 type="button"
                 className="vf9-cam-btn is-active"
@@ -297,40 +296,37 @@ export function Hero() {
           </article>
 
           <article className="vf9-beat-card" data-scroll-beat="2" data-active="false" aria-hidden="true">
-            <p className="vf9-beat-kicker">03 · Mưa ướt &amp; Ca khó</p>
-            <h2>Mô phỏng đường mưa ướt khi rà soát ca khó và tách lớp 3D</h2>
+            <p className="vf9-beat-kicker">03 · Rain &amp; occlusion</p>
+            <h2>Inspect a wet road and separate the 3D layers</h2>
             <p>
-              Mặt đường phản chiếu vũng nước minh họa trực quan bối cảnh ca khó (không phải tuyên bố độ bền thời
-              tiết). LiDAR cung cấp hình học 3D để căn hộp, còn RGB chỉ bổ sung khi có ảnh hợp lệ.
+              The wet street illustrates difficult viewing conditions. LiDAR defines box geometry. Camera images help confirm the object when available.
             </p>
-            <div className="vf9-legend-pills" aria-label="Thành phần minh họa 3D">
-              <span className="vf9-legend-pill is-cyan">Đo khoảng cách 3D (LiDAR)</span>
-              <span className="vf9-legend-pill">Đám mây điểm thưa</span>
-              <span className="vf9-legend-pill is-amber">Hộp đề xuất nháp</span>
+            <div className="vf9-legend-pills" aria-label="3D layers">
+              <span className="vf9-legend-pill is-cyan">3D ranging (LiDAR)</span>
+              <span className="vf9-legend-pill">Sparse point cloud</span>
+              <span className="vf9-legend-pill is-amber">Proposed box</span>
             </div>
           </article>
 
           <article className="vf9-beat-card" data-scroll-beat="3" data-active="false" aria-hidden="true">
-            <p className="vf9-beat-kicker">04 · Hệ tọa độ BEV</p>
-            <h2>Bù chuyển động xe thu thập trong hệ tọa độ Global</h2>
+            <p className="vf9-beat-kicker">04 · Bird’s-eye view</p>
+            <h2>Compensate for sensor motion in global coordinates</h2>
             <p>
-              Tách riêng xe thu thập dữ liệu khỏi xe mục tiêu đang gán nhãn: hai mốc xác nhận (<code>F0</code>,{" "}
-              <code>F4</code>) kẹp đoạn nội suy <code>F1–F3</code>, còn dự báo tiến chỉ dùng lịch sử đã duyệt
-              tới mốc cắt <code>F4</code> hoặc giữ nguyên (<code>Hold</code>).
+              Separate the sensor vehicle from the target. Two confirmed anchors (<code>F0</code>,{" "}
+              <code>F4</code>) bound the interpolation interval <code>F1–F3</code>. Forecasts use only the confirmed history through <code>F4</code> or hold the last position (<code>Hold</code>).
             </p>
-            <div className="vf9-legend-pills" aria-label="Chú giải hộp 3D BEV">
-              <span className="vf9-legend-pill is-cyan">F0, F4 · Mốc xác nhận</span>
-              <span className="vf9-legend-pill is-amber">F1–F3 · Đề xuất nội suy</span>
-              <span className="vf9-legend-pill is-amber">F5–F6 · Dự báo tiến (sau F4)</span>
+            <div className="vf9-legend-pills" aria-label="Bird’s-eye view legend">
+              <span className="vf9-legend-pill is-cyan">F0, F4 · Confirmed anchors</span>
+              <span className="vf9-legend-pill is-amber">F1–F3 · Interpolated drafts</span>
+              <span className="vf9-legend-pill is-amber">F5–F6 · Forecasts after F4</span>
             </div>
           </article>
 
           <article className="vf9-beat-card" data-scroll-beat="4" data-active="false" aria-hidden="true">
-            <p className="vf9-beat-kicker">05 · Câu chuyện dự án</p>
-            <h2>Tổng quan kỹ thuật và lối vào hệ thống N1-02B</h2>
+            <p className="vf9-beat-kicker">05 · Project overview</p>
+            <h2>EgoFlow technical overview</h2>
             <p>
-              Cuộn tiếp để xem cách đặt mốc, kết quả thử nghiệm trên <code>nuScenes v1.0-mini</code> và những
-              tình huống cần người gán nhãn kiểm tra.
+              Scroll to explore keyframes, results on <code>nuScenes v1.0-mini</code> and cases that need human review.
             </p>
           </article>
         </div>

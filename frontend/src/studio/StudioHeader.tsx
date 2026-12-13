@@ -25,9 +25,9 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
         <a id="nav-queue-link" className="brand" href="/">
           <Logo />
         </a>
-        <nav id="studio-crumb" className="studio-crumb" aria-label="Cảnh hiện tại" hidden>
-          <a id="btn-back-queue" aria-label="Chọn cảnh" title="Chọn cảnh" className="btn btn-ghost btn-sm" href="#/">
-            <ArrowLeftOutlined /> <span>Chọn cảnh</span>
+        <nav id="studio-crumb" className="studio-crumb" aria-label="Active scene" hidden>
+          <a id="btn-back-queue" aria-label="Scenes" title="Scenes" className="btn btn-ghost btn-sm" href="#/">
+            <ArrowLeftOutlined /> <span>Scenes</span>
           </a>
           <strong id="studio-scene-name" className="scene-title-inline"></strong>
           <span id="studio-status-cell" className="status-pill"></span>
@@ -41,36 +41,36 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
       <div className="top-bar-right">
         {!active && (
           <a href="/" className="queue-back">
-            <HomeOutlined /> Trang chủ
+            <HomeOutlined /> Home
           </a>
         )}
         <div id="studio-workflow-actions" className="workflow-actions" hidden={!active}>
           <WorkflowActions />
         </div>
         <span id="workspace-save-state" role="status" hidden={!active}>
-          Đã đồng bộ
+          Synced
         </span>
         <HeaderActions />
-        <div id="workspace-settings" className="studio-settings" popover="auto" aria-label="Cài đặt Studio">
-          <SettingsHeading title="Cài đặt Studio" />
+        <div id="workspace-settings" className="studio-settings" popover="auto" aria-label="Studio settings">
+          <SettingsHeading title="Studio settings" />
           <div className="operator-controls">
-            <label className="field-stack">Tên người dùng
+            <label className="field-stack">Username
               <input defaultValue={appState.actor} id="input-actor" type="text" maxLength={40}
                 onChange={e => updatePrefs({ actor: e.currentTarget.value.trim() || "operator" })}
                 onBlur={e => { e.currentTarget.value = appState.actor; }} />
             </label>
-            <label className="field-stack">Vai trò
+            <label className="field-stack">Role
               <select defaultValue={appState.role} id="select-role"
                 onChange={e => { if (!onRole(e.currentTarget.value)) e.currentTarget.value = appState.role; }}>
-                <option value="labeler">Gán nhãn</option>
-                <option value="reviewer">Kiểm tra</option>
-                <option value="admin">Quản trị</option>
+                <option value="labeler">Annotate</option>
+                <option value="reviewer">Review</option>
+                <option value="admin">Admin</option>
               </select>
             </label>
           </div>
           <button id="btn-theme-toggle" type="button" className="btn" onClick={toggleTheme}
             role="switch" aria-checked={theme === "dark"}>
-            {theme === "dark" ? <MoonOutlined /> : <SunOutlined />} Giao diện tối
+            {theme === "dark" ? <MoonOutlined /> : <SunOutlined />} Dark mode
             <span className="theme-switch" />
           </button>
           <button id="btn-shortcuts" type="button" className="btn"
@@ -79,7 +79,7 @@ export function StudioHeader({ active, onRole }: HeaderProps) {
               document.querySelector<HTMLButtonElement>('[popovertarget="workspace-settings"]')?.focus();
               document.querySelector<HTMLDialogElement>("#dialog-shortcuts")?.showModal();
             }}>
-            <QuestionCircleOutlined /> Phím tắt
+            <QuestionCircleOutlined /> Keyboard shortcuts
           </button>
         </div>
       </div>

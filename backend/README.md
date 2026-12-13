@@ -1,32 +1,22 @@
-# Backend EgoFlow
+# EgoFlow backend
 
-Gói [n1_02b](n1_02b) dùng Python 3.10 trở lên. [cli.py](n1_02b/cli.py) khởi động ứng dụng, [server.py](n1_02b/server.py) xử lý HTTP, [service.py](n1_02b/service.py) điều phối nghiệp vụ và [store.py](n1_02b/store.py) lưu SQLite.
+The Python service handles scene ingestion, keyframe editing, track propagation, quality review and export. SQLite stores scene state, tracks, revisions and events. The [pipeline reference](../docs/PIPELINE.md) lists the API and data contract.
 
-## Chạy riêng API
+From the repository root, start a local sample API for frontend development.
 
-Từ gốc dự án, dùng uv để tạo môi trường `backend/.venv` và giữ đường dẫn dữ liệu tính từ thư mục gốc.
-
-```powershell
-uv sync --project backend
-uv run --project backend python -B -m n1_02b serve --api-only --sample --db artifacts/frontend-test.sqlite3
+```sh
+uv sync --project backend --extra lidar --frozen
+uv run --project backend --extra lidar python -m n1_02b serve --sample --api-only --host 127.0.0.1 --port 8080 --db artifacts/dev.sqlite3
 ```
 
-Nếu dùng môi trường Python riêng, cài `python -m pip install -e ./backend` rồi dùng `python -B -m n1_02b` với cùng tham số. Kiểm tra [trạng thái API](http://127.0.0.1:8080/api/health). Chế độ `--api-only` trả về 404 tại `/` và `/studio.html`. Chạy [Vite](../frontend/README.md) để mở giao diện.
+Use [the demo launcher](../README.md#run-the-demo) for recorded sensor data.
 
-## Chạy chung
+| Entry point | Responsibility |
+|---|---|
+| [Service](n1_02b/service.py) | Revision checks, workflow, edits, undo and export |
+| [Transforms](n1_02b/contract.py) | Coordinate systems, orientation and box types |
+| [LiDAR adapter](n1_02b/lidar_assist.py) | Method availability and scene policy |
+| [Runtime](egoflow_lidar/runtime.py) | Scan fitting, tracking and interpolation |
+| [Comparison](n1_02b/research_compare.py) | Offline evaluation of candidate algorithms |
 
-```powershell
-npm --prefix frontend ci
-npm --prefix frontend run build
-uv run --project backend python -B -m n1_02b serve --sample
-```
-
-Python dùng `frontend/dist/` khi chạy từ mã nguồn. SQLite mặc định ở `data/studio.sqlite3`. Có thể bỏ `--sample` khi dữ liệu đã tồn tại.
-
-## Đóng gói
-
-- `docker build --target backend -t egoflow-api .` tạo ảnh API. Khi chạy, gắn thư mục dữ liệu vào `/data`.
-- `docker compose up --build` dựng cả giao diện và backend, phục vụ chung ở cổng 8080.
-- `python -m pip wheel ./backend --no-deps` tạo gói Python độc lập chứa backend và hai mô hình. Khi cài từ wheel, dùng `--api-only` hoặc chỉ định `--web-dir frontend/dist` để chạy kèm giao diện đã dựng.
-
-Xem [bản đồ mã nguồn và kiểm thử](../docs/STRUCTURE_VI.md).
+The optional `lidar` extra installs NumPy and SciPy. Keep sensor data and local databases out of Git. For regression checks, run the [verification commands](../README.md#development).

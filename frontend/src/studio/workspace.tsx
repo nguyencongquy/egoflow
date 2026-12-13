@@ -18,9 +18,9 @@ const byId = (id: string) => document.getElementById(id);
 const click = (id: string) => byId(id)?.click();
 const panes = [
   { key: "main", content: <LidarPane />, source: "viewport-grid", title: "Perspective · LiDAR" },
-  { key: "top", content: <SectionPane view="top" />, source: "pane-top", title: "Top · Trên" },
-  { key: "front", content: <SectionPane view="front" />, source: "pane-front", title: "Trước / Sau" },
-  { key: "side", content: <SectionPane view="side" />, source: "pane-side", title: "Side · Bên" },
+  { key: "top", content: <SectionPane view="top" />, source: "pane-top", title: "Top" },
+  { key: "front", content: <SectionPane view="front" />, source: "pane-front", title: "Front / Rear" },
+  { key: "side", content: <SectionPane view="side" />, source: "pane-side", title: "Side" },
   { key: "rgb", content: <CameraPane />, source: "camera-strip", title: "Camera RGB" },
 ];
 function PaneIcon({ view }: { view: string }) {
@@ -132,10 +132,10 @@ export function PaneGrid() {
     <div ref={container} className={wide ? "split-grid wide" : "split-grid"}>
       {panes.map((pane) => {
         const slot = order.indexOf(pane.key);
-        const title = pane.key === "front" ? (rear ? "Back · Sau" : "Front · Trước")
-          : pane.key === "rgb" && measurements ? "Thông số hộp · LiDAR" : pane.title;
+        const title = pane.key === "front" ? (rear ? "Rear" : "Front")
+          : pane.key === "rgb" && measurements ? "Box dimensions · LiDAR" : pane.title;
         const section = pane.key !== "main" && pane.key !== "rgb";
-        const expand = active === pane.key ? "Thu về bố cục" : "Phóng to " + title;
+        const expand = active === pane.key ? "Restore layout" : "Enlarge " + title;
         const [x, y, w, h] = positions[slot];
         return (
           <section
@@ -166,18 +166,18 @@ export function PaneGrid() {
                 className="pane-drag"
                 id={`pane-title-${pane.key}`}
                 draggable={!active}
-                title="Kéo để đổi chỗ hai ô"
+                title="Drag to swap panes"
                 onDragStart={(e) => e.dataTransfer.setData("application/x-egoflow-pane", pane.key)}
               >
                 <PaneIcon view={pane.key === "rgb" && measurements ? "main" : pane.key} />
                 <span className="pane-name">
                   <span>{title}</span>
-                  {section && <span className="section-yaw" title="Góc xoay hộp (Yaw)" />}
+                  {section && <span className="section-yaw" title="Box yaw" />}
                 </span>
               </span>
               {pane.key === "main" && (
                 <>
-                  <span className="navigation-hint">Trái xoay · Phải dịch · Cuộn zoom</span>
+                  <span className="navigation-hint">Drag to rotate · Right-drag to pan · Scroll to zoom</span>
                   <span id="draw-hint" role="status" hidden />
                 </>
               )}
@@ -186,8 +186,8 @@ export function PaneGrid() {
                   <button
                     type="button"
                     className="face-toggle"
-                    aria-label="Đổi mặt trước hoặc mặt sau"
-                    title={rear ? "Xem từ phía trước" : "Xem từ phía sau"}
+                    aria-label="Switch front and rear"
+                    title={rear ? "View from front" : "View from rear"}
                     onClick={() => {
                       setRear(!rear);
                       dispatchEvent(new CustomEvent("egoflow-rear", { detail: !rear }));
@@ -200,8 +200,8 @@ export function PaneGrid() {
                   <button
                     type="button"
                     className="orbit-btn"
-                    aria-label={"Xoay 360° · " + title}
-                    title="Kéo để xoay góc nhìn. Bấm lại để chỉnh hộp."
+                    aria-label={"Rotate 360° · " + title}
+                    title="Drag to rotate. Click again to edit the box."
                     onClick={() =>
                       byId(pane.source)?.querySelector("canvas")?.dispatchEvent(new Event("orbit-toggle"))
                     }
@@ -215,8 +215,8 @@ export function PaneGrid() {
                       key={factor}
                       className="zoom-step"
                       type="button"
-                      title={factor > 1 ? "Phóng gần" : "Thu xa"}
-                      aria-label={(factor > 1 ? "Zoom vào " : "Zoom ra ") + title}
+                      title={factor > 1 ? "Zoom in" : "Zoom out"}
+                      aria-label={(factor > 1 ? "Zoom in " : "Zoom out ") + title}
                       onClick={() =>
                         dispatchEvent(new CustomEvent("egoflow-zoom", { detail: { pane: pane.key, factor } }))
                       }
@@ -225,8 +225,8 @@ export function PaneGrid() {
                     </button>
                   ))}
                 {(section || (pane.key === "rgb" && !measurements)) && (
-                  <button type="button" className="pane-reset" title="Đặt lại góc nhìn"
-                    aria-label={"Đặt lại " + title}
+                  <button type="button" className="pane-reset" title="Reset view"
+                    aria-label={"Reset " + title}
                     onClick={() => byId(pane.source)?.querySelector("canvas")?.dispatchEvent(new Event("reset-view"))}>
                     <ReloadOutlined />
                   </button>
@@ -245,7 +245,7 @@ export function PaneGrid() {
             {!active && slot !== (wide ? 3 : 4) && (
               <span
                 className={"pane-resize slot-" + slot}
-                title="Kéo để đổi kích thước"
+                title="Drag to resize"
                 onPointerDown={(e) => resize(e, slot)}
               />
             )}

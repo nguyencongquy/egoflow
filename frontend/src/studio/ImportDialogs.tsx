@@ -48,7 +48,7 @@ export function ImportDialogs({ scenes, onImported }: ImportProps) {
       >
         <form onSubmit={submit} id="form-ingest" method="dialog" className="modal-body">
           <div className="modal-head">
-            <h2>Mở dữ liệu nuScenes</h2>
+            <h2>Open nuScenes dataset</h2>
             <button
               type="button"
               className="btn btn-xs btn-ghost"
@@ -59,7 +59,7 @@ export function ImportDialogs({ scenes, onImported }: ImportProps) {
             </button>
           </div>
           <label className="field-stack">
-            <span>Đường dẫn trên máy chạy Studio tới thư mục chứa samples/ và v1.0-mini/scene.json</span>
+            <span>Path on the Studio host containing samples/ and v1.0-mini/scene.json</span>
             <input
               id="ingest-dataroot"
               type="text"
@@ -94,7 +94,7 @@ export function ImportDialogs({ scenes, onImported }: ImportProps) {
               Cancel
             </button>
             <button type="submit" className="btn btn-sm btn-primary">
-              Nạp cảnh
+              Load scenes
             </button>
           </div>
         </form>
@@ -109,7 +109,7 @@ export function ImportDialogs({ scenes, onImported }: ImportProps) {
       >
         <form onSubmit={submit} id="form-prelabels" method="dialog" className="modal-body">
           <div className="modal-head">
-            <h2>Nhập hộp dự đoán</h2>
+            <h2>Import predictions</h2>
             <button
               type="button"
               className="btn btn-xs btn-ghost"
@@ -121,7 +121,7 @@ export function ImportDialogs({ scenes, onImported }: ImportProps) {
           </div>
           <label className="field-stack">
             <span>
-              Chọn tệp JSON chứa hộp dự đoán theo cảnh và khung hình. Ảnh và tệp ZIP dùng ở bước nạp dữ liệu.
+              Choose a JSON file with predictions by scene and frame. Import images and ZIP files when loading the dataset.
             </span>
             <input id="prelabels-file" type="file" accept=".json,application/json" required />
           </label>
@@ -168,7 +168,7 @@ export function ImportDialogs({ scenes, onImported }: ImportProps) {
               Cancel
             </button>
             <button type="submit" className="btn btn-sm btn-primary">
-              Nhập nhãn
+              Import labels
             </button>
           </div>
         </form>

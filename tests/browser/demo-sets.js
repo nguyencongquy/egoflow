@@ -2,7 +2,7 @@ async page => {
   // Run from studio.html#/ on the combined research demo.
   const cards = page.locator("#research-cards a");
   const mode = name => page.locator('[data-research-mode="' + name + '"]').click();
-  const suite = name => page.getByRole("group", { name: "Bộ demo" }).getByRole("button", { name }).click();
+  const suite = name => page.getByRole("group", { name: "Demo set" }).getByRole("button", { name }).click();
   const checkCards = async (count, prefix) => {
     await cards.first().waitFor();
     const links = await cards.evaluateAll(nodes => nodes.map(a => a.hash));
@@ -27,9 +27,9 @@ async page => {
   };
   await outer.waitFor();
   if (await outer.isChecked()) throw Error("Unexpected outer anchors by default");
-  await compare("2 mốc · F8, F23");
+  await compare("2 anchors · F8, F23");
   await outer.check();
-  await compare("4 mốc · F7, F8, F23, F24");
+  await compare("4 anchors · F7, F8, F23, F24");
   await page.locator("#research-method").selectOption("linear");
   if (await outer.isVisible() || await outer.isChecked() || await result.textContent()) {
     throw Error("Stale comparison after method change");
@@ -38,6 +38,6 @@ async page => {
   await outer.check();
   await page.locator("#research-input").selectOption("workspace");
   if (await outer.isVisible() || await outer.isChecked()) throw Error("Reference leaked into workspace");
-  await compare("2 mốc · F8, F23");
+  await compare("2 anchors · F8, F23");
   return "8 QC, 8 Legacy, 2 clean scenes, 2 vs 4 reference anchors and workspace isolation";
 }

@@ -3,28 +3,28 @@ import { ArrowRightOutlined, PlusOutlined, RadarChartOutlined } from "@ant-desig
 import { quality, trackRows } from "./editorState";
 
 const titles: Record<string, string> = {
-  coverage_gap_no_sensor: "Thiếu dữ liệu cảm biến",
-  short_track: "Quỹ đạo quá ngắn",
-  unreviewed_prelabel: "Nhãn gợi ý chưa duyệt",
-  needs_categorization: "Chưa phân lớp",
-  unconfirmed_coarse_class: "Cần xác nhận lớp sơ bộ",
-  unknown_visibility: "Chưa rõ mức che khuất",
-  size_drift: "Lệch kích thước",
-  speed_jump: "Tốc độ thay đổi đột ngột",
-  yaw_jump: "Hướng thay đổi đột ngột",
-  box_overlap: "Hộp chồng lấn",
-  low_lidar_points: "Ít điểm LiDAR trong hộp",
-  box_fit: "Hộp chưa khớp",
-  heading: "Sai hướng",
-  class_error: "Sai lớp",
-  missing_object: "Thiếu vật thể",
-  false_positive: "Vật thể thừa",
-  id_switch: "Nhầm ID",
-  other: "Khác",
+  coverage_gap_no_sensor: "Missing sensor data",
+  short_track: "Track too short",
+  unreviewed_prelabel: "Unreviewed proposal",
+  needs_categorization: "Unclassified",
+  unconfirmed_coarse_class: "Confirm provisional class",
+  unknown_visibility: "Unknown visibility",
+  size_drift: "Incorrect size",
+  speed_jump: "Abrupt speed change",
+  yaw_jump: "Abrupt heading change",
+  box_overlap: "Overlapping boxes",
+  low_lidar_points: "Few LiDAR points in box",
+  box_fit: "Poor fit",
+  heading: "Wrong heading",
+  class_error: "Wrong class",
+  missing_object: "Missing object",
+  false_positive: "Extra object",
+  id_switch: "ID switch",
+  other: "Other",
 };
 
 const severityLabels: Record<string, string> = {
-  blocker: "Chặn duyệt", error: "Lỗi", minor: "Nhẹ", warning: "Cảnh báo", info: "Lưu ý",
+  blocker: "Blocking", error: "Error", minor: "Minor", warning: "Warning", info: "Notice",
 };
 
 function Severity({ level }: { level: string }) {
@@ -52,8 +52,8 @@ function QualityQueue({ view }: { view: QualityView }) {
   const grouped = filter === "groups" && !!view.groups.length;
   const jump = (track: string | undefined, frame: number) => (
     <button className="review-jump" type="button" title={track} onClick={() => view.jump(track, frame)}>
-      <strong>{track ? view.names.get(track) || track : "Toàn cảnh"}</strong>
-      <span>Đến F{frame} <ArrowRightOutlined /></span>
+      <strong>{track ? view.names.get(track) || track : "Overview"}</strong>
+      <span>Go to F{frame} <ArrowRightOutlined /></span>
     </button>
   );
   async function checkPoints() {
@@ -68,27 +68,27 @@ function QualityQueue({ view }: { view: QualityView }) {
   return (
     <>
       <div className="review-toolbar">
-        <select aria-label="Lọc kết quả QC" value={filter}
+        <select aria-label="Filter QC results" value={filter}
           onChange={e => setFilter(e.target.value)}>
-          <option value="all">Cần xem ({open.length + view.warnings.length})</option>
-          <option value="issues">Lỗi đã báo ({view.issues.length})</option>
-          <option value="auto">Tự động ({view.warnings.length})</option>
-          <option value="important">Lỗi và cảnh báo</option>
-          {!!view.groups.length && <option value="groups">Theo đoạn ({view.groups.length})</option>}
+          <option value="all">Needs review ({open.length + view.warnings.length})</option>
+          <option value="issues">Reported ({view.issues.length})</option>
+          <option value="auto">Automatic ({view.warnings.length})</option>
+          <option value="important">Issues and warnings</option>
+          {!!view.groups.length && <option value="groups">By segment ({view.groups.length})</option>}
         </select>
         <button id="btn-new-issue" type="button" className="btn btn-primary" onClick={view.report}>
-          <PlusOutlined /> Báo lỗi
+          <PlusOutlined /> Report issue
         </button>
       </div>
       <div className="review-body" key={filter}>
         {showIssues && (
           <>
             <div className="review-label">
-              <strong>Lỗi đã báo</strong>
-              <span id="qa-issues-count">{open.length} đang mở</span>
+              <strong>Reported issues</strong>
+              <span id="qa-issues-count">{open.length} open</span>
             </div>
             <ul id="qa-issue-list" className="qa-list">
-              {!issues.length && <li className="track-empty">Chưa có báo lỗi.</li>}
+              {!issues.length && <li className="track-empty">No issues reported.</li>}
               {issues.map(issue => (
                 <li key={issue.issue_id} data-current={!!issue.track_id && selected === issue.track_id}>
                   {jump(issue.track_id, issue.frame_index)}
@@ -100,13 +100,13 @@ function QualityQueue({ view }: { view: QualityView }) {
                   <div className="review-actions">
                     {issue.status === "open" ? (
                       <>
-                        <button type="button" className="btn" onClick={() => view.update(issue.issue_id, "wontfix")}>Bỏ qua</button>
-                        <button type="button" className="btn" onClick={() => view.update(issue.issue_id, "resolved")}>Đã xử lý</button>
+                        <button type="button" className="btn" onClick={() => view.update(issue.issue_id, "wontfix")}>Dismiss</button>
+                        <button type="button" className="btn" onClick={() => view.update(issue.issue_id, "resolved")}>Resolved</button>
                       </>
                     ) : (
                       <>
-                        <span>{issue.status === "resolved" ? "Đã xử lý" : "Đã bỏ qua"}</span>
-                        <button type="button" className="btn" onClick={() => view.update(issue.issue_id, "open")}>Mở lại</button>
+                        <span>{issue.status === "resolved" ? "Resolved" : "Dismissed"}</span>
+                        <button type="button" className="btn" onClick={() => view.update(issue.issue_id, "open")}>Reopen</button>
                       </>
                     )}
                   </div>
@@ -118,9 +118,9 @@ function QualityQueue({ view }: { view: QualityView }) {
         {filter !== "issues" && (
           <>
             <div className="review-label">
-              <strong>{grouped ? "Theo đoạn" : "Tự động"} · <span id="qc-warnings-count">{grouped ? view.groups.length : warnings.length}</span></strong>
+              <strong>{grouped ? "By segment" : "Auto"} · <span id="qc-warnings-count">{grouped ? view.groups.length : warnings.length}</span></strong>
               <button id="btn-run-qc-points" type="button" className="btn" disabled={checking} onClick={checkPoints}>
-                <RadarChartOutlined /> {checking ? "Đang kiểm tra…" : "Kiểm tra LiDAR"}
+                <RadarChartOutlined /> {checking ? "Checking…" : "LiDAR check"}
               </button>
             </div>
             {grouped ? (
@@ -131,7 +131,7 @@ function QualityQueue({ view }: { view: QualityView }) {
                     <div className="review-meta">
                       <span>
                         F{unit.start_frame_index}{unit.end_frame_index !== unit.start_frame_index && "–F" + unit.end_frame_index}
-                        {" · "}{unit.warning_count} cảnh báo
+                        {" · "}{unit.warning_count} warnings
                       </span>
                       <Severity level={unit.severity} />
                     </div>
@@ -141,7 +141,7 @@ function QualityQueue({ view }: { view: QualityView }) {
               </ul>
             ) : (
               <ul id="qc-warning-list" className="qa-list">
-                {!warnings.length && <li className="track-empty">Không có cảnh báo phù hợp.</li>}
+                {!warnings.length && <li className="track-empty">No matching warnings.</li>}
                 {warnings.map(w => (
                   <li key={[w.track_id, w.frame_index, w.code, w.message].join(":")}
                     data-current={!!w.track_id && selected === w.track_id}>

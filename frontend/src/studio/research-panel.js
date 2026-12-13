@@ -2,29 +2,29 @@ import { el } from "./state.js";
 import { renderCamera } from "./projections.js";
 
 const METHODS = {
-  linear: "Linear", auto: "Hermite tự động", dynamic: "Dynamic Multi-Anchor",
-  c07_ma: "C07 Kinematic", c09_2a: "C09 GBDT 2 mốc", c09_ma: "C09 GBDT nhiều mốc",
-  v7_interval: "V7 · Nội suy LiDAR", v6_forecast: "V6 · Dự báo ngoại tuyến",
-  hold: "Giữ vị trí global", cv: "Vận tốc không đổi", imm_adaptive: "IMM thích nghi (thử nghiệm)",
-  wp4_2hz: "WP4 LiDAR 2 Hz (thử nghiệm)", wp4_20hz: "WP4 LiDAR 20 Hz (thử nghiệm)",
+  linear: "Linear", auto: "Auto Hermite", dynamic: "Dynamic Multi-Anchor",
+  c07_ma: "C07 Kinematic", c09_2a: "C09 GBDT · two anchors", c09_ma: "C09 GBDT · multiple anchors",
+  v7_interval: "V7 · LiDAR interpolation", v6_forecast: "V6 · Offline forecast",
+  hold: "Hold global position", cv: "Constant velocity", imm_adaptive: "Adaptive IMM (experimental)",
+  wp4_2hz: "WP4 LiDAR 2 Hz (experimental)", wp4_20hz: "WP4 LiDAR 20 Hz (experimental)",
 };
 
 const HELP = {
-  static: "So sánh tâm global và tâm LiDAR khi xe tải gần đứng yên nhưng ego di chuyển.",
-  bus: "Kiểm tra hai đầu xe buýt và đáy hộp trên LiDAR.",
-  long_gap: "Kiểm tra mốc đề xuất và rà lại các khung giữa hai mốc.",
-  turn: "So sánh Linear, Hermite, Dynamic, C07 và C09 với 2 mốc. Kiểm tra hướng xe khi vào cua.",
-  speed_change: "Xem các vị trí lệch khi vận tốc thay đổi dù có đủ hai mốc.",
-  occlusion: "Theo cùng instance qua đoạn ít điểm. Thiếu điểm không đồng nghĩa vật thể biến mất.",
-  vru: "Ít điểm và hộp nhỏ làm IoU nhạy với sai số. Dùng kết quả để chọn khung kiểm tra.",
-  forward: "Xác nhận thêm F20 sau F19. Dự báo dùng hai mốc lịch sử, không dùng scan tương lai.",
-  correction: "So sánh mốc tham chiếu, sửa hộp trong workspace, đặt mốc K rồi chạy lại bằng mốc đang lưu.",
+  static: "Compare global and LiDAR centers as the sensor vehicle passes a nearly stationary truck.",
+  bus: "Check both ends of the bus and the bottom of the box in LiDAR.",
+  long_gap: "Inspect the suggested anchor and review the frames between anchors.",
+  turn: "Compare Linear, Hermite, Dynamic, C07 and C09 with two anchors. Check the heading through the turn.",
+  speed_change: "Check where the box drifts as the vehicle changes speed.",
+  occlusion: "Follow the same object through sparse scans. Missing points alone cannot establish absence.",
+  vru: "Small boxes and sparse points make IoU sensitive to errors. Identify frames to review.",
+  forward: "Confirm F20 after F19. Forecasts use two past anchors and no future scans.",
+  correction: "Compare reference anchors, edit a box, press K and rerun with saved anchors.",
 };
 
 function instructions(c) {
-  if (c.outer_anchors?.length) return "So sánh Dynamic Multi-Anchor, C07 hoặc C09 nhiều mốc với 2 và 4 mốc tham chiếu.";
-  if (c.outside?.length) return "Outside F4–F5. Kiểm tra riêng F0–F2 và F8–F13.";
-  if (c.kind === "forward" && c.cutoff !== 20) return `Khóa lịch sử tại F${c.cutoff}.`;
+  if (c.outer_anchors?.length) return "Compare Dynamic Multi-Anchor, C07 or C09 using two and four reference anchors.";
+  if (c.outside?.length) return "Outside at F4–F5. Review F0–F2 and F8–F13 separately.";
+  if (c.kind === "forward" && c.cutoff !== 20) return `History ends at F${c.cutoff}.`;
   return HELP[c.kind];
 }
 
@@ -36,7 +36,7 @@ function defaultMethod(c) {
 
 const byId = id => document.getElementById(id);
 const route = (token, mode) => `#/scenes/${encodeURIComponent(token)}?mode=${mode}`;
-const display = value => value == null ? "—" : Number(value).toLocaleString("vi-VN", {maximumFractionDigits: 3});
+const display = value => value == null ? "—" : Number(value).toLocaleString("en-US", {maximumFractionDigits: 3});
 const availableColors = {gt:"#73db9d", baseline:"#b0bbc6", prediction:"#55dced", anchor:"#ffd167"};
 
 async function researchGet(path, signal) {
@@ -79,7 +79,7 @@ export class ResearchPanel {
     outer.disabled = frames.length !== 2 || !supported || byId("research-input").value !== "seeded";
     outer.parentElement.hidden = outer.disabled;
     if (outer.disabled) outer.checked = false;
-    byId("research-outer-label").textContent = `Thêm hai mốc ngoài đoạn F${frames.join(" và F")}`;
+    byId("research-outer-label").textContent = `Add two outer anchors F${frames.join(" and F")}`;
   }
 
   async enter(sceneToken) {
@@ -100,13 +100,13 @@ export class ResearchPanel {
       el("p", {class:"research-case-title"},`${suite} ${c.id.replace(/^legacy-/, "")} · ${c.title}`),
       el("p", {},instructions(c)),
       el("p", {},`${c.scene} · ${c.category} · F${c.range[0]}–F${c.range[1]} · ${display(c.profile.range_seconds)} s`),
-      el("p", {class:"research-note"},`Mốc tham chiếu · F${anchors.join(", F")} · ${c.track_id}`),
+      el("p", {class:"research-note"},`Reference anchors · F${anchors.join(", F")} · ${c.track_id}`),
       el("div",{id:"research-runtime-meta"})
     );
-    byId("research-mode-link").textContent = this.benchmark ? "Về demo chỉnh nhãn" : "So sánh thuật toán";
+    byId("research-mode-link").textContent = this.benchmark ? "Back to annotation" : "Compare algorithms";
     byId("research-mode-link").href = route(c.scene_token,this.benchmark ? "guide" : "benchmark");
     byId("research-anchors").replaceChildren(...anchors.map(i =>
-      el("button",{class:"btn btn-xs",type:"button",onclick:()=>this.jump(i)},`Mốc F${i}`)));
+      el("button",{class:"btn btn-xs",type:"button",onclick:()=>this.jump(i)},`Anchor F${i}`)));
     byId("research-method").replaceChildren(...c.methods.map(id=>el("option",{value:id},METHODS[id]||id)));
     byId("research-method").value = defaultMethod(c);
     byId("research-input").value = "seeded";
@@ -141,7 +141,7 @@ export class ResearchPanel {
     byId("research-chart").hidden = true;
     byId("research-run").disabled = true;
     const out = byId("research-result");
-    out.textContent = "Đang tính trên backend…";
+    out.textContent = "Running on server…";
     const input = byId("research-input").value;
     const params = new URLSearchParams({method:byId("research-method").value,input,outer:String(byId("research-outer").checked)});
     try {
@@ -150,7 +150,7 @@ export class ResearchPanel {
       this.result = result;
       const low = result.rows.find(r => r.frame === result.worst_frame)?.score?.iou_3d;
       const runtime = result.case_diagnostics.map(x=>x.refinement).filter(Boolean).join(", ");
-      out.textContent = `${result.anchor_frames.length} mốc · F${result.anchor_frames.join(", F")} · ${result.scored}/${result.targets} khung chấm · IoU thấp nhất ${display(low)} · ${display(result.latency_ms)} ms${runtime ? " · "+runtime : ""}`;
+      out.textContent = `${result.anchor_frames.length} anchors · F${result.anchor_frames.join(", F")} · ${result.scored}/${result.targets} frames scored · minimum IoU ${display(low)} · ${display(result.latency_ms)} ms${runtime ? " · "+runtime : ""}`;
       byId("research-worst").hidden = result.worst_frame == null;
       this.renderChart();
       this.renderFrame();
@@ -165,13 +165,13 @@ export class ResearchPanel {
     if (!this.case || !this.benchmark || this.case.cutoff != null) return;
     const id = this.case.id;
     const out = byId("research-oracle-result");
-    out.textContent = "Đang hậu kiểm với tham chiếu…";
+    out.textContent = "Evaluating against references…";
     try {
       const value = await researchGet(`/${id}/oracle`);
       if (this.case?.id !== id || !this.benchmark) return;
       out.textContent = value.has_passing_pair ?
-        `Hậu kiểm · F${value.left_frame}–F${value.right_frame} · ${display(value.elapsed_s)} s · min IoU ${display(value.min_iou_3d)}.` :
-        "Hậu kiểm · chưa tìm thấy đoạn liên tục đạt 0,95.";
+        `Retrospective · F${value.left_frame}–F${value.right_frame} · ${display(value.elapsed_s)} s · min IoU ${display(value.min_iou_3d)}.` :
+        "Retrospective · no continuous interval reached 0.95.";
     } catch(err) {
       if (this.case?.id === id && this.benchmark) out.textContent = err.message;
     }
@@ -212,15 +212,15 @@ export class ResearchPanel {
     if (meta) {
       const prov = box?.provenance || box || {};
       const anchors = prov.anchor_frame_indices || seg?.anchor_frames || [];
-      const span = seg ? ` · ${display(seg.span_s)} s · ${Math.max(0,seg.end_frame-seg.start_frame-1)} khung giữa mốc` : "";
+      const span = seg ? ` · ${display(seg.span_s)} s · ${Math.max(0,seg.end_frame-seg.start_frame-1)} intermediate frames` : "";
       meta.replaceChildren(
-        el("p",{},`Yêu cầu: ${prov.method_requested || "—"} · Thực tế: ${box?.attributes?.lidar_assist || box?.method_used || "—"}`),
-        el("p",{},`Mốc: ${anchors.map(i=>"F"+i).join(", ") || "—"}${span}`),
-        el("p",{},`Độ tin cậy: ${display(box?.attributes?.lidar_assist ? null : seg?.est_all_pass_prob_095)} · Khung kiểm tra: ${seg?.suggested_review_frame == null ? "—" : "F"+seg.suggested_review_frame}`),
+        el("p",{},`Requested: ${prov.method_requested || "—"} · Used: ${box?.attributes?.lidar_assist || box?.method_used || "—"}`),
+        el("p",{},`Anchors: ${anchors.map(i=>"F"+i).join(", ") || "—"}${span}`),
+        el("p",{},`Confidence: ${display(box?.attributes?.lidar_assist ? null : seg?.est_all_pass_prob_095)} · Review frame: ${seg?.suggested_review_frame == null ? "—" : "F"+seg.suggested_review_frame}`),
         ...(prov.fallback_reason ? [el("p",{},`Fallback: ${prov.fallback_reason}`)] : []),
         ...(seg?.suggested_review_frame == null ? [] : [el("button", {
           type:"button", class:"btn btn-xs", onclick:()=>this.jump(seg.suggested_review_frame,true),
-        }, `Kiểm tra F${seg.suggested_review_frame}`)]),
+        }, `Review F${seg.suggested_review_frame}`)]),
       );
     }
     const row = this.row(), layers = this.layers();
@@ -235,8 +235,8 @@ export class ResearchPanel {
       renderCamera(studio, box);
       const method = row?.prediction?.method_used;
       const fallback = row?.prediction?.fallback_reason;
-      byId("research-frame-report").textContent = row ? `F${row.frame} · ${row.status==="anchor" ? "Mốc, không chấm" :
-        (row.score ? `IoU ${display(row.score.iou_3d)} · lệch ${display(row.score.xyz_err_m)} m · ${method}` : "Thiếu bằng chứng")}${fallback ? " · "+fallback : ""}${row.beyond_recommended_stop ? " · Vượt ngưỡng dừng IMM" : ""}` : "";
+      byId("research-frame-report").textContent = row ? `F${row.frame} · ${row.status==="anchor" ? "Anchor excluded from scoring" :
+        (row.score ? `IoU ${display(row.score.iou_3d)} · offset ${display(row.score.xyz_err_m)} m · ${method}` : "Insufficient evidence")}${fallback ? " · "+fallback : ""}${row.beyond_recommended_stop ? " · IMM stop threshold exceeded" : ""}` : "";
       for(const button of byId("research-chart").children) button.classList.toggle("is-active",+button.dataset.frame===studio.frameIndex);
     }
   }
@@ -248,7 +248,7 @@ export class ResearchPanel {
       const iou = row.score?.iou_3d;
       const status = row.status === "anchor" ? "anchor" : !row.score ? "missing" :
         row.frame === this.result.worst_frame ? "worst" : row.beyond_recommended_stop || iou < .95 ? "risk" : "pass";
-      const name = `F${row.frame} · ${iou == null ? status : "3D IoU "+display(iou)}${row.visibility===1?" · che khuất":""}`;
+      const name = `F${row.frame} · ${iou == null ? status : "3D IoU "+display(iou)}${row.visibility===1?" · occluded":""}`;
       const marker = el("button",{type:"button",title:name,"aria-label":name,dataset:{frame:row.frame,state:status,visibility:row.visibility||0},
         onclick:()=>this.jump(row.frame,row.frame===this.result.worst_frame)},row.frame);
       marker.style.setProperty("--iou",Math.round((iou||0)*100)+"%");

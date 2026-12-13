@@ -78,7 +78,7 @@ async (page) => {
     if (errors.length) throw new Error(JSON.stringify(errors))
     return { layouts: sizes.length * 2, frames: await cells.count() }
   } finally {
-    if ((await play.getAttribute("aria-label")) === "Tạm dừng") await play.click()
+    if ((await play.getAttribute("aria-label")) === "Pause") await play.click()
     if ((await toggle.getAttribute("aria-expanded")) !== expanded) await toggle.click()
     if (viewport) await page.setViewportSize(viewport)
     if (initial) await page.getByRole("button", { name: initial, exact: true }).click({ timeout: 3000 })

@@ -6,7 +6,7 @@ export function Logo() {
       width={2172}
       height={724}
       alt="EgoFlow"
-      title="EgoFlow · G05"
+      title="EgoFlow · Nguyen Cong Quy · Based on G05"
     />
   );
 }

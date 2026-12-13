@@ -1,4 +1,4 @@
-const names = ["dài", "rộng", "cao"];
+const names = ["length", "width", "height"];
 const ink = "#102033",
   white = "#ecfaff",
   accent = "#54efda";
@@ -104,16 +104,16 @@ export function drawSectionLabel(
   }
   const precise = focus?.precision === 0.2 ? " · ⅕" : "";
   const shift = (axis, sign) => ((delta[axis] - offset[axis]) * sign).toFixed(2);
-  let hint = orbit ? "Xoay 360°" : "Chỉ xem";
+  let hint = orbit ? "Rotate 360°" : "Read only";
   if (focus?.kind === "move")
-    hint = focus.dragging ? `Dịch  ${shift(u, horizontal)} / ${shift(v, 1)} m` : "Di chuyển hộp";
+    hint = focus.dragging ? `Pan  ${shift(u, horizontal)} / ${shift(v, 1)} m` : "Move box";
   if (focus?.kind === "resize") {
     const dimensions = [focus.sx && dims[u].toFixed(2), focus.sy && dims[v].toFixed(2)];
     hint = focus.dragging ? dimensions.filter(Boolean).join(" × ") + " m"
-      : "Chỉnh " + [focus.sx && names[u], focus.sy && names[v]].filter(Boolean).join(" + ");
+      : "Edit " + [focus.sx && names[u], focus.sy && names[v]].filter(Boolean).join(" + ");
   }
-  if (focus?.kind === "turn") hint = `Xoay ${angle.toFixed(1)}°`;
-  if (focus?.kind === "pan") hint = "Dịch góc nhìn";
+  if (focus?.kind === "turn") hint = `Rotate ${angle.toFixed(1)}°`;
+  if (focus?.kind === "pan") hint = "Pan view";
   if (focus || orbit || !editable) label(hint + precise, 5, Boolean(focus && focus.kind !== "pan"));
   const size =
     names[u][0].toUpperCase() +

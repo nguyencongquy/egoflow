@@ -7,11 +7,13 @@ export function HomeHeader() {
         <a id="nav-home" className="home-brand" href="/" aria-current="page">
           <Logo />
         </a>
-        <nav className="home-nav" aria-label="Điều hướng chính">
+        <a className="edition-owner" href="https://github.com/nguyencongquy">Nguyen Cong Quy</a>
+        <nav className="home-nav" aria-label="Main navigation">
           <a className="home-nav-link" href="#chapter-data">
-            Kết quả
+            Results
           </a>
-          <a className="home-nav-link" href="/dashboard.html">Benchmark LiDAR</a>
+          <a className="home-nav-link" href="/dashboard.html">Benchmark</a>
+          <a id="nav-workspace" className="home-nav-link" href="/studio.html#/">Open Studio</a>
         </nav>
       </div>
     </header>

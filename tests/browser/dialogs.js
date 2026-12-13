@@ -131,7 +131,7 @@ async page => {
     await click(settings);
     await find("#select-role").selectOption(initialRole === "reviewer" ? "admin" : "reviewer");
     await escape();
-    await click("#studio-workflow-actions button:has-text('Mở lại')");
+    await click("#studio-workflow-actions button:has-text('Reopen')");
     await checkBounds("#dialog-reason");
     check(await find("#reason-input").evaluate(e => e.required), "Reason required to reopen");
     await escape();

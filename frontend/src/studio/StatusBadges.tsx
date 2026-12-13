@@ -4,27 +4,27 @@ export function StatusBadges({ item, showSource = true }: { item: LabelStatus; s
   const review = item.review_state;
   const badge =
     item.source === "preview"
-      ? ["draft", "Xem trước"]
+      ? ["draft", "Preview"]
       : item.needs_categorization || review === "needs_categorization"
-        ? ["needs-class", "Chưa phân lớp"]
+        ? ["needs-class", "Unclassified"]
         : item.source === "keyframe" || review === "confirmed"
-          ? ["anchor", "Mốc"]
+          ? ["anchor", "Anchor"]
           : review === "reviewed_accepted"
-            ? ["reviewed", "Đã duyệt"]
-            : ["draft", "Cần duyệt"];
+            ? ["reviewed", "Approved"]
+            : ["draft", "Needs review"];
   return (
     <>
       {(showSource || !["keyframe", "preview"].includes(item.source ?? "") || badge[0] === "needs-class") && (
         <span className={`badge badge-${badge[0]}`}>{badge[1]}</span>
       )}
-      {item.granularity === "detector_coarse" && <span className="badge badge-coarse">Lớp sơ bộ</span>}
-      {item.granularity === "custom_unknown" && <span className="badge">Tùy chỉnh</span>}
-      {item.has_sensor_coverage === false && <span className="badge badge-danger">Thiếu dữ liệu</span>}
+      {item.granularity === "detector_coarse" && <span className="badge badge-coarse">Provisional class</span>}
+      {item.granularity === "custom_unknown" && <span className="badge">Custom</span>}
+      {item.has_sensor_coverage === false && <span className="badge badge-danger">Missing data</span>}
       {item.interval_recommendation === "accept_interval" && (
-        <span className="badge badge-reviewed">Gợi ý duyệt</span>
+        <span className="badge badge-reviewed">Review suggestion</span>
       )}
       {item.interval_recommendation === "request_keyframe" && item.suggested_review_frame != null && (
-        <span className="badge badge-coarse">Thêm mốc F{item.suggested_review_frame}</span>
+        <span className="badge badge-coarse">Add anchor F{item.suggested_review_frame}</span>
       )}
     </>
   );
@@ -40,11 +40,11 @@ export function Provenance() {
   if (!box) return null;
   return (
     <>
-      {box.method_used && <div>Phương pháp · {box.method_used}</div>}
-      {box.provenance?.fallback_reason && <div>Phương án dự phòng · {box.provenance.fallback_reason}</div>}
-      {box.detector_track_id && <div>ID phát hiện · {box.detector_track_id}</div>}
+      {box.method_used && <div>Method · {box.method_used}</div>}
+      {box.provenance?.fallback_reason && <div>Fallback · {box.provenance.fallback_reason}</div>}
+      {box.detector_track_id && <div>Detection ID · {box.detector_track_id}</div>}
       {!!box.source_anchors?.length && (
-        <div>Mốc nguồn · {box.source_anchors.map((i) => `F${i}`).join(", ")}</div>
+        <div>Source anchor · {box.source_anchors.map((i) => `F${i}`).join(", ")}</div>
       )}
     </>
   );

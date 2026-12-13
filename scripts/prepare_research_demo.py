@@ -20,9 +20,9 @@ from n1_02b.store import StudioStore
 QC = Path(__file__).resolve().parents[1] / "research/yaw_qc"
 # Display copy only. Identity, class, interval and geometry come from the QC files.
 TITLES = {
-    "01": ("Xe tải", "static"), "02": ("Bus NUS", "bus"),
-    "03": ("SUV vào cua", "turn"), "04": ("Xe đổi tốc", "speed_change"),
-    "05": ("Che khuất", "occlusion"), "06": ("Người đi bộ", "vru"),
+    "01": ("Truck", "static"), "02": ("NUS bus", "bus"),
+    "03": ("Turning SUV", "turn"), "04": ("Speed change", "speed_change"),
+    "05": ("Occlusion", "occlusion"), "06": ("Pedestrian", "vru"),
     "07": ("Sedan", "forward"), "08": ("Toyota", "long_gap"),
 }
 
@@ -30,14 +30,14 @@ TITLES = {
 # Original nuScenes instances and intervals. Outer frames are optional for
 # interpolation, but are required history for the forward case.
 LEGACY_CASES = (
-    ("01", "Xe tải gần đứng yên · ego di chuyển", "scene-0916", "7a770e392a814e7aa80e6eb74dfa91ef", 12, 33, "static", (), None),
-    ("02", "Nội suy dài · xe trôi chậm", "scene-0916", "41b3e689631a41e79d7c803f0765a693", 8, 31, "long_gap", (), None),
-    ("03", "Xe vào cua", "scene-0103", "dc762bf1bc694d3e8141bf592f9b1456", 8, 23, "turn", (7,24), None),
-    ("04", "Xe đổi tốc độ", "scene-0103", "200c440c0e9b4627ad4f3047227016a2", 4, 20, "speed_change", (3,21), None),
-    ("05", "Che khuất và hỗ trợ điểm trở lại", "scene-0916", "6dafc154a9ef43ff8fd680620dc90433", 0, 13, "occlusion", (), None),
-    ("06", "Người đi bộ đổi hướng", "scene-0103", "fa107c6dd0dc4d15b94b86cbf5b990c0", 5, 15, "vru", (), None),
-    ("07", "Dự đoán tiến F+1 đến F+10", "scene-0103", "045cd82a77a1472499e8c15100cb5ff3", 19, 29, "forward", (15,17), 19),
-    ("08", "Chỉnh thêm mốc khi xe vào cua", "scene-0103", "dc762bf1bc694d3e8141bf592f9b1456", 9, 22, "correction", (), None),
+    ("01", "Stationary truck and moving sensor vehicle", "scene-0916", "7a770e392a814e7aa80e6eb74dfa91ef", 12, 33, "static", (), None),
+    ("02", "Long interval with sparse returns", "scene-0916", "41b3e689631a41e79d7c803f0765a693", 8, 31, "long_gap", (), None),
+    ("03", "Turning vehicle", "scene-0103", "dc762bf1bc694d3e8141bf592f9b1456", 8, 23, "turn", (7,24), None),
+    ("04", "Speed change", "scene-0103", "200c440c0e9b4627ad4f3047227016a2", 4, 20, "speed_change", (3,21), None),
+    ("05", "Occlusion and reacquisition", "scene-0916", "6dafc154a9ef43ff8fd680620dc90433", 0, 13, "occlusion", (), None),
+    ("06", "Pedestrian changing direction", "scene-0103", "fa107c6dd0dc4d15b94b86cbf5b990c0", 5, 15, "vru", (), None),
+    ("07", "Forward prediction F+1 to F+10", "scene-0103", "045cd82a77a1472499e8c15100cb5ff3", 19, 29, "forward", (15,17), 19),
+    ("08", "Additional anchor during a turn", "scene-0103", "dc762bf1bc694d3e8141bf592f9b1456", 9, 22, "correction", (), None),
 )
 
 
@@ -125,9 +125,9 @@ def build(root, demo, *, use_source_sensors=False):
     svc = StudioService(store, config)
     items = []
     audit = demo / "verified_tracks"
-    store.insert_batch(batch_id="research-guide",name="Demo LiDAR · mốc QC",source_type="nuscenes",source_path="verified scenes")
-    store.insert_batch(batch_id="research-legacy",name="Legacy · nhãn nuScenes",source_type="nuscenes",source_path="verified scenes")
-    store.insert_batch(batch_id="research-clean",name="Gán nhãn từ đầu · không có box",source_type="nuscenes",source_path="verified scenes")
+    store.insert_batch(batch_id="research-guide",name="LiDAR demo · QC anchors",source_type="nuscenes",source_path="verified scenes")
+    store.insert_batch(batch_id="research-legacy",name="Legacy · nuScenes labels",source_type="nuscenes",source_path="verified scenes")
+    store.insert_batch(batch_id="research-clean",name="Practice · empty scenes",source_type="nuscenes",source_path="verified scenes")
     clean = []
     for name in ("scene-0916", "scene-0103"):
         scene = raw[name]

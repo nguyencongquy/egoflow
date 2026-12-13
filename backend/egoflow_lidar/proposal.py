@@ -6,11 +6,11 @@ from . import policy as v4
 
 def suggest(b, p, cat):
     x, reason = v4.suggest(b, p, cat)
-    if reason != "Xem bản fit":
+    if reason != "Preview fit":
         return b, reason
     m, n = support(b, p), support(x, p)
     if (m & n).sum() < 0.6 * n.sum() or delta(x, b)[0] > 0.5:
-        return b, "Chọn lại cụm, giữ mốc"
+        return b, "Reselect cluster and keep anchor"
     return x, reason
 
 
@@ -29,13 +29,13 @@ def guide(b, cat, start, end, clock, cloud):
     if cat.startswith("human") and all(z.get("static") for z in t if z["i"] <= r):
         return r, why, t
     if r - start >= 3 and why in (
-        "Vùng thấy thay đổi",
-        "Bề mặt chung giảm",
-        "Kiểm tra cụm thưa",
-        "Đã dịch trên 8 m",
+        "Visible surface changed",
+        "Less shared surface",
+        "Check sparse cluster",
+        "Displacement exceeds 8 m",
     ):
         r = start + max(2, (r - start) // 2)
-        why = "Kiểm sớm trước khi vùng thấy thay đổi"
+        why = "Check before the visible surface changes"
     # Dense, supported targets retain the forward recommendation.
     if n0 >= 30 and min(h["n"] for h in t if h["i"] <= r) >= 18:
         return r, why, t
@@ -76,5 +76,5 @@ def guide(b, cat, start, end, clock, cloud):
                 x = fixed
             prev, last = last, x
         if ok:
-            return j, why if j == r else "Rút ngắn sau khi kiểm ngược", t
-    return start + 1, "Kiểm tra thủ công, bám ngược chưa khớp", t
+            return j, why if j == r else "Shorter interval after backward check", t
+    return start + 1, "Backward tracking disagrees. Review manually.", t

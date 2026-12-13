@@ -20,7 +20,7 @@ async page => {
     revision = data.scene.revision;
     data.issues = [{
       issue_id: "test-issue", track_id: "car-slot-01", frame_index: 3, severity: "minor",
-      issue_type: "heading", comment: "Kiểm tra hướng", status: issueStatus,
+      issue_type: "heading", comment: "Check heading", status: issueStatus,
     }];
     await route.fulfill({response, json: data});
   };
@@ -105,10 +105,10 @@ async page => {
     check(await frame.inputValue() === "3", "Reported frame");
     await select("qa", "issues");
     await click("#qa-issue-list .btn:last-child");
-    await find("#qa-issue-list button").filter({hasText: "Mở lại"}).waitFor({timeout: 5000});
+    await find("#qa-issue-list button").filter({hasText: "Reopen"}).waitFor({timeout: 5000});
     check(issueStatus === "resolved", "Resolve");
     await click("#qa-issue-list .btn");
-    await find("#qa-issue-list button").filter({hasText: "Bỏ qua"}).waitFor({timeout: 5000});
+    await find("#qa-issue-list button").filter({hasText: "Dismiss"}).waitFor({timeout: 5000});
     check(issueStatus === "open", "Reopen");
     await select("qa", "groups");
     await click("#research-review-list .review-jump");

@@ -30,8 +30,8 @@ stateDiagram-v2
     exported --> rework: Reopen (reason required)
 ```
 
-- **Optimistic locking:** mọi thao tác ghi đều kiểm tra `base_revision` (trả `HTTP 409 revision_conflict` khi lệch revision).
-- **Status lock:** scene ở trạng thái `in_qa`, `approved`, hoặc `exported` khoá sửa box/track (`HTTP 409 scene_locked_in_status`).
+- Every write checks `base_revision`. A stale revision returns `HTTP 409 revision_conflict`.
+- The states `in_qa`, `approved` and `exported` lock box and track edits. Attempts return `HTTP 409 scene_locked_in_status`.
 
 ## 3. Canonical 8-Class Taxonomy
 
@@ -92,7 +92,7 @@ stateDiagram-v2
 }
 ```
 
-Cũng hỗ trợ `{"annotations": [...]}` hoặc mảng `[...]` kèm `frame: "lidar"`, `yaw_deg` hoặc `yaw_rad`.
+The importer also accepts `{"annotations": [...]}` or a list with `frame: "lidar"` and either `yaw_deg` or `yaw_rad`.
 
 ### Format B: nuScenes Tracking / Detection `results` JSON
 

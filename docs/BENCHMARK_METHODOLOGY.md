@@ -1,32 +1,47 @@
-# Dữ liệu dashboard | Cách tính và tái tạo
+# Evaluation guide
 
-Chạy từ gốc repo bằng Python 3.10+ và thư viện chuẩn. Lệnh đầu tạo lại sáu JSON từ bảng lưu sẵn. Lệnh thứ hai chỉ kiểm tra. Cả hai đều chạy ngoại tuyến, không cần SQLite hay dữ liệu camera.
+## Paired Studio replay
+
+Run the replay against a fresh database. The [runner](../scripts/benchmark_studio_qc.py) works on temporary SQLite copies. Each arm gets the same inputs and timestamps. The selected sample includes eight objects and nine intervals because the occlusion case has two independent spans.
 
 ```sh
-python3 -B scripts/build_dashboard_data.py
-python3 -B scripts/build_dashboard_data.py --check
-python3 -B -m unittest discover -s tests -p 'test_dashboard_data.py'
+python3 scripts/start_demo.py --prepare-only --demo artifacts/evaluation
+uv run --project backend --extra lidar python -B -m scripts.benchmark_studio_qc artifacts/evaluation artifacts/paired.csv
+git diff --no-index docs/STUDIO_QC.csv artifacts/paired.csv
 ```
 
-## Các trường dùng trong giao diện
+The last command produces no diff for an exact replay. With a nondefault dataset path, add `--data PATH` to the first command.
 
-| Tệp | Cách đọc |
-|---|---|
-| [overview](../dashboard-data/overview.json) | Ba nhóm QC, X, Z có 8 + 52 + 123 track. 183 track trong danh sách, 182 có kết quả chấm. Z38 không có tham chiếu hợp lệ. |
-| [algorithm-comparison](../dashboard-data/algorithm-comparison.json) | total là số vị trí, valid là số chấm được. v6 và v7_trial là số đạt. rescued và broken đếm chuyển trạng thái trên cùng vị trí. |
-| [demo-cases](../dashboard-data/demo-cases.json) | a, b là đầu cuối cửa sổ demo, bao gồm cả hai đầu. outside_inclusive ghi khoảng vắng. windows tách từng phép thử. |
-| [per-frame-results](../dashboard-data/per-frame-results.json) | Chỉ tám ca QC cho I, P, T. Khóa gồm case, task, left, right, frame. center tính bằng mét, yaw bằng độ, iou theo thang 0–1. null là không có số đo. |
-| [ground-segmentation](../dashboard-data/ground-segmentation.json) | road dùng mẫu số road_available. neighbor dùng paired. ground_only_pass dùng valid của phép thử tương ứng trong algorithm-comparison. |
-| [research-limitations](../dashboard-data/research-limitations.json) | n là tổng số đoạn đủ điều kiện đầu vào, fully_scored là số có đủ tham chiếu. reference_assisted_qc chỉ dùng cho biểu đồ có QC. |
+| Task | Pairs | Baseline → assisted method | Mean center error (cm) | Mean 3D IoU | Both checks passed |
+|---|---:|---|---:|---:|---:|
+| Interpolation | 51 | Auto → refine using each intermediate scan | 139.43 → 2.10 | 0.426 → 0.957 | 0 → 51 |
+| One-step forecast | 9 | Bounded constant velocity → history-based predictor | 31.70 → 25.51 | 0.554 → 0.598 | 0 → 1 |
+| One-step tracking | 9 | Bounded constant velocity → fit with a new scan | 31.70 → 0.82 | 0.554 → 0.965 | 0 → 9 |
 
-Mã phép thử trong [paired.csv](../research/guide_v7/paired.csv) gồm clean (mốc sạch), noise (fit nhiễu mô phỏng), gross (lệch ngang 2 m), I (nội suy chính), Inoise (hai đầu nhiễu), L (16 bước), P (dự báo +1 đến +4 sau hai mốc), T (bám +1 với scan mới). Không cộng gộp các hàng vì có lặp vật thể. A là V6, B là V7 thử. Riêng I và L dùng C để tách phần lọc nền.
+[Paired frames](STUDIO_QC.csv) · [Derived summary](../dashboard-data/studio-replay.json) · [Case roster](DEMO.md)
 
-## Quy tắc chấm
+The interpolation arm uses 51 of 53 intermediate positions. F23 and F24 in case 04 have no valid reference. The forecast uses two consecutive past anchors per span. Case 04 starts at F25 and F26 to make F27 scorable. The tracking arm reads the target scan. Never report its accuracy as forecast accuracy.
 
-[Hình học](../research/helpers/geometry.py) yêu cầu lệch tâm XYZ ≤ 0,30 m, yaw ≤ 5°, IoU 3D ≥ 0,70 cho ô tô hoặc ≥ 0,50 cho người đi bộ, xe đạp và xe máy. [Độ sát điểm](../research/guide_v7/inputs.py) yêu cầu giao điểm khác rỗng, chứa ít nhất 90% mỗi tập và khoảng hở từng mặt ≤ 10 cm. Phải đạt cả hai tiêu chí.
+### Acceptance
 
-Thiếu tham chiếu thì loại khỏi mẫu số theo khung và ghi pass=null. Có tham chiếu nhưng thiếu dự đoán tính trượt. Đạt toàn đoạn cần mọi khung giữa có tham chiếu và đạt. P chỉ chấm liên tục trên cửa sổ có đủ bốn bước. I và L dùng hai mốc biết trước. P và T dùng hai mốc lịch sử.
+- Geometry requires 3D center error ≤ 0.30 m, absolute yaw error ≤ 5° and 3D intersection over union ≥ 0.70 for vehicles in the demo or ≥ 0.50 for the pedestrian.
+- Point support requires a nonempty intersection containing at least 90% of each box’s point set. The extreme shared points must come within 10 cm of each predicted face in box coordinates.
+- The joint score requires both checks. For example, the baseline met geometry on four intermediate frames but met both checks on zero. A count of zero does not mean the method produced zero boxes.
+- Missing references stay outside frame-level denominators. A missing prediction at an evaluable position fails. A full pass requires every intermediate position to have a reference and a passing prediction.
 
-[flags.csv](../research/guide_v7/flags.csv) là đầu ra lưu từ [risks.py](../research/guide_v7/risks.py) của lượt V7, ghép theo case, i, task và arm. Cờ nền ghi nhận ít nhất một điểm cách mặt đường ước lượng ≤ 8 cm. Cờ lân cận ghi nhận điểm trong hộp tham chiếu khác. Hai cờ chỉ báo nguy cơ. Ước lượng nền khi chấm và khi fit dùng chung hàm trên vùng khác nhau.
+## Broader retrospective comparison
 
-[Bảng kiểm toán](../research/Audit_before_V12/frames.csv) cung cấp kết quả sau QC. Tập Z đã được quan sát trong nghiên cứu trước. 175 track ngoài bộ QC dùng tham chiếu suy từ điểm trong hộp nuScenes. Chưa có holdout độc lập. Lệnh tái tạo chỉ tổng hợp kết quả đã lưu.
+The dashboard’s research table compares **two assisted algorithms**. Both pass 51/51 scorable interpolation frames on the reviewed subset. The replay above uses an unassisted baseline, so it answers a different question.
+
+The broader roster contains 8 reviewed objects and two additional cohorts of 52 and 123. Of 183 indexed objects, 182 were evaluated. On standard interpolation, V6 passed 429 and V7 passed 460 of 1,117 evaluable positions out of 1,131. Forty-two boxes improved and eleven regressed. Both methods passed 15 of 163 full segments.
+
+On 71 long segments, 1,035 of 1,065 intermediate positions were scorable. Across 16-step intervals, the automatic V7 method passed 357 boxes. After offline reference-assisted review, 426 boxes passed. Only one full segment passed at either stage. These outcomes do not measure improvements in annotation time or performance on unseen driving logs.
+
+## Rebuild dashboard data
+
+```sh
+python3 -m scripts.build_dashboard_data --check
+python3 -m scripts.check_v8_v11
+```
+
+Omit `--check` from the first command to regenerate the JSON. The script combines [paired research rows](../research/guide_v7/paired.csv), cohort indexes, risk flags, audited positions, QC labels and [Studio outputs](STUDIO_QC.csv). For ground risk, use the number of pairs with an available ground estimate. Neighbor overlap is a warning that requires an identity check.

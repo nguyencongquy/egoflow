@@ -301,8 +301,8 @@ body[data-theme="dark"] .workspace-sidebar {
 .inspector-group[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
 .inspector-group[open] { padding-bottom: 10px; }
 .motion-settings .auto-state { font-size: 11px; color: var(--text-muted); }
-.motion-settings .auto-state::before { content:"Tắt"; }
-.motion-settings:has(#toggle-auto-interp-active:checked) .auto-state::before { content:"Tự động"; color: var(--rail-accent); }
+.motion-settings .auto-state::before { content:"Off"; }
+.motion-settings:has(#toggle-auto-interp-active:checked) .auto-state::before { content:"Auto"; color: var(--rail-accent); }
 .motion-settings .scene-settings-block { padding-top: 6px; }
 #manual-tail input { width: 48px; }
 #manual-tail summary, #track-more .extra-tools summary { font-size: 12px; }

@@ -6,27 +6,27 @@ export function ViewportControls() {
     <div className="viewport-bar">
       <div className="viewport-bar-group">
         <label className="draw-class">
-          Lớp mới <select id="draw-class" className="select-compact"></select>
+          New class <select id="draw-class" className="select-compact"></select>
         </label>
         <label className="view-layout">
           <LayoutOutlined />
-          <select id="pane-layout" className="select-compact" aria-label="Bố cục quan sát">
-            <option value="wide">Mở rộng</option>
-            <option value="lidar">LiDAR lớn</option>
-            <option value="classic">Tổng quan</option>
+          <select id="pane-layout" className="select-compact" aria-label="View layout">
+            <option value="wide">Expanded</option>
+            <option value="lidar">Large LiDAR</option>
+            <option value="classic">Overview</option>
           </select>
         </label>
       </div>
 
       <div className="viewport-bar-group">
         <button type="button" id="section-options" className="btn btn-xs" popoverTarget="section-settings">
-          <SlidersOutlined /> Mặt chiếu
+          <SlidersOutlined /> Projections
         </button>
-        <div id="section-settings" className="section-settings studio-settings" popover="auto" aria-label="Mặt chiếu">
-          <SettingsHeading title="Cài đặt mặt chiếu" />
+        <div id="section-settings" className="section-settings studio-settings" popover="auto" aria-label="Projections">
+          <SettingsHeading title="Projection settings" />
           <div className="section-options">
             <label>
-              Lát cắt{" "}
+              Slice{" "}
               <select id="section-depth" defaultValue="3">
                   <option value="1">+1 m</option>
                   <option value="3">+3 m</option>
@@ -34,33 +34,33 @@ export function ViewportControls() {
               </select>
             </label>
             <label>
-              <input type="checkbox" id="section-axes" defaultChecked /> Trục XYZ
+              <input type="checkbox" id="section-axes" defaultChecked /> XYZ axes
             </label>
           </div>
           <dl>
-            <dt>Trong hộp</dt>
-            <dd>Di chuyển hộp</dd>
-            <dt>Cạnh / góc</dt>
-            <dd>Đổi một / hai kích thước</dd>
-            <dt>Alt + kéo</dt>
-            <dd>Chỉnh chậm 5 lần</dd>
-            <dt>Shift + kéo ngang</dt>
-            <dd>Xoay hộp</dd>
-            <dt>Esc khi kéo</dt>
-            <dd>Hủy lần kéo này</dd>
-            <dt>Nhấp đúp</dt>
-            <dd>Đặt lại góc nhìn</dd>
+            <dt>Inside box</dt>
+            <dd>Move box</dd>
+            <dt>Edge / corner</dt>
+            <dd>Resize one or two dimensions</dd>
+            <dt>Alt + drag</dt>
+            <dd>5× finer adjustment</dd>
+            <dt>Shift + drag horizontally</dt>
+            <dd>Rotate box</dd>
+            <dt>Esc while dragging</dt>
+            <dd>Cancel drag</dd>
+            <dt>Double-click</dt>
+            <dd>Reset view</dd>
           </dl>
-          <p>Kéo vùng trống hoặc dùng chuột phải để dịch góc nhìn. Cuộn tại điểm cần phóng to.</p>
-          <p>Bật 360° để xoay góc nhìn. Tắt 360° để tiếp tục chỉnh hộp.</p>
+          <p>Drag empty space or right-drag to pan. Scroll to zoom at the pointer.</p>
+          <p>Enable 360° to rotate the view. Disable it to edit the box.</p>
           <strong>Perspective · LiDAR</strong>
-          <p>Kéo chuột trái để xoay, chuột phải để dịch. Alt + nhấp đúp điểm LiDAR để chọn vùng.</p>
+          <p>Left-drag to orbit, right-drag to pan. Alt + double-click a LiDAR point to focus.</p>
         </div>
-        <button id="btn-reset-cam" type="button" className="btn btn-xs" title="Về toàn cảnh (R)">
-          <ScanOutlined /> Toàn cảnh
+        <button id="btn-reset-cam" type="button" className="btn btn-xs" title="Reset view (R)">
+          <ScanOutlined /> Overview
         </button>
         <button id="btn-open-audit" type="button" className="btn btn-xs">
-          <HistoryOutlined /> Lịch sử
+          <HistoryOutlined /> History
         </button>
       </div>
     </div>

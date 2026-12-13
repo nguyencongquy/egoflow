@@ -70,25 +70,25 @@ export const BEAT_THRESHOLDS = Object.freeze([0.0, 0.18, 0.38, 0.62, 0.82]);
 export const BEAT_TARGET_PROGRESS = Object.freeze([0.0, 0.28, 0.50, 0.76, 0.92]);
 
 const CHECKPOINT_STATUS_TEXT = Object.freeze({
-  0: 'F0 · Mốc đầu đã xác nhận trong hệ toàn cục (Global)',
-  2: 'F2 · Đề xuất nội suy F1–F3 từ hai mốc chuẩn (nháp chờ duyệt)',
-  4: 'F4 · Mốc cắt đã xác nhận — quỹ đạo F0 → F4 sẵn sàng dự báo F5–F6',
+  0: 'F0 · First anchor confirmed in global coordinates',
+  2: 'F2 · Draft boxes at F1–F3 between the two anchors',
+  4: 'F4 · History ends here. Use F0–F4 to forecast F5–F6',
 });
 
 const BEAT_STATUS_TEXT = Object.freeze({
-  0: '01 · Studio VF 9 — Khung hình chuẩn bị gán nhãn',
-  1: '02 · Quét LiDAR nóc xe & 6 hướng camera cố định',
-  2: '03 · Tách cụm 3D có đảo ngược — Cảm biến, điểm LiDAR & cấu trúc',
-  3: '04 · Góc nhìn BEV · Xe thu thập vs Xe mục tiêu (F0–F6)',
-  4: '05 · Tổng quan hệ thống N1-02B',
+  0: '01 · VF 9 Studio — Ready to annotate',
+  1: '02 · Roof LiDAR and six cameras',
+  2: '03 · Explore sensors, LiDAR points and vehicle structure',
+  3: '04 · Bird’s-eye view of the sensor and target vehicles (F0–F6)',
+  4: '05 · EgoFlow overview',
 });
 
 const BEAT_STATUS_TEXT_V4 = Object.freeze({
-  0: '01 · Phố nắng VF 9 — Khung hình chuẩn bị gán nhãn',
-  1: '02 · Quét LiDAR 360° & 6 hướng camera cố định (che khuất chuẩn xác)',
-  2: '03 · Đường mưa ướt — Ca khó rà soát trong mô phỏng thời tiết',
-  3: '04 · Góc nhìn BEV · Xe thu thập vs Xe mục tiêu (F0–F6)',
-  4: '05 · Tổng quan hệ thống N1-02B',
+  0: '01 · VF 9 on a city street',
+  1: '02 · 360° LiDAR and six camera views with occlusion',
+  2: '03 · Reviewing a simulated wet street',
+  3: '04 · Bird’s-eye view of the sensor and target vehicles (F0–F6)',
+  4: '05 · EgoFlow overview',
 });
 
 const BLOSSOM_SVG_MARKUP = `
@@ -959,12 +959,12 @@ export function mountVf9ScrollHero(options = {}) {
     if (camReadoutEl) {
       const spec = getNuScenesCameraSpec(state.selectedCameraChannel);
       camReadoutEl.textContent = isV4
-        ? `${formatCameraReadout(spec)} · Nón thị trường & mặt đường không che`
+        ? `${formatCameraReadout(spec)} · View cones and visible road surface`
         : formatCameraReadout(spec);
     }
 
     if (playButtonEl) {
-      playButtonEl.textContent = state.playingCycle ? 'Tạm dừng' : 'Phát chuyển động';
+      playButtonEl.textContent = state.playingCycle ? 'Pause' : 'Play motion';
       playButtonEl.setAttribute('aria-pressed', state.playingCycle ? 'true' : 'false');
     }
 
@@ -1750,11 +1750,11 @@ export function mountVf9ScrollHero(options = {}) {
   function buildCutawayLabelsGroup() {
     if (!isV3) return;
     const specs = [
-      { key: 'roof_lidar', text: 'Cụm LiDAR + 6 Cam' },
-      { key: 'front_doors', text: 'Cửa trước' },
-      { key: 'rear_doors', text: 'Cửa sau' },
-      { key: 'underbody', text: 'Khung gầm' },
-      { key: 'wheel_FR', text: 'Bánh xe 21"' },
+      { key: 'roof_lidar', text: 'LiDAR and six cameras' },
+      { key: 'front_doors', text: 'Front door' },
+      { key: 'rear_doors', text: 'Rear door' },
+      { key: 'underbody', text: 'Chassis' },
+      { key: 'wheel_FR', text: '21-inch wheels' },
     ];
     for (const item of specs) {
       const lbl = createLabelSprite(THREE, item.text, '#2DD4BF', '#F8FAFC', false, 1.24);
@@ -2328,8 +2328,8 @@ export function mountVf9ScrollHero(options = {}) {
 
     if (isV4 || isModernStudio) {
       const egoLbl = (isV4 || isV3)
-        ? createLabelSprite(THREE, 'Xe thu thập (VF 9)', '#94A3B8', '#F8FAFC', false)
-        : createLabelSprite(THREE, 'Xe thu thập (VF 9)', '#202531', '#202531', true);
+        ? createLabelSprite(THREE, 'Sensor vehicle (VF 9)', '#94A3B8', '#F8FAFC', false)
+        : createLabelSprite(THREE, 'Sensor vehicle (VF 9)', '#202531', '#202531', true);
       egoLbl.sprite.position.set(0, 2.35, -0.35);
       bevGroup.add(egoLbl.sprite);
       labelAssets.push(egoLbl);
@@ -2338,13 +2338,13 @@ export function mountVf9ScrollHero(options = {}) {
 
     // Distinct Target Car Being Labeled (car-01 trajectory across F0..F6 in adjacent lane +Z)
     const frames = [
-      { id: 0, x: -6.0, z: 3.7, yaw: -0.06, kind: 'anchor', label: (isV4 || isModernStudio) ? 'F0 · Mốc chuẩn' : 'F0 · Anchor' },
+      { id: 0, x: -6.0, z: 3.7, yaw: -0.06, kind: 'anchor', label: (isV4 || isModernStudio) ? 'F0 · Anchor' : 'F0 · Anchor' },
       { id: 1, x: -3.85, z: 3.82, yaw: -0.04, kind: 'draft', label: null },
-      { id: 2, x: -1.7, z: 3.92, yaw: 0.0, kind: 'draft', label: 'F1–F3 · Nội suy' },
+      { id: 2, x: -1.7, z: 3.92, yaw: 0.0, kind: 'draft', label: 'F1–F3 · Interpolation' },
       { id: 3, x: 0.45, z: 3.95, yaw: 0.04, kind: 'draft', label: null },
-      { id: 4, x: 2.6, z: 3.85, yaw: 0.08, kind: 'anchor', label: (isV4 || isModernStudio) ? 'F4 · Mốc cắt' : 'F4 · Anchor' },
+      { id: 4, x: 2.6, z: 3.85, yaw: 0.08, kind: 'anchor', label: (isV4 || isModernStudio) ? 'F4 · Last anchor' : 'F4 · Anchor' },
       { id: 5, x: 4.75, z: 3.65, yaw: 0.11, kind: 'forward', label: null },
-      { id: 6, x: 6.9, z: 3.35, yaw: 0.14, kind: 'forward', label: 'F5–F6 · Dự báo' },
+      { id: 6, x: 6.9, z: 3.35, yaw: 0.14, kind: 'forward', label: 'F5–F6 · Forecast' },
     ];
 
     const unitBoxGeo = createWireframeBoxGeometry(THREE, 1.88, 1.52, 4.52);

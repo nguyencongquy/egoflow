@@ -7,12 +7,12 @@ import { getClassColor, trackName } from "./state.js";
 
 export function TrackPanels() {
   return (
-    <aside className="studio-left workspace-tracks" aria-label="Danh sách vật thể và kiểm tra"
+    <aside className="studio-left workspace-tracks" aria-label="Objects and review"
       onKeyDown={(event) => {
         if (event.key === " ") event.stopPropagation();
       }}
     >
-      <div className="rail-tabs rail-tabs-3" role="tablist" aria-label="Nội dung thanh bên"
+      <div className="rail-tabs rail-tabs-3" role="tablist" aria-label="Sidebar content"
         onKeyDown={(event) => {
           const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
           const index = tabs.indexOf(event.target as HTMLButtonElement);
@@ -34,7 +34,7 @@ export function TrackPanels() {
           aria-selected="true"
           data-rail="tracks"
         >
-          Vật thể{" "}
+          Objects{" "}
           <span id="tracks-count" className="tabular">
             0
           </span>
@@ -48,19 +48,19 @@ export function TrackPanels() {
           aria-selected="false"
           data-rail="classes"
         >
-          Lớp
+          Classes
         </button>
         <button
           id="tab-segments"
           aria-controls="panel-segments"
-          title="Đoạn chưa duyệt"
+          title="Unreviewed segments"
           type="button"
           className="rail-tab"
           role="tab"
           aria-selected="false"
           data-rail="segments"
         >
-          Đoạn{" "}
+          Segments{" "}
           <span id="segments-count" className="tabular">
             0
           </span>
@@ -68,7 +68,7 @@ export function TrackPanels() {
         <button
           id="tab-qa"
           aria-controls="panel-qa"
-          title="Cảnh báo tự động và lỗi đang mở"
+          title="Automatic warnings and open issues"
           type="button"
           className="rail-tab"
           role="tab"
@@ -111,35 +111,35 @@ function TrackList() {
     return () => observer.disconnect();
   }, [selected, position]);
   return (
-    <section id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" className="rail-panel" aria-label="Danh sách vật thể">
+    <section id="panel-tracks" role="tabpanel" aria-labelledby="tab-tracks" className="rail-panel" aria-label="Object list">
       <div className="track-search-bar">
         <label className="track-search">
           <SearchOutlined />
           <input
             id="track-filter-input"
             type="search"
-            aria-label="Tìm vật thể theo tên hoặc ID"
-            placeholder="Tìm tên, ID"
+            aria-label="Find an object by name or ID"
+            placeholder="Search name or ID"
           />
         </label>
-        <select id="class-filter-select" className="select-compact" aria-label="Lọc theo lớp">
-          <option value="all">Tất cả lớp</option>
+        <select id="class-filter-select" className="select-compact" aria-label="Filter by class">
+          <option value="all">All classes</option>
         </select>
       </div>
       <div className="track-columns">
-        <label title="Chỉ liệt kê vật thể có hộp trong khung hiện tại">
-          <input id="tracks-in-frame" type="checkbox" /> Chỉ khung này
+        <label title="Show only objects with a box in this frame">
+          <input id="tracks-in-frame" type="checkbox" /> This frame only
         </label>
-        <span>Khung</span>
-        <span>Mốc</span>
+        <span>Frame</span>
+        <span>Anchor</span>
       </div>
-      <ul ref={list} id="track-list" className="track-list" aria-label="Vật thể trong cảnh">
+      <ul ref={list} id="track-list" className="track-list" aria-label="Scene objects">
         {view && !view.tracks.length && (
           <li className="track-empty">
             <span>{view.emptyMessage}</span>
             {view.filtered && (
               <button className="btn btn-xs" onClick={view.clearFilters}>
-                Xóa bộ lọc
+                Clear filters
               </button>
             )}
           </li>
@@ -152,11 +152,11 @@ function TrackList() {
           const accepted = track.review_state === "reviewed_accepted";
           const active = track.track_id === selected;
           const notes = [
-            track.needs_categorization && "Chưa phân lớp",
-            coarse && "Lớp sơ bộ",
-            accepted && "Đã duyệt",
-            missing > 0 && `Vắng ${missing} đoạn`,
-            track.open_issues > 0 && `${track.open_issues} lỗi QC`,
+            track.needs_categorization && "Unclassified",
+            coarse && "Provisional class",
+            accepted && "Approved",
+            missing > 0 && `Absent ${missing} segments`,
+            track.open_issues > 0 && `${track.open_issues} QC issues`,
           ]
             .filter(Boolean)
             .join(" · ");
@@ -164,8 +164,8 @@ function TrackList() {
             <li key={track.track_id}>
               <button
                 type="button"
-                title={[name, track.track_id, notes, "Nhấp đúp để xem cận cảnh"].filter(Boolean).join("\n")}
-                aria-label={`${name}, F${track.first_frame} đến F${track.last_frame}, ${track.keyframe_count} mốc. ${notes}`}
+                title={[name, track.track_id, notes, "Double-click to focus"].filter(Boolean).join("\n")}
+                aria-label={`${name}, F${track.first_frame} to F${track.last_frame}, ${track.keyframe_count} anchors. ${notes}`}
                 aria-pressed={active}
                 className={active ? "track-item is-selected" : "track-item"}
                 onClick={(event) => view.select(track, event.detail)}
@@ -185,9 +185,9 @@ function TrackList() {
                   </span>
                   {(missing > 0 || coarse || accepted) && (
                     <span className="track-flags">
-                      {missing > 0 && <span className="track-flag absent" title={`Vắng ${missing} đoạn`}>Vắng {missing}</span>}
-                      {coarse && <span className="track-flag coarse" title="Lớp sơ bộ">Sơ bộ</span>}
-                      {accepted && <span className="track-flag accepted">Đã duyệt</span>}
+                      {missing > 0 && <span className="track-flag absent" title={`Absent ${missing} segments`}>Absent {missing}</span>}
+                      {coarse && <span className="track-flag coarse" title="Provisional class">Provisional</span>}
+                      {accepted && <span className="track-flag accepted">Approved</span>}
                     </span>
                   )}
                 </span>
@@ -246,20 +246,20 @@ function ClassButtons({ choices }: { choices: NonNullable<ReturnType<typeof clas
           <input
             ref={search}
             type="search"
-            aria-label="Tìm lớp theo tên hoặc mã"
-            placeholder="Tìm tên hoặc mã lớp"
+            aria-label="Find class by name or code"
+            placeholder="Search class name or code"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
         </label>
-        <div><span>Lớp cho hộp mới</span><span>Vật thể trong cảnh</span></div>
+        <div><span>Class for new boxes</span><span>Scene objects</span></div>
       </div>
       <div id="class-list" key={term}>
         {!options.length && (
           <div className="track-empty">
-            Không tìm thấy lớp
+            No classes found
             <button type="button" className="btn btn-xs" onClick={() => { setQuery(""); search.current?.focus(); }}>
-              Xóa tìm kiếm
+              Clear search
             </button>
           </div>
         )}

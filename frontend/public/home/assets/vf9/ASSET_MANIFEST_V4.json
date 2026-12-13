@@ -100,7 +100,7 @@
         "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_rear_right,_06-11-2024.jpg"
       }
     ],
-    "research_disclosure": "Cụm cảm biến minh họa (1 roof LiDAR + 6 fixed RGB camera modules) is a research illustration oriented to nuScenes v1.0-mini scene-0103 F0 calibration for N1-02B 3D cuboid annotation workflows — not VinFast factory stock hardware, not multimodal inference on missing local JPEGs, and not an endorsement claim."
+    "research_disclosure": "Illustrative sensor rig (1 roof LiDAR + 6 fixed RGB camera modules) is a research illustration oriented to nuScenes v1.0-mini scene-0103 F0 calibration for N1-02B 3D cuboid annotation workflows — not VinFast factory stock hardware, not multimodal inference on missing local JPEGs, and not an endorsement claim."
   },
   "coordinate_contract": {
     "handedness": "right-handed",
@@ -166,7 +166,7 @@
     ]
   },
   "sensor_rig_calibration_scene_0103_f0": {
-    "rig_label_vi": "Cụm cảm biến minh họa",
+    "rig_label_vi": "Illustrative sensor rig",
     "lidar_node": "roof_lidar",
     "scan_origin_node": "scan_layer",
     "lidar_optical_center_m": [

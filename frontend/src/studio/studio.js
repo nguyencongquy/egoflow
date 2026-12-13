@@ -25,18 +25,18 @@ const EDITABLE_STATUSES = new Set(["todo", "pre_labeled", "in_labeling", "rework
 const CUSTOM_OPTION_VALUE = "__custom__";
 const SHORT_TAIL_KEY = "egoflow.short-tail";
 const TAIL_REASONS = {
-  needs_anchors: "Chưa đủ hai mốc đã xác nhận",
-  disabled: "Đã tắt ở mốc cuối",
-  unset: "Mốc cuối chưa có cấu hình",
-  disconnected: "Hai mốc cuối bị ngắt bởi khoảng vắng",
-  invalid_timestamps: "Timestamp hai mốc không hợp lệ",
-  four_frames: "giới hạn 4 khung",
-  anchor_gap: "khoảng cách hai mốc",
-  two_seconds: "giới hạn 2 giây",
-  scene_end: "cuối cảnh",
-  track_end: "cuối track",
-  absence: "khoảng vắng",
-  obstructed: "Các khung dự đoán đã có hộp hoặc đã xóa",
+  needs_anchors: "Two confirmed anchors required",
+  disabled: "Disabled at last anchor",
+  unset: "Last anchor not configured",
+  disconnected: "An absence separates the last two anchors",
+  invalid_timestamps: "Invalid anchor timestamps",
+  four_frames: "4-frame limit",
+  anchor_gap: "anchor interval",
+  two_seconds: "2-second limit",
+  scene_end: "end of scene",
+  track_end: "end of track",
+  absence: "absence interval",
+  obstructed: "Predicted frames have existing or deleted boxes",
 };
 
 function compactFrameRanges(frames) {
@@ -146,15 +146,15 @@ export class StudioController {
     document.getElementById("btn-retry-frame").addEventListener("click", () => this.loadFrame(this.frameIndex));
 
     document.getElementById("btn-discover-intermediate")?.addEventListener("click", async () => {
-      if (await confirmAction("Tạo gợi ý cho toàn cảnh?", "Cây và công trình có thể tạo nhiều hộp sai. Các gợi ý mới sẽ chưa được phân lớp.", "Tạo gợi ý")) {
+      if (await confirmAction("Generate proposals for the whole scene?", "Trees and structures may create false positives. New proposals will be unclassified.", "Generate proposals")) {
         this._runTrackOp({ op: "discover_intermediate" });
       }
     });
     document.getElementById("btn-accept-frame-prelabels")?.addEventListener("click", async () =>
-      await confirmAction("Duyệt gợi ý trong khung?", `Mọi gợi ý tại F${this.frameIndex} sẽ thành mốc.`, "Duyệt gợi ý") && this._runTrackOp({ op: "accept_prelabels", scope: "frame", frame_index: this.frameIndex }),
+      await confirmAction("Approve proposals in this frame?", `All proposals at F${this.frameIndex} will become anchors.`, "Approve proposals") && this._runTrackOp({ op: "accept_prelabels", scope: "frame", frame_index: this.frameIndex }),
     );
     document.getElementById("btn-accept-scene-prelabels")?.addEventListener("click", async () =>
-      await confirmAction("Duyệt gợi ý toàn cảnh?", "Mọi gợi ý trong tất cả khung hình sẽ thành mốc.", "Duyệt toàn cảnh") && this._runTrackOp({ op: "accept_prelabels", scope: "scene", keyframe_stride: 1 }),
+      await confirmAction("Approve all scene proposals?", "Every proposal in every frame will become an anchor.", "Approve all") && this._runTrackOp({ op: "accept_prelabels", scope: "scene", keyframe_stride: 1 }),
     );
 
     const bindAutoInterp = (id) => {
@@ -268,9 +268,9 @@ export class StudioController {
     });
     document.getElementById("btn-op-delete-track")?.addEventListener("click", async () => {
       const track = this.sceneData?.tracks.find(t => t.track_id === this.selectedTrackId);
-      if (track && await confirmAction("Xóa cả quỹ đạo?",
-        `Xóa tất cả hộp và mốc của ${trackName(track)} từ F${track.first_frame} đến F${track.last_frame}.`,
-        "Xóa quỹ đạo", true)) this._runTrackOp({ op: "delete_track", track_id: track.track_id });
+      if (track && await confirmAction("Delete entire track?",
+        `Delete all boxes and anchors for ${trackName(track)} from F${track.first_frame} to F${track.last_frame}.`,
+        "Delete track", true)) this._runTrackOp({ op: "delete_track", track_id: track.track_id });
     });
 
     document.getElementById("btn-op-split")?.addEventListener("click", () => this._openTrackModal("split"));
@@ -282,7 +282,7 @@ export class StudioController {
       const sf = Number(document.getElementById("absence-start").value);
       const ef = Number(document.getElementById("absence-end").value);
       if (ef < sf) {
-        dialogFeedback(document.getElementById("dialog-absence"), "Khung kết thúc phải bằng hoặc sau khung bắt đầu.", true);
+        dialogFeedback(document.getElementById("dialog-absence"), "End frame must be at or after start frame.", true);
         document.getElementById("absence-end").focus();
         return;
       }
@@ -346,7 +346,7 @@ export class StudioController {
       if (submit.disabled || !this.sceneData) return;
       const comment = document.getElementById("issue-comment");
       if (!comment.value.trim()) {
-        dialogFeedback(dialog, "Nhập mô tả lỗi trước khi gửi.", true);
+        dialogFeedback(dialog, "Describe the issue before submitting.", true);
         comment.focus();
         return;
       }
@@ -367,11 +367,11 @@ export class StudioController {
         this.pendingPin = null;
         document.getElementById("dialog-issue")?.close();
         this.setTool("select");
-        showToast("Đã tạo báo lỗi.", "ok");
+        showToast("Issue created.", "ok");
         await this.reloadAll();
       } catch (err) {
         if (dialog.open && err?.code !== "revision_conflict")
-          dialogFeedback(dialog, err.message || "Không thể tạo báo lỗi. Vui lòng thử lại.", true);
+          dialogFeedback(dialog, err.message || "Could not create issue. Try again.", true);
         else this._handleApiError(err);
       } finally {
         submit.disabled = false;
@@ -384,7 +384,7 @@ export class StudioController {
       const input = document.getElementById("reason-input");
       const reason = input.value.trim();
       if (!reason && input.required) {
-        dialogFeedback(document.getElementById("dialog-reason"), "Vui lòng nhập lý do.", true);
+        dialogFeedback(document.getElementById("dialog-reason"), "Enter a reason.", true);
         input.focus();
         return;
       }
@@ -410,9 +410,9 @@ export class StudioController {
       if (!this.lastExport) return;
       try {
         await navigator.clipboard.writeText(JSON.stringify(this.lastExport.payload, null, 2));
-        dialogFeedback(document.getElementById("dialog-export"), "Đã sao chép JSON.");
+        dialogFeedback(document.getElementById("dialog-export"), "JSON copied.");
       } catch {
-        dialogFeedback(document.getElementById("dialog-export"), "Không thể sao chép. Hãy tải tệp JSON.", true);
+        dialogFeedback(document.getElementById("dialog-export"), "Copy failed. Download the JSON file instead.", true);
       }
     });
 
@@ -432,7 +432,7 @@ export class StudioController {
     document.getElementById("btn-export-release")?.addEventListener("click", async () => {
       if (!this.sceneData || !this.lastExport) return;
       const dialog = document.getElementById("dialog-export");
-      if (!await confirmAction("Phát hành chính thức?", `Xuất nhãn cho cảnh ${this.sceneData.scene.name} theo định dạng đang chọn.`, "Phát hành")) return;
+      if (!await confirmAction("Publish final labels?", `Export labels for scene ${this.sceneData.scene.name} in the selected format.`, "Publish")) return;
       const request = this.exportRequest;
       document.getElementById("btn-export-release").disabled = true;
       try {
@@ -444,7 +444,7 @@ export class StudioController {
         if (request !== this.exportRequest || !dialog.open) return;
         this.lastExport = res;
         this._renderExportDialogPayload();
-        dialogFeedback(dialog, `Đã phát hành bản ${res.sha256.slice(0, 10)}.`);
+        dialogFeedback(dialog, `Published revision ${res.sha256.slice(0, 10)}.`);
       } catch (err) {
         if (request === this.exportRequest) this._handleApiError(err);
       } finally {
@@ -705,9 +705,9 @@ export class StudioController {
     if (trackSel) {
       const prev = this.classFilter;
       clearChildren(trackSel);
-      trackSel.appendChild(el("option", { value: "all" }, "Tất cả lớp"));
+      trackSel.appendChild(el("option", { value: "all" }, "All classes"));
       for (const cat of categories) {
-        const label = cat === "proposal.class_agnostic" ? "Chưa phân lớp" : formatCategoryShort(cat);
+        const label = cat === "proposal.class_agnostic" ? "Unclassified" : formatCategoryShort(cat);
         trackSel.appendChild(el("option", { value: cat, title: cat }, `${label} (${counts[cat]})`));
       }
       if (prev !== "all" && !categories.includes(prev)) {
@@ -753,12 +753,12 @@ export class StudioController {
         if (document.fullscreenElement === canvasPane) await document.exitFullscreen();
         else await canvasPane.requestFullscreen();
       } catch {
-        showToast("Không mở được toàn màn hình. Hãy dùng nút phóng to ô LiDAR.", "error");
+        showToast("Full screen unavailable. Enlarge the LiDAR pane instead.", "error");
       }
     });
     document.addEventListener("fullscreenchange", () => {
       const active = document.fullscreenElement === canvasPane;
-      const title = active ? "Thoát toàn màn hình LiDAR" : "Toàn màn hình LiDAR";
+      const title = active ? "Exit LiDAR full screen" : "Full-screen LiDAR";
       fullscreen.setAttribute("aria-pressed", String(active));
       fullscreen.setAttribute("aria-label", title);
       fullscreen.title = title;
@@ -799,7 +799,7 @@ export class StudioController {
     if (tool !== "select") {
       if (!this.allowNavigation()) return;
       if (tool === "draw" && ["todo","pre_labeled"].includes(this.sceneData?.scene.status)) {
-        showToast("Bấm Nhận cảnh trước khi vẽ.", "error");
+        showToast("Claim the scene before drawing.", "error");
         return;
       }
       if (tool === "draw" && !this._isEditable()) return;
@@ -814,8 +814,8 @@ export class StudioController {
     const hint = document.getElementById("draw-hint");
     hint.hidden = tool === "select";
     hint.textContent = tool === "pin"
-      ? "Nhấp để ghim lỗi · Esc để hủy"
-      : "Kéo từ đuôi đến đầu · Esc để hủy";
+      ? "Click to pin an issue · Esc to cancel"
+      : "Drag from rear to front · Esc to cancel";
     this.tool = tool;
     document.querySelectorAll("[data-tool]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.tool === tool));
@@ -902,7 +902,7 @@ export class StudioController {
 
     const tlCount = document.getElementById("timeline-box-count");
     if (tlCount) {
-      tlCount.textContent = `Khung này: ${visFrameBoxes} / ${allFrameBoxes} · Vật thể: ${filteredTracks} / ${totalTracks}`;
+      tlCount.textContent = `Frame: ${visFrameBoxes} / ${allFrameBoxes} · Object: ${filteredTracks} / ${totalTracks}`;
     }
   }
 
@@ -952,7 +952,7 @@ export class StudioController {
     this._renderInspector();
     const loading = document.getElementById("frame-message");
     loading.hidden = false;
-    loading.firstElementChild.textContent = `Đang tải F${clamped}…`;
+    loading.firstElementChild.textContent = `Loading F${clamped}…`;
     document.getElementById("btn-retry-frame").hidden = true;
 
     try {
@@ -972,7 +972,7 @@ export class StudioController {
       this._renderPrelabelButtons();
     } catch (err) {
       if (err.name === "AbortError" || request !== this.frameAbort) return;
-      loading.firstElementChild.textContent = `Không tải được F${clamped}.`;
+      loading.firstElementChild.textContent = `Could not load F${clamped}.`;
       document.getElementById("btn-retry-frame").hidden = false;
       this._handleApiError(err);
     }
@@ -1071,7 +1071,7 @@ export class StudioController {
     lockedBanner.hidden = editable;
     if (!editable) {
       document.getElementById("locked-banner-text").textContent =
-        ["todo", "pre_labeled"].includes(sc.status) ? "Bấm Nhận cảnh để bắt đầu gán nhãn." : formatStatus(sc.status);
+        ["todo", "pre_labeled"].includes(sc.status) ? "Claim the scene to start annotating." : formatStatus(sc.status);
     }
 
     document.getElementById("btn-undo").disabled = !editable || !this.sceneData.undo_available;
@@ -1124,7 +1124,7 @@ export class StudioController {
         search.focus();
       },
       selected: this.selectedTrackId,
-      emptyMessage: total ? "Không có vật thể phù hợp." : this.draftBox?.isNew ? "Hộp mới chưa lưu" : "Chọn lớp rồi nhấn N để vẽ.",
+      emptyMessage: total ? "No matching objects." : this.draftBox?.isNew ? "Unsaved new box" : "Choose a class and press N to draw.",
       select: async (track, clicks) => {
         if (!this._selectTrack(track.track_id) || !clicks) return;
         const now = performance.now();
@@ -1149,7 +1149,7 @@ export class StudioController {
           if (track && (track.nuscenes_category || track.class_name) !== this.classFilter) {
             this.classFilter = "all";
             document.getElementById("class-filter-select").value = "all";
-            showToast("Đã bỏ bộ lọc lớp để hiện " + trackName(track) + ".", "info");
+            showToast("Class filter cleared to display " + trackName(track) + ".", "info");
           }
         }
         this.selectedTrackId = id || null;
@@ -1174,7 +1174,7 @@ export class StudioController {
       ...context,
       revision: scene.scene.revision,
       categories: Object.keys(counts).sort().map(value => ({
-        value, label: (value === "proposal.class_agnostic" ? "Chưa phân lớp" : formatCategoryShort(value)) + " (" + counts[value] + ")",
+        value, label: (value === "proposal.class_agnostic" ? "Unclassified" : formatCategoryShort(value)) + " (" + counts[value] + ")",
       })),
       review: (category, risk, preview) => this._runBatchReview(context.scene, scene.scene.revision, category, risk, preview),
       list: segs, candidates: reids, intermediate: intermediates, editable,
@@ -1203,9 +1203,9 @@ export class StudioController {
       if (!current()) return null;
       if (!preview && res.revision === revision) return res;
       if (preview) {
-        showToast(`Đã duyệt ${res.affected_box_count} hộp của ${res.affected_track_ids.length} vật thể.`, "ok");
+        showToast(`Approved ${res.affected_box_count} boxes for ${res.affected_track_ids.length} objects.`, "ok");
       } else {
-        showToast("Cảnh đã thay đổi. Hãy xem trước lại.", "info");
+        showToast("Scene changed. Preview again.", "info");
       }
       await this.reloadAll();
     } catch (err) {
@@ -1234,7 +1234,7 @@ export class StudioController {
     const rs = this.sceneData.review_summary || {};
     const rows = [
       `Boxes: ${m.total_boxes} (${rs.confirmed || 0} anchor, ${rs.reviewed_accepted || 0} reviewed, ${rs.unreviewed_draft || 0} draft)`,
-      `Vật thể: ${m.track_count} · Needs class: ${rs.needs_categorization || 0} · Issues: ${m.open_issues}`,
+      `Object: ${m.track_count} · Needs class: ${rs.needs_categorization || 0} · Issues: ${m.open_issues}`,
       `Duration: ${formatElapsed(this.sceneData.elapsed_s)} · Missing sensors: ${(this.sceneData.missing_sensor_frames || []).length}`,
       `Active work: ${formatDuration(m.active_s)} (Labeler ${formatDuration(m.labeler_active_s)} / QA ${formatDuration(m.reviewer_active_s)})`,
     ];
@@ -1282,7 +1282,7 @@ export class StudioController {
         }
       }
       const tr = this.sceneData.tracks.find((t) => t.track_id === this.selectedTrackId);
-      if (tr) trackLabel = `${trackName(tr)} · ${tr.keyframe_count} mốc`;
+      if (tr) trackLabel = `${trackName(tr)} · ${tr.keyframe_count} anchors`;
     }
     timeline.publish({
       frame: this.frameIndex, max: this.sceneData.scene.frame_count - 1,
@@ -1300,56 +1300,56 @@ export class StudioController {
     if (box) document.getElementById("insp-track-id").style.setProperty("--class-color", getClassColor(box.nuscenes_category || box.class_name));
     renderCamera(this, box);
     renderSections(this, box);
-    let message = "Chọn một vật thể hoặc dùng Vẽ hộp để đặt mốc đầu tiên.";
+    let message = "Select an object or draw a box to set the first anchor.";
     if (box && !this.supportCount) {
-      message = "Hộp chưa chứa điểm LiDAR. Kiểm tra các khung lân cận trước khi đặt mốc.";
+      message = "No LiDAR points in this box. Inspect adjacent scans before setting an anchor.";
     } else if (box?.source === "preview") {
       message = box.method_used === "sample_scan_match"
-        ? "Hộp nháp bám theo cụm điểm LiDAR. Kiểm tra vị trí rồi nhấn K để lưu."
-        : "Hộp nháp giữ vị trí trong tọa độ global. Chỉnh theo cụm điểm rồi nhấn K.";
+        ? "Draft aligned to the LiDAR cluster. Verify it and press K to save."
+        : "Draft holds its global position. Align to the cluster and press K.";
     } else if (box?.source === "keyframe") {
-      message = "Giữ cùng ID và chọn khung khác để đặt mốc tiếp theo.";
+      message = "Keep the same ID and choose another frame for the next anchor.";
     } else if (box) {
       message = this.frameData.frame.camera_channels.length
-        ? "Đối chiếu với ảnh và LiDAR trước khi đặt mốc."
-        : "Căn hộp theo điểm LiDAR trên ba mặt chiếu.";
+        ? "Check the image and LiDAR before setting an anchor."
+        : "Align the box to LiDAR in all three views.";
     }
-    if (["todo","pre_labeled"].includes(this.sceneData.scene.status)) message = "Bấm Nhận cảnh để bắt đầu chỉnh nhãn.";
-    else if (!this._isEditable()) message = "Cảnh đang ở chế độ xem. Kiểm tra từng vật thể trước khi duyệt.";
+    if (["todo","pre_labeled"].includes(this.sceneData.scene.status)) message = "Claim the scene to start editing.";
+    else if (!this._isEditable()) message = "View mode. Check each object before approval.";
     const absence=this._frameTrackAbsence();
     const quick=document.getElementById("track-quick");
     quick.hidden=!this.selectedTrackId || !this._isEditable();
     
     document.getElementById("btn-track-occluded").hidden=!box;
     document.getElementById("btn-track-occluded").setAttribute("aria-pressed",String(["partial","heavy"].includes(box?.visibility)));
-    document.getElementById("outside-label").textContent = absence?.reason === "outside" ? "Xuất hiện lại" : "Ngoài cảnh";
+    document.getElementById("outside-label").textContent = absence?.reason === "outside" ? "Reappear" : "Outside";
     document.getElementById("btn-restore-box").hidden=absence?.reason!=="deleted_box";
     for (const id of ["btn-fit-points","btn-fit-ground"]) document.getElementById(id).hidden=!box;
     if (!box && this.selectedTrackId) message=absence?.reason==="outside"
-      ? "Ngoài cảnh ở khung này. Khi thấy vật thể, bấm Xuất hiện lại, chỉnh hộp rồi nhấn K."
-      : absence?.reason==="exited_scene" ? "Track đã kết thúc trước khung này."
-      : absence?.reason==="deleted_box" ? "Đã xóa riêng hộp của khung này." : "K mở nháp từ mốc gần nhất. Chỉnh đúng vật thể rồi nhấn K lần nữa để lưu.";
+      ? "Outside in this frame. When the object returns, click Reappear, adjust the box and press K."
+      : absence?.reason==="exited_scene" ? "Track ended before this frame."
+      : absence?.reason==="deleted_box" ? "Only this frame’s box was deleted." : "Press K for a draft from the nearest anchor. Adjust it and press K again to save.";
 
-    const text = this.draftDirty ? "Hộp chưa lưu. Nhấn K để đặt mốc hoặc Esc để hoàn nguyên." : message;
+    const text = this.draftDirty ? "Unsaved box. Press K to set an anchor or Esc to revert." : message;
     const tail = this.frameData?.tail_status?.[this.selectedTrackId];
     const tailInfo = document.getElementById("tail-status");
     tailInfo.hidden = !tail;
     if (tail) {
       const reason = TAIL_REASONS[tail.reason];
       tailInfo.textContent = tail.frames.length
-        ? `Dự đoán ${compactFrameRanges(tail.frames)} · dừng ở ${reason}`
+        ? `Prediction ${compactFrameRanges(tail.frames)} · stops at ${reason}`
         : reason;
       if (tail.reviewed_frames?.length) {
-        tailInfo.textContent += ` · Đã duyệt ${compactFrameRanges(tail.reviewed_frames)}`;
+        tailInfo.textContent += ` · Approved ${compactFrameRanges(tail.reviewed_frames)}`;
       }
       if (!this.sceneData.scene.auto_interpolate) {
-        tailInfo.textContent += " · Tự nội suy tắt. Bấm Nội suy lại khi có đủ mốc.";
+        tailInfo.textContent += " · Auto-interpolation off. Select Recompute when anchors are ready.";
       }
     }
     const canSuggest = !this.draftDirty && this._isEditable() && box?.source === "keyframe"
       && this.frameIndex + 1 < this.sceneData.scene.frame_count;
     guidance.publish(canSuggest
-      ? {text, action: {label: "Đề xuất khung kiểm tra", run: () => this._suggestReview(box)}}
+      ? {text, action: {label: "Suggest review frame", run: () => this._suggestReview(box)}}
       : {text});
   }
 
@@ -1361,13 +1361,13 @@ export class StudioController {
       const answer = await response.json();
       if (this.sceneToken !== scene || this.frameIndex !== frame || this.selectedTrackId !== box.track_id || this.draftDirty) return;
       if (answer.status !== "inspection_only") {
-        guidance.publish({text: this.frameData?.lidar_assist ? "Chưa đủ điểm hoặc đã đến giới hạn đoạn. Kiểm tra thủ công." : "Chưa đủ bằng chứng. Cần hai mốc người xác nhận và dữ liệu LiDAR hỗ trợ để gợi ý."});
+        guidance.publish({text: this.frameData?.lidar_assist ? "Too few points or segment limit reached. Review manually." : "A suggestion needs two confirmed anchors and supporting LiDAR points."});
         return;
       }
       guidance.publish({
-        text: answer.engine && answer.reasons?.length ? answer.reasons[0] : "Đề xuất kiểm tra, chưa xác nhận nhãn.",
+        text: answer.engine && answer.reasons?.length ? answer.reasons[0] : "Review suggestion only. Labels remain unconfirmed.",
         action: {
-          label: `Mở F${answer.frame_index} (${answer.elapsed_s >= 0 ? "+" : ""}${answer.elapsed_s.toFixed(2)} s)`,
+          label: `Open F${answer.frame_index} (${answer.elapsed_s >= 0 ? "+" : ""}${answer.elapsed_s.toFixed(2)} s)`,
           run: () => this.loadFrame(answer.frame_index),
         },
       });
@@ -1413,9 +1413,9 @@ export class StudioController {
     document.getElementById("insp-track-id").title = box.isNew ? "" : box.track_id;
     document.getElementById("track-more").hidden = !!box.isNew;
     document.getElementById("insp-source-tag").textContent =
-      box.source === "prelabel" && box.score != null ? "Gợi ý " + box.score.toFixed(2) :
-      box.source === "keyframe" ? (box.attributes?.research_seed ? "Mốc tham chiếu" : "Mốc đã lưu") :
-      ({interpolated:"Nội suy", propagated:"Dự đoán", preview:"Xem trước"})[box.source] || "";
+      box.source === "prelabel" && box.score != null ? "Proposal " + box.score.toFixed(2) :
+      box.source === "keyframe" ? (box.attributes?.research_seed ? "Reference anchors" : "Anchor saved") :
+      ({interpolated:"Interpolation", propagated:"Prediction", preview:"Preview"})[box.source] || "";
 
     inspection.publish({...box});
 
@@ -1467,8 +1467,8 @@ export class StudioController {
     const box = this._selectedFrameBox();
     const isPreview = box?.source === "preview";
     const hold = isPreview && box.method_used === "hold";
-    status.textContent = this.savingBox ? "Đang lưu…" : this.draftDirty || isPreview ? "Chưa lưu" : "Đã đồng bộ";
-    status.title = hold ? `Giữ vị trí từ F${box.source_anchors[0]} · chưa lưu` : status.textContent;
+    status.textContent = this.savingBox ? "Saving…" : this.draftDirty || isPreview ? "Unsaved" : "Synced";
+    status.title = hold ? `Hold position from F${box.source_anchors[0]} · unsaved` : status.textContent;
     status.dataset.dirty = String(this.draftDirty || isPreview);
     status.dataset.saving = String(this.savingBox);
     document.getElementById("btn-cancel-draft").hidden = (!this.draftDirty && !isPreview) || this.savingBox;
@@ -1505,7 +1505,7 @@ export class StudioController {
   allowNavigation() {
     if (this.savingBox) return false;
     if (!this.draftDirty) return true;
-    if (!window.confirm("Bỏ các chỉnh sửa chưa lưu của hộp hiện tại?")) return false;
+    if (!window.confirm("Discard unsaved edits to this box?")) return false;
     this.cancelDraft();
     return true;
   }
@@ -1559,8 +1559,8 @@ export class StudioController {
   async _confirmKeyframe() {
     const box = this._selectedFrameBox();
     if (!box || box.frame_index !== this.frameIndex || !this._isEditable() || this.savingBox) return;
-    if (this.supportCount === 0 && !await confirmAction("Hộp không có điểm LiDAR",
-      "Hãy đối chiếu ảnh và các khung lân cận trước khi xác nhận vị trí hộp.", "Tiếp tục")) return;
+    if (this.supportCount === 0 && !await confirmAction("Box contains no LiDAR points",
+      "Check nearby scans and images. Only confirm a box supported by LiDAR.", "Continue")) return;
     if (box.source === "preview" || this.draftDirty) {
       const payload = this._inspectorBoxPayload(box);
       if (payload) await this._commitBoxPayload({
@@ -1589,11 +1589,11 @@ export class StudioController {
             frame => Math.hypot(...frame.after_center_xyz.map((x, i) => x - frame.before_center_xyz[i])),
           ));
           const detail = [
-            updated ? `Tính lại ${updated}. Độ dịch tâm lớn nhất ${maxShift.toFixed(2)} m.` : "",
-            removed ? `Thu hồi hộp nháp ở ${removed}.` : "",
+            updated ? `Recompute ${updated}. Maximum center shift ${maxShift.toFixed(2)} m.` : "",
+            removed ? `Withdraw draft boxes at ${removed}.` : "",
           ].filter(Boolean).join("\n");
-          if (!await confirmAction(`Đặt mốc cho ${trackName(box)} tại F${this.frameIndex}?`,
-            detail || "Không có hộp khác cần cập nhật.", "Đặt mốc")) return;
+          if (!await confirmAction(`Set anchor for ${trackName(box)} at F${this.frameIndex}?`,
+            detail || "No other boxes to update.", "Set anchor")) return;
         }
         await this._runTrackOp(payload);
       } catch (err) {
@@ -1610,7 +1610,7 @@ export class StudioController {
     if (chosenCat === CUSTOM_OPTION_VALUE) {
       chosenCat = (document.getElementById("insp-custom-class-input")?.value || "").trim();
       if (!chosenCat) {
-        if (report) showToast("Nhập tên lớp vật thể.", "error");
+        if (report) showToast("Enter an object class.", "error");
         return null;
       }
     }
@@ -1618,7 +1618,7 @@ export class StudioController {
     const [x, y, z, w, l, h, yaw] = ["x", "y", "z", "w", "l", "h", "yaw"]
       .map((field) => document.getElementById(`insp-${field}`).valueAsNumber);
     if (![x, y, z, w, l, h, yaw].every(Number.isFinite) || [w, l, h].some(v => v < 0.05 || v > 40)) {
-      if (report) showToast("Nhập tọa độ và góc hợp lệ. Kích thước phải từ 0,05 đến 40 m.", "error");
+      if (report) showToast("Enter valid coordinates and yaw. Dimensions must be 0.05–40 m.", "error");
       return null;
     }
     return {
@@ -1696,7 +1696,7 @@ export class StudioController {
             track_scan:box.source==="propagated" && !this.draftDirty}),
         });
         fit = await response.json();
-        if (!response.ok) throw new Error(fit.message || "Không thể căn hộp");
+        if (!response.ok) throw new Error(fit.message || "Could not fit box");
       } catch (err) {
         if (frame===this.frameData && request===this.fitRequest) this._handleApiError(err);
         return;
@@ -1713,10 +1713,10 @@ export class StudioController {
     const before={box,draft:this.draftBox,dirty:this.draftDirty};
     this._editDraftGeometry({...box,center_lidar_xyz:fit.center,size_wlh:fit.size ?? box.size_wlh,yaw_lidar_deg:fit.yaw}, fit.rotation);
     this.fitCompare={before,after:this.draftBox,showBefore:false};
-    document.getElementById("btn-compare-fit").textContent="Trước khi căn";
+    document.getElementById("btn-compare-fit").textContent="Before fit";
     document.getElementById("btn-compare-fit").hidden=false;
     const shift=Math.hypot(...fit.center.map((x,i)=>x-box.center_lidar_xyz[i]));
-    info.textContent=`${fit.reason} · Dịch ${shift.toFixed(2)} m · Nhấn K để lưu`;
+    info.textContent=`${fit.reason} · Shift ${shift.toFixed(2)} m · Press K to save`;
   }
 
   _compareFit() {
@@ -1727,7 +1727,7 @@ export class StudioController {
     this.draftDirty=comparison.showBefore?comparison.before.dirty:true;
     this._applyFrameDisplayFilters();
     this._renderInspector();
-    document.getElementById("btn-compare-fit").textContent=comparison.showBefore?"Sau khi căn":"Trước khi căn";
+    document.getElementById("btn-compare-fit").textContent=comparison.showBefore?"After fit":"Before fit";
   }
 
   _frameTrackAbsence() {
@@ -1746,7 +1746,7 @@ export class StudioController {
     if (ab && ab.reason!=="outside") return;
     const previous=ab ? this.frameData.trajectories?.[this.selectedTrackId]?.filter(
       p=>p.source==="keyframe" && p.review_state==="confirmed" && p.frame_index<this.frameIndex).at(-1) : this._nearestAnchor();
-    if (!previous) return showToast("Cần đặt mốc đầu tiên cho vật thể.", "error");
+    if (!previous) return showToast("Set the first anchor for this object.", "error");
     this.stopPlay();
     this.draftBox={
       ...previous, source:"preview", frame_index:this.frameIndex, track_id:this.selectedTrackId,
@@ -1774,7 +1774,7 @@ export class StudioController {
     if (absence) return;
     const future=(this.frameData?.trajectories?.[track] || []).filter(
       p=>p.source==="keyframe" && p.frame_index>=this.frameIndex);
-    if (future[0]?.frame_index===this.frameIndex) return showToast("Khung này đã có mốc. Chọn khung tiếp theo để đánh dấu ngoài cảnh.","error");
+    if (future[0]?.frame_index===this.frameIndex) return showToast("This frame already has an anchor. Choose the next frame to mark Outside.","error");
     this._runTrackOp({
       op:"mark_absence",track_id:track,start_frame:this.frameIndex,
       end_frame:future.length ? future[0].frame_index-1 : this.sceneData.scene.frame_count-1,
@@ -1787,9 +1787,9 @@ export class StudioController {
     if (box?.isNew) return this.cancelDraft();
     if (!box || box.source === "preview" || !this.sceneData || !this.allowNavigation()) return;
     const anchor = box.source === "keyframe";
-    if (!await confirmAction(`${anchor ? "Bỏ mốc" : "Xóa hộp"} tại F${this.frameIndex}?`,
-      anchor ? `Các hộp nội suy của ${trackName(box)} sẽ được tính lại.` : `Chỉ xóa hộp của ${trackName(box)} trong khung này.`,
-      anchor ? "Bỏ mốc" : "Xóa hộp", true)) return;
+    if (!await confirmAction(`${anchor ? "Remove anchor" : "Delete box"} at F${this.frameIndex}?`,
+      anchor ? `Interpolated boxes for ${trackName(box)} will be recalculated.` : `Delete only the box for ${trackName(box)} in this frame.`,
+      anchor ? "Remove anchor" : "Delete box", true)) return;
     try {
       await api.deleteBox(
         this.sceneToken,
@@ -1826,16 +1826,16 @@ export class StudioController {
       if (this.sceneToken !== sceneToken) return;
       if (opPayload.op === "discover_intermediate") {
         showToast(
-          `Đã tìm thấy ${res.discovered_boxes || 0} gợi ý trên ${(res.discovered_tracks || []).length} quỹ đạo.`,
+          `Found ${res.discovered_boxes || 0} proposals across ${(res.discovered_tracks || []).length} tracks.`,
           "ok",
         );
       } else if (opPayload.op === "confirm_keyframe") {
-        showToast(`Đã lưu mốc F${opPayload.frame_index} · Cập nhật ${res.changed_frames?.length || 0} khung`, "ok");
+        showToast(`Saved anchor F${opPayload.frame_index} · Updated ${res.changed_frames?.length || 0} frames`, "ok");
       } else if (opPayload.op==="propagate" || opPayload.op==="interpolate") {
         const frames=res.changed_frames || [];
-        showToast(frames.length ? (opPayload.op==="propagate"?"Ngoại suy":"Nội suy")+" · "+frames.length+" khung" : "Không có khung mới. Kiểm tra mốc và khoảng vắng.", "ok");
+        showToast(frames.length ? (opPayload.op==="propagate"?"Extrapolate":"Interpolation")+" · "+frames.length+" frames" : "No new frames. Check anchors and absences.", "ok");
       } else {
-        showToast(`Đã cập nhật ${res.changed_frames?.length || 0} khung hình.`, "ok");
+        showToast(`Updated ${res.changed_frames?.length || 0} frames.`, "ok");
       }
       await this.reloadAll();
     } catch (err) {
@@ -1864,7 +1864,7 @@ export class StudioController {
     if (!this.sceneData || !this.sceneData.undo_available || !this._isEditable()) return;
     try {
       await api.undo(this.sceneToken, this.sceneData.scene.revision);
-      showToast("Đã hoàn tác thay đổi gần nhất.", "ok");
+      showToast("Last change undone.", "ok");
       await this.reloadAll();
     } catch (err) {
       this._handleApiError(err);
@@ -1894,7 +1894,7 @@ export class StudioController {
         base_revision: this.sceneData.scene.revision,
         reason,
       });
-      showToast(`Trạng thái mới · ${formatStatus(res.status)}`, "ok");
+      showToast(`New status · ${formatStatus(res.status)}`, "ok");
       await this.reloadAll();
     } catch (err) {
       this._handleApiError(err);
@@ -1909,7 +1909,7 @@ export class StudioController {
       if (scene !== this.sceneData) return;
       this.qcData = data;
       this._renderQaPanel();
-      showToast(`Đã kiểm tra điểm LiDAR · ${data.summary.total} cảnh báo`, "info");
+      showToast(`LiDAR checked · ${data.summary.total} warnings`, "info");
     } catch (err) {
       if (scene === this.sceneData) this._handleApiError(err);
     }
@@ -1936,10 +1936,10 @@ export class StudioController {
     if (!track || this.frameIndex >= end) return;
     const conflict = track.keyframe_frames.find(frame => frame > this.frameIndex);
     if (conflict !== undefined) {
-      showToast(`Track còn mốc F${conflict}. Xử lý mốc đó trước khi kết thúc.`, "error");
+      showToast(`Track still has an anchor at F${conflict}. Resolve it before ending the track.`, "error");
       return;
     }
-    if (!await confirmAction(`Kết thúc ${trackName(track)} tại F${this.frameIndex}?`, "Các hộp nháp phía sau sẽ bị thu hồi.", "Kết thúc", true)) return;
+    if (!await confirmAction(`End track ${trackName(track)} at F${this.frameIndex}?`, "Later drafts will be withdrawn.", "End track", true)) return;
     await this._runTrackOp({
       op: "mark_absence",
       track_id: track.track_id,
@@ -1951,7 +1951,7 @@ export class StudioController {
 
   _openAbsenceModal() {
     if (!this.selectedTrackId || !this.sceneData) return;
-    document.getElementById("absence-modal-title").textContent = `Đánh dấu vắng · ${this.selectedTrackId}`;
+    document.getElementById("absence-modal-title").textContent = `Mark absent · ${this.selectedTrackId}`;
     for (const id of ["absence-start", "absence-end"]) {
       document.getElementById(id).max = String(this.sceneData.scene.frame_count - 1);
     }
@@ -1965,7 +1965,7 @@ export class StudioController {
 
   _openReidModal() {
     if (!this.selectedTrackId || !this.sceneData) return;
-    document.getElementById("reid-modal-title").textContent = `Ghép lại ID · ${this.selectedTrackId}`;
+    document.getElementById("reid-modal-title").textContent = `Reconcile IDs · ${this.selectedTrackId}`;
     const sel = document.getElementById("reid-target-select");
     clearChildren(sel);
     const reids = (this.segmentsData?.reid_candidates || []).filter(
@@ -1986,7 +1986,7 @@ export class StudioController {
         );
       }
     }
-    if (!sel.options.length) return showToast("Cảnh này chưa có quỹ đạo khác để đối chiếu.");
+    if (!sel.options.length) return showToast("No other tracks to compare in this scene.");
     document.getElementById("dialog-reid")?.showModal();
   }
 
@@ -1999,7 +1999,7 @@ export class StudioController {
     const pinInfo = document.getElementById("issue-pin-info");
     if (this.pendingPin) {
       pinInfo.hidden = false;
-      pinInfo.textContent = `Ghim trên LiDAR · XY (${this.pendingPin[0]}, ${this.pendingPin[1]}) m`;
+      pinInfo.textContent = `Pinned on LiDAR · XY (${this.pendingPin[0]}, ${this.pendingPin[1]}) m`;
     } else {
       pinInfo.hidden = true;
     }
@@ -2021,8 +2021,8 @@ export class StudioController {
     if (!this.selectedTrackId || !this.sceneData) return;
     this._trackModalOp = op;
     document.getElementById("track-modal-title").textContent =
-      op === "split" ? `Tách ${this.selectedTrackId} tại F${this.frameIndex}` : `Gộp vào ${this.selectedTrackId}`;
-    document.getElementById("track-modal-submit").textContent = op === "split" ? "Tách quỹ đạo" : "Gộp quỹ đạo";
+      op === "split" ? `Split ${this.selectedTrackId} at F${this.frameIndex}` : `Merge into ${this.selectedTrackId}`;
+    document.getElementById("track-modal-submit").textContent = op === "split" ? "Split track" : "Merge tracks";
     document.getElementById("track-modal-split-wrap").hidden = op !== "split";
     document.getElementById("track-modal-merge-wrap").hidden = op !== "merge";
     if (op === "split") {
@@ -2037,7 +2037,7 @@ export class StudioController {
           );
         }
       }
-      if (!sel.options.length) return showToast("Cảnh này chưa có quỹ đạo khác để gộp.");
+      if (!sel.options.length) return showToast("No other tracks to merge in this scene.");
     }
     document.getElementById("dialog-track-modal")?.showModal();
   }
@@ -2056,7 +2056,7 @@ export class StudioController {
     } catch (err) {
       if (!current()) return;
       auditRows.publish([]);
-      dialogFeedback(dialog, err.message || "Không thể tải lịch sử.", true);
+      dialogFeedback(dialog, err.message || "Could not load history.", true);
     }
   }
 
@@ -2078,7 +2078,7 @@ export class StudioController {
     document.getElementById("btn-export-release").hidden = true;
     document.getElementById("export-sha-label").textContent = "";
     const preview = document.getElementById("export-json-code");
-    preview.textContent = "Đang tải bản xem trước…";
+    preview.textContent = "Loading preview…";
     try {
       const data = await api.exportScene(scene, this.exportFmt);
       if (!current()) return;
@@ -2086,8 +2086,8 @@ export class StudioController {
       this._renderExportDialogPayload();
     } catch (err) {
       if (!current()) return;
-      preview.textContent = "Chọn lại định dạng để thử lại.";
-      dialogFeedback(dialog, err.message || "Không thể tải bản xuất.", true);
+      preview.textContent = "Select a format again to retry.";
+      dialogFeedback(dialog, err.message || "Could not load export.", true);
     }
   }
 
@@ -2132,7 +2132,7 @@ export class StudioController {
       document.getElementById("conflict-banner").hidden = false;
     }
     const dialog = document.querySelector(".studio-dialog[open]");
-    if (dialog) dialogFeedback(dialog, err?.message || "Thao tác thất bại.", true);
-    else showToast(err?.message || "Thao tác thất bại.", "error");
+    if (dialog) dialogFeedback(dialog, err?.message || "Action failed.", true);
+    else showToast(err?.message || "Action failed.", "error");
   }
 }

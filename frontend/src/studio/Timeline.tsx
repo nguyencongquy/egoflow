@@ -13,22 +13,22 @@ import { formatElapsed } from "./state.js";
 
 type Marker = [symbol: string, kind: string, text: string];
 const sources: Record<string, Marker> = {
-  keyframe: ["●", "keyframe", "Mốc đã xác nhận"],
-  interpolated: ["▪", "interpolated", "Nội suy"],
-  propagated: ["▫", "propagated", "Ngoại suy"],
-  prelabel: ["▸", "prelabel", "Nhãn gợi ý"],
+  keyframe: ["●", "keyframe", "Confirmed anchor"],
+  interpolated: ["▪", "interpolated", "Interpolation"],
+  propagated: ["▫", "propagated", "Extrapolate"],
+  prelabel: ["▸", "prelabel", "Pre-label"],
 };
 
 const legend: Marker[] = [
-  ["●", "keyframe", "Mốc"],
-  ["◆", "reference-anchor", "Tham chiếu"],
-  ["▸", "prelabel", "Gợi ý"],
-  ["▪", "interpolated", "Nội suy"],
-  ["▫", "propagated", "Ngoại suy"],
-  ["◇", "preview", "Xem trước"],
-  ["×", "outside", "Vắng"],
-  ["?", "review", "Đề xuất"],
-  ["✓", "reviewed", "Đã duyệt"],
+  ["●", "keyframe", "Anchor"],
+  ["◆", "reference-anchor", "Reference"],
+  ["▸", "prelabel", "Proposal"],
+  ["▪", "interpolated", "Interpolation"],
+  ["▫", "propagated", "Extrapolate"],
+  ["◇", "preview", "Preview"],
+  ["×", "outside", "Absent"],
+  ["?", "review", "Suggestion"],
+  ["✓", "reviewed", "Approved"],
   ["!", "issue", "QC"],
 ];
 
@@ -37,8 +37,8 @@ export function Timeline() {
   const playing = playback.useSnapshot() ?? false;
   const [expanded, setExpanded] = useState(false);
   const strip = useRef<HTMLDivElement>(null);
-  const playLabel = playing ? "Tạm dừng" : "Phát";
-  const detailLabel = expanded ? "Thu gọn dòng thời gian" : "Mở rộng dòng thời gian";
+  const playLabel = playing ? "Pause" : "Play";
+  const detailLabel = expanded ? "Collapse timeline" : "Expand timeline";
 
   useLayoutEffect(() => {
     const row = strip.current;
@@ -59,7 +59,7 @@ export function Timeline() {
   }, [view?.frame, expanded]);
 
   return (
-    <footer className={expanded ? "timeline-dock expanded" : "timeline-dock"} aria-label="Dòng thời gian">
+    <footer className={expanded ? "timeline-dock expanded" : "timeline-dock"} aria-label="Timeline">
       <div className="timeline-controls">
         <button
           id="btn-timeline-detail"
@@ -75,8 +75,8 @@ export function Timeline() {
         <button
           id="btn-prev-frame"
           type="button"
-          title="Khung trước (A / ←)"
-          aria-label="Khung trước"
+          title="Previous frame (A / ←)"
+          aria-label="Previous frame"
           disabled={!view || view.frame === 0}
         >
           <StepBackwardOutlined />
@@ -93,8 +93,8 @@ export function Timeline() {
         <button
           id="btn-next-frame"
           type="button"
-          title="Khung sau (D / →)"
-          aria-label="Khung sau"
+          title="Next frame (D / →)"
+          aria-label="Next frame"
           disabled={!view || view.frame === view.max}
         >
           <StepForwardOutlined />
@@ -103,7 +103,7 @@ export function Timeline() {
           F{view?.frame ?? 0} <span>/ {view?.max ?? 0}</span>
         </span>
         <span id="timeline-sensor-warn" className="badge badge-danger" hidden={!view?.sensorMissing}>
-          Thiếu LiDAR
+          Missing LiDAR
         </span>
       </div>
       <div id="timeline-detail" hidden={!expanded}>
@@ -121,7 +121,7 @@ export function Timeline() {
             {view?.trackLabel}
           </span>
         </div>
-        <div className="timeline-legend" aria-label="Chú giải dòng thời gian">
+        <div className="timeline-legend" aria-label="Timeline legend">
           {legend.map(([symbol, kind, label]) => (
             <span key={kind}>
               <b className={`frame-glyph frame-${kind}`} aria-hidden="true">
@@ -132,8 +132,8 @@ export function Timeline() {
           ))}
         </div>
       </div>
-      <div id="research-chart" className="research-chart" aria-label="IoU theo khung" hidden></div>
-      <div id="timeline-strip" ref={strip} className="timeline-strip" role="group" aria-label="Chọn khung hình">
+      <div id="research-chart" className="research-chart" aria-label="IoU by frame" hidden></div>
+      <div id="timeline-strip" ref={strip} className="timeline-strip" role="group" aria-label="Select frame">
         {view?.frames.map((frame) => {
           const i = frame.frame_index;
           const point = view.points.get(i);
@@ -147,24 +147,24 @@ export function Timeline() {
           if (source) {
             marks.push(
               point?.source === "keyframe" && point.research_seed
-                ? ["◆", "reference-anchor", "Mốc tham chiếu"]
+                ? ["◆", "reference-anchor", "Reference anchors"]
                 : source,
             );
           }
           if (preview) {
-            marks.push(["◇", "preview", "Xem trước · chưa lưu"]);
+            marks.push(["◇", "preview", "Preview · unsaved"]);
           }
-          if (point?.review_state === "reviewed_accepted") marks.push(["✓", "reviewed", "Đã duyệt"]);
-          if (view.selected && !point && !preview && !absent) labels.push("Chưa gán nhãn");
+          if (point?.review_state === "reviewed_accepted") marks.push(["✓", "reviewed", "Approved"]);
+          if (view.selected && !point && !preview && !absent) labels.push("Unlabeled");
           if (absent) {
-            marks.push(["×", "outside", "Vắng"]);
+            marks.push(["×", "outside", "Absent"]);
           }
           if (suggested) {
-            marks.push(["?", "review", "Có đề xuất kiểm tra"]);
+            marks.push(["?", "review", "Review suggested"]);
           }
-          if (frame.open_issues > 0) marks.push(["!", "issue", "Có lỗi QC"]);
+          if (frame.open_issues > 0) marks.push(["!", "issue", "QC issue"]);
           labels.push(...marks.map((marker) => marker[2]));
-          if (missing) labels.push("Thiếu dữ liệu LiDAR");
+          if (missing) labels.push("Missing LiDAR data");
           const classes = [
             "frame-cell",
             i === view.frame && "is-active",

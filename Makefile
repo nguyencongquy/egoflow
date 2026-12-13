@@ -42,4 +42,10 @@ frontend-build:
 	cd frontend && npm run build
 
 audit:
-	cd research/guide_v7 && PYTHON="$(PYTHON)" bash ../Audit_before_V12/replay.sh
+	mkdir -p artifacts
+	@set -eu; dest=$$(mktemp -d "$(CURDIR)/artifacts/audit.XXXXXX"); \
+	echo "Replaying the original research in $$dest"; \
+	git archive g05-baseline research backend | tar -xf - -C "$$dest"; \
+	export NUSCENES_ROOT="$${NUSCENES_ROOT:-$(CURDIR)/data/nuscenes-mini}"; \
+	export PYTHON="$$(command -v "$(PYTHON)")"; \
+	cd "$$dest/research/guide_v7" && bash ../Audit_before_V12/replay.sh

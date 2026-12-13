@@ -1,24 +1,25 @@
-# EgoFlow | Chọn thuật toán cho dashboard
+# Motion estimation and point support
 
-Trang [Benchmark LiDAR](../frontend/src/dashboard/main.tsx) hiển thị [kết quả pilot](../dashboard-data) đã lưu trên nuScenes mini. [Studio với gói lidar](STUDIO_QC_VI.md) dùng V7 cho nội suy Auto và căn hộp, V6 cho dự báo và bám scan trong bộ demo QC. Chế độ mẫu giữ thuật toán nền. Xem [8 ca QC](DEMO_CASES_VI.md) và [cách chấm](BENCHMARK_METHODOLOGY.md).
+Studio represents a box by its center, dimensions and orientation. It preserves the track ID when proposing a new box. An annotator still checks whether the selected points belong to that track.
 
-## Nội dung đề xuất cho trang tổng quan
+## Coordinate transforms
 
-**V7 tăng số hộp nội suy đạt chuẩn từ 429 lên 460 trên 1.117 vị trí chấm được.** Trong đó 42 hộp chuyển từ trượt sang đạt, 11 hộp chuyển từ đạt sang trượt. Cả hai bản có 15/163 đoạn đạt toàn bộ. Người gán nhãn vẫn cần kiểm tra từng đoạn.
+Let `T(t)` map LiDAR points to global coordinates by composing sensor calibration with the ego pose at time `t`. For a stationary target, its center in a later LiDAR frame is `T(t)⁻¹ T(a) c(a)` in homogeneous coordinates. Global coordinates separate sensor motion from object motion.
 
-| Chức năng trong pilot | Mã nguồn | Lý do chọn và giới hạn |
-|---|---|---|
-| Fit tại mốc | [V7](../research/guide_v7/v7.py) | Giữ 1.595/1.595 mốc sạch trong phép thử. Với mốc nhiễu mô phỏng, tăng từ 179 lên 199/1.595. Lệch ngang 2 m vẫn đạt 0/1.595. Cho người dùng xem trước và chọn lại cụm khi cần. |
-| Nội suy giữa hai mốc | [V7 và phép thử tách thành phần](../research/guide_v7/bench.py) | Bài chính đạt 429 → 446 → 460 hộp khi lần lượt dùng V6, thêm lọc nền, rồi dùng đầy đủ V7. Bài dài đạt 321 → 338 → 357. Bước cuối gộp cả tách cụm và fit biên. |
-| Dự báo chưa có scan mới | [V6](../research/guide_v7/v6.py) | Hai mốc lịch sử, dự báo dịch chuyển. Cả hai bản đạt 16/719 vị trí. |
-| Bám thêm một khung đã có scan | [V6](../research/guide_v7/v6.py) | Giữ V6 với 67/185 hộp đạt. V7 thử đạt 66/185. Chỉ đề xuất nháp khi đủ căn cứ. |
-| Gợi ý mốc tiếp theo | [Mặc định](../research/guide_v7/policy.py) và [kiểm tra ngược](../research/guide_v7/proposal.py) | Gợi ý nơi cần xem khi có scan. Người gán xác nhận mốc. Chưa chứng minh khoảng tối ưu. |
-| Rà đoạn đã có hai mốc | [Review V7](../research/guide_v7/review.py) | Chỉ gợi ý khung cần xem lại. Không tự thêm mốc. |
+For anchors at times `a` and `b`, use `u = (t − a) / (b − a)`. Linear interpolation in global coordinates gives `c(t) = (1 − u)c(a) + u c(b)`. Interpolate orientation along the short rotation. Auto can choose a cubic Hermite path when the heading evidence supports a turn. Transform the result back to the target LiDAR frame.
 
-[Bridge của pilot](../research/guide_v7/bridge.py) thể hiện lựa chọn thực tế. Hai cột benchmark luôn so V6 và V7 thử, kể cả khi pilot giữ V6.
+## Methods used in the demo
 
-## Đặt riêng trong mục nghiên cứu
+| Operation | Inputs and policy |
+|---|---|
+| Anchor fit | V7 estimates local ground and selects supported points. Review the candidate before accepting changes. |
+| Auto interpolation | V7 refines intermediate boxes from each recorded scan. Inspect `attributes.lidar_assist` for `baseline_fallback` when scan support is insufficient. |
+| Forecast | V6 uses past anchors and timestamps. The horizon cannot exceed the anchor gap, four frames or two seconds. |
+| Tracking | V6 can update a draft after the next scan arrives. This operation has more information than forecasting. |
+| Review suggestion | Recorded scans can identify a frame that needs attention. The annotator decides whether to add a keyframe. |
 
-[Kiểm toán 16 bước](../research/Audit_before_V12/AUDIT_VI.md) ghi nhận 1/71 đoạn đủ hai đầu đạt cả 15 khung giữa. Có 55 đoạn đủ tham chiếu ở mọi khung. Kết quả V8–V11 có đối chiếu đáp án, cần biểu đồ riêng ghi rõ “Sau QC”. [V11](../research/V11/REPORT_VI.md) đạt 426/1.035 sau QC. Áp dụng ứng viên hạng đầu cho toàn bộ phép thử xe làm hỏng 20 hộp vốn đúng.
+The [runtime](../backend/egoflow_lidar/runtime.py) and [Studio adapter](../backend/n1_02b/lidar_assist.py) isolate optional LiDAR assistance. The combined demo enables it with `N1_LIDAR_ASSIST=demo`. Inspect [evaluation results](BENCHMARK_METHODOLOGY.md) before changing defaults.
 
-Chưa có thử nghiệm người dùng đối chứng đủ điều kiện kết luận mức tiết kiệm thời gian, thao tác hoặc số mốc so với CVAT. Hiển thị “Chưa đo” khi dữ liệu là null.
+## Experiments and design
+
+Later experiments studied motion hypotheses, candidate ranking, point clustering and multi-frame shape reconstruction. Automatic selection can improve aggregate scores while replacing previously correct boxes. The original proposal keeps the motion estimate separate from the fitted cuboid, records candidate provenance, and routes uncertain updates to review. The [research archive](../research/README.md) preserves the original proposal and experiments. Reference-assisted corrections remain outside automatic inference.
