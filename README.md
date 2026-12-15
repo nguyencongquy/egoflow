@@ -22,11 +22,19 @@ I worked on EgoFlow from planning through implementation, interface design and e
 | User interface | I added research case controls and revised the inspector, timeline and review panels. I developed the English interface for this edition. | [Controls](frontend/src/studio/ResearchControls.tsx) · [Inspector](frontend/src/studio/Inspector.tsx) · [Timeline](frontend/src/studio/Timeline.tsx) |
 | Testing and evaluation | I built paired replays and dashboard comparisons for box overlap, center error and heading error. I checked for regressions on individual frames. | [Replay script](scripts/benchmark_studio_qc.py) · [Dashboard](frontend/src/dashboard/main.tsx) · [Tests](tests/studio/test_lidar_assist.py) |
 
+### Selected commits by Nguyen Cong Quy
+
+- [Planning and acceptance tests](https://github.com/nguyencongquy/egoflow/commit/2eb369262044f63aac517e5a98b9fca437d419d7) — design proposal for separating automatic inference from reviewer corrections.
+- [Algorithm integration and Studio controls](https://github.com/nguyencongquy/egoflow/commit/3623d52e748f1e752d9bdae41ed96c59f84230a2) — V7 scan refinement, V6 forecasting, eight review cases and paired replay tests.
+- [Research and regression analysis](https://github.com/nguyencongquy/egoflow/commit/565480131376bd69cb03b7169bb75d2684fdd099) — candidate comparisons and checks for previously correct boxes that regressed.
+- [Dashboard metrics](https://github.com/nguyencongquy/egoflow/commit/f5929e2e1fe2667aab240251f87aff17b9dc2e6a) — frame-level comparisons and quality review windows.
+- [English UI and benchmark views](https://github.com/nguyencongquy/egoflow/commit/ee00ffbac6fc025e45913fe45de1429b277eb7be) — changes across the landing page, annotation workspace and results dashboard.
+
 ### Why the distinction matters
 
 For interpolation, Studio can use the scan recorded between two known keyframes. For a forecast, the next scan has yet to arrive. I evaluated these tasks separately to keep future observations out of the forecast. See the [scoring rules](docs/BENCHMARK_METHODOLOGY.md) and [paired results](docs/STUDIO_QC.csv).
 
-Team G05 developed the original N1-02B project. This edition presents my contributions to that shared work. See [credits and data sources](docs/attribution.md).
+Team G05 developed the [original N1-02B project](https://github.com/nguyencongquy/egoflow/tree/g05-baseline). This edition presents my contributions to that shared work. See [credits and data sources](docs/attribution.md).
 
 ## Run the demo
 
