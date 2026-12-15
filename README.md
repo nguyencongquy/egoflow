@@ -1,6 +1,6 @@
 # EgoFlow — 3D LiDAR annotation
 
-**Nguyen Cong Quy · Private English edition**
+**Nguyen Cong Quy · Computer vision and software engineering · English edition**
 
 EgoFlow follows a selected object through LiDAR scans. An annotator places 3D boxes at keyframes. The software compensates for the sensor vehicle’s motion, estimates boxes in between, and suggests where to check the track. Six synchronized camera views help the annotator confirm identity and occlusion.
 
@@ -8,18 +8,25 @@ EgoFlow follows a selected object through LiDAR scans. An annotator places 3D bo
 
 [Run the demo](#run-the-demo) · [Eight cases](docs/DEMO.md) · [Benchmark](docs/BENCHMARK_METHODOLOGY.md) · [Architecture](docs/PIPELINE.md) · [Research archive](research/README.md)
 
-## My contribution
+## My contribution to Team G05
 
-I integrated scan-assisted fitting and two-anchor interpolation into Studio, connected short-horizon prediction to the annotation workflow, and built paired evaluations for the dashboard. This edition adds English application text and a task-specific comparison derived from the Studio replay.
+I worked on EgoFlow from planning through implementation, interface design and evaluation. I focused on a practical question for annotators. When a vehicle turns between keyframes, how can we correct a box that misses the turn and still let the reviewer inspect the original estimate?
 
-| Work | Source |
-|---|---|
-| LiDAR integration, forecasting and paired replay | [Studio integration](https://github.com/nguyencongquy/egoflow/commit/3623d52e748f1e752d9bdae41ed96c59f84230a2) |
-| Frame-level dashboard data | [Metrics export](https://github.com/nguyencongquy/egoflow/commit/f5929e2e1fe2667aab240251f87aff17b9dc2e6a) |
-| Candidate generation, temporal evidence and regression checks | [Research handoff](https://github.com/nguyencongquy/egoflow/commit/565480131376bd69cb03b7169bb75d2684fdd099) |
-| Proposed separation of automatic tracking from review | [Architecture](https://github.com/nguyencongquy/egoflow/commit/2eb369262044f63aac517e5a98b9fca437d419d7) |
+### Follow the implementation
 
-The original N1-02B project was developed by Team G05. The full history and [original snapshot](https://github.com/nguyencongquy/egoflow/tree/g05-baseline) preserve contributors’ work. This is a private portfolio edition. See [credits](docs/attribution.md) for third-party assets and data.
+| Stage | What I worked on | Where to look |
+|---|---|---|
+| Planning and architecture | I proposed separating automatic motion estimates from scan-based corrections and human review. I defined checks for accepting changes to the workflow. | [Design and review policy](docs/ALGORITHM_SELECTION.md) |
+| Algorithm development | I built the integration between the motion models and Studio. I connected two-keyframe interpolation and one-step prediction to the annotation workflow. | [Studio adapter](backend/n1_02b/lidar_assist.py) · [Forecasting](backend/egoflow_lidar/v6.py#L98) |
+| Algorithm refinement | I adapted scan-assisted fitting to adjust intermediate boxes using nearby LiDAR points. When scan support is insufficient, Studio can retain the baseline estimate. | [Box refinement](backend/egoflow_lidar/v7.py#L39) · [Interval fitting](backend/egoflow_lidar/v7.py#L151) |
+| User interface | I added research case controls and revised the inspector, timeline and review panels. I developed the English interface for this edition. | [Controls](frontend/src/studio/ResearchControls.tsx) · [Inspector](frontend/src/studio/Inspector.tsx) · [Timeline](frontend/src/studio/Timeline.tsx) |
+| Testing and evaluation | I built paired replays and dashboard comparisons for box overlap, center error and heading error. I checked for regressions on individual frames. | [Replay script](scripts/benchmark_studio_qc.py) · [Dashboard](frontend/src/dashboard/main.tsx) · [Tests](tests/studio/test_lidar_assist.py) |
+
+### Why the distinction matters
+
+For interpolation, Studio can use the scan recorded between two known keyframes. For a forecast, the next scan has yet to arrive. I evaluated these tasks separately to keep future observations out of the forecast. See the [scoring rules](docs/BENCHMARK_METHODOLOGY.md) and [paired results](docs/STUDIO_QC.csv).
+
+Team G05 developed the original N1-02B project. This edition presents my contributions to that shared work. See [credits and data sources](docs/attribution.md).
 
 ## Run the demo
 
